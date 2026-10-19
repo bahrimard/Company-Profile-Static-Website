@@ -26,7 +26,6 @@ Aturan: butuh konfirmasi Bahri untuk apa pun yang menyentuh git (commit/push/mer
 |---|---|---|---|---|---|---|---|---|---|
 | T-002 | Berikan prompt project #1 | WAITING | P1 | 2026-10-19 | - | Bahri | 001 | prompt | Simpan ke `notes/1-capture/prompts/001-*.md` begitu diterima |
 | T-003 | Review struktur scaffolding ini & beri koreksi | WAITING | P2 | 2026-10-19 | - | Bahri | setup | review | Lihat [README.md](README.md) |
-| T-009 | Push pertama ke `origin/main` | WAITING | P2 | 2026-10-19 | - | Bahri | setup | git | **Butuh konfirmasi**; setelah T-008. Autentikasi PAT: lihat D-005 |
 
 ## 📥 Backlog
 
@@ -39,6 +38,7 @@ Aturan: butuh konfirmasi Bahri untuk apa pun yang menyentuh git (commit/push/mer
 
 | ID | Judul | Status | Prio | Dibuat | Selesai | Owner | Area/Project | Tag | Catatan |
 |---|---|---|---|---|---|---|---|---|---|
+| T-009 | Push pertama ke `origin/main` | DONE | P2 | 2026-10-19 | 2026-10-19 | Claude | setup | git | Disetujui Bahri. Remote sudah berisi 4 commit (README template); di-rebase, konflik README → pakai versi workspace. Tanpa force. PAT via env sementara (D-005) |
 | T-008 | Commit pertama (scaffolding) | DONE | P2 | 2026-10-19 | 2026-10-19 | Claude | setup | git | Disetujui Bahri (daftar file + pesan). Identitas git lokal diset; tanpa trailer Co-Authored-By atas permintaan Bahri |
 | T-004 | `git init` + pasang remote `origin` | DONE | P2 | 2026-10-19 | 2026-10-19 | Claude | setup | git | Atas arahan Bahri. Branch `main`, remote GitHub; tanpa commit/push. Lihat D-005 |
 | T-006 | Buat `.gitignore` root | DONE | P3 | 2026-10-19 | 2026-10-19 | Claude | setup | git | `.env*` (kecuali `.env.example`) ter-ignore, sudah dicek |

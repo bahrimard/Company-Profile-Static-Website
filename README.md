@@ -5,7 +5,7 @@ Kumpulan **portfolio project bertema Company Profile** (website profil perusahaa
 - **Pemilik:** Bahri
 - **Status:** 🟡 Scaffolding selesai — menunggu prompt project pertama (lihat [HANDOFF.md](HANDOFF.md))
 - **Dibuat:** 2026-10-19
-- **Remote:** https://github.com/bahrimard/Company-Profile-Static-Website.git (branch `main`; 1 commit lokal, belum di-push)
+- **Remote:** https://github.com/bahrimard/Company-Profile-Static-Website.git (branch `main`)
 
 ---
 

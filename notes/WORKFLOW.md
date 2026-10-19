@@ -13,7 +13,7 @@
 | `git status` / `diff` / `log` (baca saja) | ✅ Boleh |
 
 Cara minta konfirmasi: tampilkan ringkasan perubahan + usulan pesan commit, lalu tunggu "ya" dari Bahri. Persetujuan hanya berlaku untuk aksi yang disebut.
-Status saat ini: repo sudah di-init (`main`), remote `origin` terpasang, 1 commit lokal, **belum di-push**. Pesan commit: tanpa trailer `Co-Authored-By` (permintaan Bahri). PAT ada di `bahri/.env` (di luar repo); jangan ditaruh di remote URL atau ditampilkan.
+Status saat ini: repo sudah di-init (`main`), remote `origin` terpasang, sudah ada commit & push pertama. Push pakai token via env var sementara (`GIT_CONFIG_*`), tidak disimpan di config. Pesan commit: tanpa trailer `Co-Authored-By` (permintaan Bahri). PAT ada di `bahri/.env` (di luar repo); jangan ditaruh di remote URL atau ditampilkan.
 
 ## 2. Alur menerima prompt project baru
 

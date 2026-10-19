@@ -17,7 +17,7 @@
 - **Konteks:** Bahri menetapkan remote `https://github.com/bahrimard/Company-Profile-Static-Website.git` dan menyimpan PAT di `C:\Users\mardi\Documents\bahri\.env` (`GITHUB_PAT`).
 - **Keputusan:** `git init -b main` di `company-profile/` (root repo), `origin` ke URL tersebut **tanpa token di URL**. `.gitignore` mengecualikan `.env*`. Saat push (setelah konfirmasi Bahri), token diberikan sementara lewat header/credential helper dari env var, tidak ditulis ke `.git/config`.
 - **Catatan:** Nama repo remote ("Static-Website") lebih sempit daripada isi workspace (banyak project). Bahri yang menentukan; bisa ditinjau bila ingin repo per project.
-- **Dampak:** Tidak ada commit/push sampai Bahri konfirmasi (T-008, T-009). `.env` PAT di luar repo sehingga tidak ikut ter-track.
+- **Dampak:** Commit/push hanya setelah Bahri konfirmasi (T-008, T-009 — keduanya sudah dilakukan atas persetujuan). Remote ternyata sudah berisi `README.md` template; diselesaikan dengan rebase + README workspace (versi lama tetap di history). `.env` PAT di luar repo sehingga tidak ikut ter-track.
 
 ## D-004 — Konvensi Docker ditandai draft
 - **Konteks:** Prompt project belum diterima, jadi pola riil (stack, port, service) belum diketahui.

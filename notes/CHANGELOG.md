@@ -19,5 +19,5 @@
 - Commit pertama (scaffolding) atas persetujuan Bahri; identitas git lokal diset.
 
 ### Catatan
-- Belum ada push.
+- Push ke `origin/main` berhasil setelah rebase di atas 4 commit remote (konflik `README.md` → versi workspace; versi template remote tersimpan di history). Tanpa force-push.
 - Belum ada project di `projects/`.

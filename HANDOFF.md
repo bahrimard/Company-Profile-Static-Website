@@ -7,9 +7,9 @@
 
 - **Fase:** scaffolding selesai → menunggu prompt project #1.
 - **Sudah ada:** struktur folder, `CLAUDE.md`, `README.md` (+peta file), `TODO.md`, `HANDOFF.md`, dan catatan `notes/` dengan pola CODE + PARA beserta template.
-- **Git:** repo sudah di-init (branch `main`), remote `origin` → `https://github.com/bahrimard/Company-Profile-Static-Website.git`, `.gitignore` aktif. Commit pertama sudah dibuat (scaffolding, disetujui Bahri); **belum di-push**. Identitas git lokal: `bahrimardiansyah`.
+- **Git:** repo sudah di-init (branch `main`), remote `origin` → `https://github.com/bahrimard/Company-Profile-Static-Website.git`, `.gitignore` aktif. Commit scaffolding sudah di-push ke `origin/main` (disetujui Bahri). Identitas git lokal: `bahrimardiansyah`.
 - **Belum ada:** project apa pun di `projects/`.
-- **Yang ditunggu dari Bahri:** (1) prompt project pertama (T-002), (2) feedback struktur (T-003), (3) konfirmasi push pertama (T-009).
+- **Yang ditunggu dari Bahri:** (1) prompt project pertama (T-002), (2) feedback struktur (T-003).
 
 ## ▶️ Langkah Berikutnya (urut)
 
@@ -38,7 +38,7 @@ Resume bersama Claude: buka Claude Code di folder `company-profile/`, lalu bilan
 ## 🔒 Hal yang Harus Diingat
 
 - **Tidak boleh auto commit / push / merge.** Selalu konfirmasi dulu ke Bahri.
-- Git repo ada dengan 1 commit lokal, **belum di-push**. PAT GitHub di `..\..\.env` (di luar repo, `GITHUB_PAT`) — jangan ditampilkan atau ditaruh di remote URL.
+- Git: `main` sinkron dengan `origin/main` (kecuali perubahan dokumen terbaru yang belum di-commit). Remote punya README template lama di history (4 commit awal, 2026-10-19). PAT GitHub di `..\..\.env` (di luar repo, `GITHUB_PAT`) — jangan ditampilkan atau ditaruh di remote URL.
 - Konvensi Docker masih **draft** (`notes/2-organize/resources/docker-conventions.md`).
 
 ## 📜 Riwayat Sesi (terbaru di atas)
@@ -47,8 +47,9 @@ Resume bersama Claude: buka Claude Code di folder `company-profile/`, lalu bilan
 - **Dikerjakan:** atas arahan Bahri: `git init -b main`, `git remote add origin <URL GitHub>`, buat `.gitignore` (verifikasi `.env` ter-ignore).
 - **Keputusan:** PAT tidak ditaruh di remote URL (D-005). `.env` PAT berada di `bahri/.env`, di luar repo.
 - **Lanjutan:** set identitas git lokal, commit pertama atas persetujuan Bahri (tanpa Co-Authored-By).
-- **Tidak dilakukan:** push, membaca isi `.env`.
-- **Lanjut dari:** menunggu konfirmasi push (T-009) dan prompt project #1.
+- **Push:** ditolak awalnya karena remote sudah berisi 4 commit (hanya `README.md` template website statis). Atas persetujuan Bahri: `git rebase origin/main`, konflik README diselesaikan dengan versi workspace, lalu push tanpa force. Token via env var sementara, tidak masuk `.git/config`.
+- **Tidak dilakukan:** force-push; menampilkan isi `.env`.
+- **Lanjut dari:** perubahan dokumen status ini belum di-commit (tunggu konfirmasi Bahri); menunggu prompt project #1.
 
 ### 2026-10-19 — Sesi #1: Scaffolding
 - **Dikerjakan:** membuat `company-profile/` di dalam `portfolio/`, semua file MD inti, struktur `notes/` (CODE + PARA), template.
