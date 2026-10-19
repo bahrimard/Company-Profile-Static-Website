@@ -23,16 +23,16 @@ This project is designed to showcase company information in a lightweight, fast,
 ---
 
 ## 📂 Project Structure
-Company-Profile-Static/
-├── index.html        # Home page
-├── about.html        # About Us page
-├── services.html     # Services/Products page
-├── contact.html      # Contact page
-├── assets/
-│   ├── css/          # CSS files
-│   ├── js/           # JavaScript files
-│   └── images/       # Logos & images
-└── README.md
+Company-Profile-Static/  
+├── index.html        # Home page  
+├── about.html        # About Us page  
+├── services.html     # Services/Products page  
+├── contact.html      # Contact page  
+├── assets/  
+│   ├── css/          # CSS files  
+│   ├── js/           # JavaScript files  
+│   └── images/       # Logos & images  
+└── README.md  
 
 ---
 
