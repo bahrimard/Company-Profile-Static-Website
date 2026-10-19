@@ -1,0 +1,25 @@
+# Secrets — jangan pernah di-commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies & build artefacts
+node_modules/
+dist/
+build/
+.next/
+vendor/
+
+# Logs & temp
+*.log
+.cache/
+tmp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
