@@ -1,0 +1,9 @@
+{
+  "tags": "artikel",
+  "layout": "layouts/article.njk",
+  "ogType": "article",
+  "permalink": "/artikel/{{ slug }}/index.html",
+  "eleventyComputed": {
+    "description": "{{ summary | safe }}"
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "t1",
+    "quote": "Pesan hollow dan baja ringan buat rangka kanopi, barang dikirim sore itu juga. Ukurannya pas semua.",
+    "name": "Pak Hendra",
+    "role": "Kontraktor",
+    "place": "Tigaraksa",
+    "dummy": true
+  },
+  {
+    "id": "t2",
+    "quote": "Harganya bersaing buat partai besar, adminnya cepat balas WA. Udah langganan buat proyek gudang.",
+    "name": "Ibu Rina",
+    "role": "Pemilik usaha",
+    "place": "Balaraja",
+    "dummy": true
+  },
+  {
+    "id": "t3",
+    "quote": "Bingung pilih spandek, dibantu hitung kebutuhan atapnya. Sisa materialnya minim.",
+    "name": "Mas Agus",
+    "role": "Pemilik rumah",
+    "place": "Solear",
+    "dummy": true
+  }
+]

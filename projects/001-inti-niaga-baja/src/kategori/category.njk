@@ -1,0 +1,33 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: catalog.categories
+  size: 1
+  alias: category
+  addAllPagesToCollections: true
+permalink: "/kategori/{{ category.slug }}/index.html"
+eleventyComputed:
+  title: "{{ category.name | safe }}"
+  description: "{{ category.description | safe }} Tersedia di {{ site.name }}, {{ site.address.district }}."
+---
+{% set heading = category.name %}
+{% set lead = category.description %}
+{% set crumbs = [{ label: "Beranda", url: "/" }, { label: "Produk", url: "/produk/" }, { label: category.name }] %}
+{% include "partials/page-head.njk" %}
+
+<div class="wrap py-10">
+  <p class="text-steel-600">{{ category.count }} produk dalam kategori ini.</p>
+  <div class="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    {% for p in category.products %}{% include "partials/product-card.njk" %}{% endfor %}
+  </div>
+
+  <nav aria-label="Kategori lain" class="mt-12 border-t border-steel-300 pt-8">
+    <h2 class="text-2xl text-navy-700">Kategori lain</h2>
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {% for c in catalog.categories %}{% if c.slug != category.slug %}
+      <li><a href="{{ c.url }}" class="btn btn-sm btn-outline">{{ c.name }}</a></li>
+      {% endif %}{% endfor %}
+    </ul>
+  </nav>
+</div>
+{% include "partials/cta-band.njk" %}

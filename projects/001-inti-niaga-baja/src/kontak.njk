@@ -1,0 +1,69 @@
+---
+layout: layouts/base.njk
+title: Kontak & Lokasi
+description: "Hubungi Inti Niaga Baja di Cisoka, Kabupaten Tangerang: alamat toko, jam operasional, WhatsApp, telepon, dan petunjuk arah."
+permalink: /kontak/index.html
+ldLocal: true
+---
+{% set heading = "Kontak & Lokasi" %}
+{% set lead = "Datang ke toko atau hubungi kami lewat WhatsApp untuk cek stok, harga, dan jadwal pengiriman." %}
+{% set crumbs = [{ label: "Beranda", url: "/" }, { label: "Kontak" }] %}
+{% include "partials/page-head.njk" %}
+
+<div class="wrap grid gap-8 py-10 lg:grid-cols-2">
+  <section aria-labelledby="alamat-judul">
+    <h2 id="alamat-judul" class="section-title">{{ site.name }}</h2>
+    <address class="mt-4 space-y-4 not-italic">
+      <p class="flex gap-3">{% icon "u-pin", "mt-1 h-6 w-6 text-navy-700" %}<span><strong>Alamat</strong><br>{{ site.address.full }}</span></p>
+      <p class="flex gap-3">{% icon "u-whatsapp", "icon-fill mt-1 h-6 w-6 text-wa-600" %}<span><strong>WhatsApp ({{ site.contact.whatsapp.label }})</strong><br><a class="text-orange-700 underline underline-offset-4" href="{{ site.contact.whatsapp.number | waUrl(site.waTemplates.general) }}" target="_blank" rel="noopener" data-wa-source="kontak">{{ site.contact.whatsapp.display }}</a></span></p>
+      <p class="flex gap-3">{% icon "u-phone", "mt-1 h-6 w-6 text-navy-700" %}<span><strong>Telepon kantor</strong><br><a class="text-orange-700 underline underline-offset-4" href="tel:{{ site.contact.phone.tel }}">{{ site.contact.phone.value }}</a></span></p>
+      <p class="flex gap-3">{% icon "u-mail", "mt-1 h-6 w-6 text-navy-700" %}<span><strong>Email</strong><br><a class="text-orange-700 underline underline-offset-4" href="mailto:{{ site.contact.email.value }}">{{ site.contact.email.value }}</a></span></p>
+    </address>
+
+    <h3 class="mt-8 flex items-center gap-2 text-3xl text-navy-700">{% icon "u-clock", "h-6 w-6" %}Jam operasional</h3>
+    <table class="mt-3 w-full max-w-md text-left text-sm">
+      <caption class="sr-only">Jam operasional</caption>
+      <tbody>
+        {% for r in site.hours.rules %}
+        <tr class="border-b border-steel-300"><th scope="row" class="py-2 pr-4 font-semibold">{{ r.label }}</th><td class="py-2">{{ r.opens | replace(":", ".") }}–{{ r.closes | replace(":", ".") }} {{ site.hours.timezoneLabel }}</td></tr>
+        {% endfor %}
+        <tr><th scope="row" class="py-2 pr-4 font-semibold">Catatan</th><td class="py-2">{{ site.hours.note }}</td></tr>
+      </tbody>
+    </table>
+
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href="{{ site.contact.whatsapp.number | waUrl(site.waTemplates.general) }}" class="btn btn-wa" target="_blank" rel="noopener" data-wa-source="kontak">{% icon "u-whatsapp", "icon-fill" %}Chat WhatsApp</a>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ site.geo.lat }},{{ site.geo.lng }}" class="btn btn-outline" target="_blank" rel="noopener noreferrer">{% icon "u-nav" %}Petunjuk Arah</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="peta-judul">
+    <h2 id="peta-judul" class="section-title">Lokasi di peta</h2>
+    <div class="mt-4 overflow-hidden rounded-lg border border-steel-300" data-map data-map-src="{{ site.map.embedUrl or '' }}">
+      <div class="tile bg-blueprint-light min-h-72 p-6">
+        <div class="flex flex-col items-center gap-3 text-center">
+          {% icon "u-pin", "h-12 w-12 text-navy-700" %}
+          <p class="max-w-xs text-sm text-steel-600">{{ site.address.full }}</p>
+          {% if site.map.embedUrl %}
+          <button type="button" class="btn btn-primary" data-map-load hidden aria-label="Tampilkan peta Google di halaman ini">Tampilkan peta</button>
+          {% endif %}
+          <a href="https://www.google.com/maps/search/?api=1&amp;query={{ site.geo.lat }},{{ site.geo.lng }}" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Buka di Google Maps {% icon "u-external" %}</a>
+        </div>
+      </div>
+    </div>
+    <p class="mt-2 text-xs text-steel-600">Peta Google hanya dimuat setelah Anda menekan tombol, agar halaman tetap cepat dan privasi terjaga.</p>
+  </section>
+</div>
+
+<section class="bg-steel-50 py-10" aria-labelledby="area-kontak-judul">
+  <div class="wrap">
+    <h2 id="area-kontak-judul" class="section-title">Area layanan pengiriman</h2>
+    <div class="mt-5 grid gap-4 md:grid-cols-2">
+      {% for r in serviceAreas.regions %}
+      <div class="card p-5"><h3 class="text-2xl text-navy-700">{{ r.regency }}</h3><ul class="mt-3 flex flex-wrap gap-2">{% for d in r.districts %}<li class="chip">{{ d }}</li>{% endfor %}</ul></div>
+      {% endfor %}
+    </div>
+    <p class="mt-4 text-steel-600">{{ serviceAreas.outsideAreaText }}</p>
+    <div class="max-w-xl">{% include "partials/area-check.njk" %}</div>
+  </div>
+</section>

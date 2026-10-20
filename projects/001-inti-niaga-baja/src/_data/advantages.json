@@ -1,0 +1,7 @@
+[
+  { "order": 1, "icon": "stock", "title": "Stok lengkap & siap kirim", "text": "Dari hollow, baja ringan, sampai baja profil untuk proyek besar.", "dummy": true },
+  { "order": 2, "icon": "price", "title": "Harga grosir & eceran", "text": "Melayani pembelian satuan untuk renovasi rumah sampai partai besar untuk kontraktor.", "dummy": true },
+  { "order": 3, "icon": "sni", "title": "Material ber-SNI", "text": "Besi beton dan produk utama berstandar SNI.", "dummy": true },
+  { "order": 4, "icon": "truck", "title": "Armada sendiri", "text": "Pengiriman langsung ke lokasi proyek di Cisoka dan sekitarnya.", "dummy": true },
+  { "order": 5, "icon": "calc", "title": "Konsultasi gratis", "text": "Bantu hitung estimasi kebutuhan material sesuai gambar kerja.", "dummy": true }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "gal-1",
+    "image": "s-toko-truk-pengiriman",
+    "category": "pengiriman",
+    "caption": "Material siap dikirim dengan armada ke lokasi proyek",
+    "needsReview": ["Papan nama toko di foto memuat nomor telepon lama", "Plat nomor kendaraan terlihat sebagian"],
+    "dummy": true
+  },
+  {
+    "id": "gal-2",
+    "image": "s-rangka-atap-proyek",
+    "category": "proyek",
+    "caption": "Pemasangan rangka baja ringan dan penutup atap",
+    "needsReview": ["Papan nama toko di foto memuat nomor telepon lama", "Ada pekerja yang terlihat di foto"],
+    "dummy": true
+  },
+  {
+    "id": "gal-3",
+    "image": "s-bondek-di-truk",
+    "category": "pengiriman",
+    "caption": "Bondek dan besi dalam perjalanan ke lokasi",
+    "needsReview": ["Plat nomor kendaraan terlihat sebagian"],
+    "dummy": true
+  },
+  {
+    "id": "gal-4",
+    "image": "s-gudang-spandek-merah",
+    "category": "toko",
+    "caption": "Stok atap spandek di gudang",
+    "needsReview": [],
+    "dummy": true
+  },
+  {
+    "id": "gal-5",
+    "image": "g-atap-merah-rumah",
+    "category": "proyek",
+    "caption": "Contoh pemasangan atap spandek merah",
+    "needsReview": ["Asal foto belum jelas (mungkin bukan proyek sendiri)"],
+    "dummy": true
+  }
+]

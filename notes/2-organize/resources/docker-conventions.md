@@ -1,5 +1,6 @@
 # Docker Conventions — DRAFT v0.1
 
+> **Catatan:** project 001 memakai Docker untuk dev lokal saja (produksi: shared hosting statis, D-006). Terbukti di 001: image `node:24-bookworm-slim` dipin, bind mount `.:/app` + named volume `node_modules`, port `8000+NNN`, healthcheck, `npm ci` di Dockerfile, perintah `docker compose run --rm app <cmd>` untuk build/tes. Pola lain (DB, reverse proxy) belum teruji.
 > Status: **draft** (2026-10-19). Difinalisasi setelah project #1 (TODO T-005). Boleh berubah; catat perubahan di `DECISIONS.md`.
 
 ## 1. Struktur wajib per project

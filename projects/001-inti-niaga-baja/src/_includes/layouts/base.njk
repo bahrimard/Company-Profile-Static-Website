@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set isHome = (page.url == "/") %}
+  {%- set pageTitle = site.seo.homeTitle if isHome else (title + " | " + site.seo.titleSuffix) %}
+  {%- set pageDescription = description or site.seo.homeDescription %}
+  {%- set ogPath = ogImage or ogImages.default %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  <meta name="robots" content="{{ 'index, follow, max-image-preview:large' if env.launched else 'noindex, nofollow' }}">
+  <link rel="canonical" href="{{ env.siteUrl }}{{ page.url }}">
+  <meta name="theme-color" content="#071a3a">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:type" content="{{ ogType or 'website' }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:url" content="{{ env.siteUrl }}{{ page.url }}">
+  <meta property="og:image" content="{{ env.siteUrl }}{{ ogPath }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ title if title and not isHome else site.name }} — {{ site.name }} {{ site.logoLabel }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ assets.css }}">
+</head>
+<body data-quote-max="{{ site.quote.maxItems }}" data-wa-mode="{{ site.contact.whatsappMode }}" data-wa-primary="{{ site.contact.whatsapp.number }}" data-wa-pool="{{ site.contact.whatsappPool | dump }}">
+  <a href="#isi" class="skip-link">Lewati ke konten utama</a>
+  {% if not env.launched %}
+  <div class="bg-navy-950 px-4 py-2 text-center text-sm text-steel-300 no-print">
+    <strong class="text-white">Versi demo.</strong> Alamat, telepon, harga, dan testimoni di situs ini adalah <strong class="text-white">data contoh</strong>. Hanya nomor WhatsApp yang asli.
+  </div>
+  {% endif %}
+  {% include "partials/header.njk" %}
+  <main id="isi" tabindex="-1">
+    {{ content | safe }}
+  </main>
+  {% include "partials/footer.njk" %}
+  {% include "partials/wa-float.njk" %}
+  <div id="toast-region" class="toast-region no-print" role="status" aria-live="polite"></div>
+  {% if ldLocal %}{% ldLocal site, serviceAreas, env, ogImages %}{% endif %}
+  <script type="module" src="{{ assets.js }}"></script>
+</body>
+</html>

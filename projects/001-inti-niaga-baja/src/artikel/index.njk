@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+title: Artikel Besi, Baja & Material Konstruksi
+description: "Artikel dan tips seputar besi, baja ringan, dan material konstruksi dari Inti Niaga Baja."
+permalink: /artikel/index.html
+---
+{% set heading = "Artikel" %}
+{% set lead = "Informasi, tips, dan berita seputar produk dan proyek konstruksi kami." %}
+{% set crumbs = [{ label: "Beranda", url: "/" }, { label: "Artikel" }] %}
+{% include "partials/page-head.njk" %}
+
+<div class="wrap py-10">
+  <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {% for post in collections.artikel | byDateDesc %}{% include "partials/article-card.njk" %}{% endfor %}
+  </div>
+</div>
+{% include "partials/cta-band.njk" %}

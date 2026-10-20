@@ -1,0 +1,10 @@
+{
+  "main": [
+    { "label": "Beranda", "url": "/" },
+    { "label": "Produk", "url": "/produk/" },
+    { "label": "Tentang Kami", "url": "/tentang-kami/" },
+    { "label": "Galeri", "url": "/galeri/" },
+    { "label": "Artikel", "url": "/artikel/" },
+    { "label": "Kontak", "url": "/kontak/" }
+  ]
+}

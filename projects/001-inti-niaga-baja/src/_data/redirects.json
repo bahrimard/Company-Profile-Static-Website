@@ -1,0 +1,21 @@
+{
+  "_comment": "URL lama (niagabajacipacung.com) -> URL baru. Semua satu lompatan. 'to' hanya path internal. 'query' = cocokkan query string persis. Sumber: audit 2026-10-19. index.html/blog.html (404 di situs lama) sengaja tidak dimasukkan.",
+  "rules": [
+    { "from": "/index.php", "to": "/" },
+    { "from": "/about.php", "to": "/tentang-kami/" },
+    { "from": "/booking.php", "to": "/daftar-penawaran/" },
+    { "from": "/gallery.php", "to": "/galeri/" },
+    { "from": "/blog.php", "to": "/artikel/" },
+    { "from": "/contact.php", "to": "/kontak/" },
+    { "from": "/blog-single.php", "query": "id_artikel=10", "to": "/artikel/pusat-distributor-besi-baja-material-konstruksi-banten/" },
+    { "from": "/blog-single.php", "query": "id_artikel=7", "to": "/artikel/toko-besi-baja-solusi-material-konstruksi-masa-kini/" },
+    { "from": "/blog-single.php", "query": "id_artikel=8", "to": "/artikel/pengadaan-besi-baja-konstruksi-pengertian-manfaat-keunggulan/" },
+    { "from": "/blog-single.php", "query": "id_artikel=9", "to": "/artikel/apa-itu-baja-ringan-pengertian-dan-keunggulannya/" },
+    { "from": "/", "query": "page=1", "to": "/produk/" },
+    { "from": "/", "query": "page=2", "to": "/produk/" },
+    { "from": "/", "query": "page=3", "to": "/produk/" },
+    { "from": "/", "query": "blog_page=1", "to": "/artikel/" },
+    { "from": "/", "query": "blog_page=2", "to": "/artikel/" }
+  ],
+  "gone": ["/administrator/"]
+}

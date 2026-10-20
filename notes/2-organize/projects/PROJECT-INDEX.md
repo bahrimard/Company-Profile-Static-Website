@@ -7,7 +7,7 @@
 
 | No | Slug | Judul | Status | Port | Stack | Dibuat | Prompt | Brief | Kode |
 |---|---|---|---|---|---|---|---|---|---|
-| — | _belum ada_ | Menunggu prompt project #1 | — | — | — | — | — | — | — |
+| 001 | inti-niaga-baja | Inti Niaga Baja — Company Profile + Katalog (statis, fase 1) | READY FOR GO-LIVE PREP (Tahap 1–6 selesai; menunggu data asli & domain) | 8001 (dev lokal saja; produksi: shared hosting statis) | Eleventy 3.1.7 + Tailwind 4.3.0 + JS vanilla, Node 24 (Docker lokal) | 2026-10-19 | [prompt](../../1-capture/prompts/001-inti-niaga-baja-company-profile.md) | [brief](001-inti-niaga-baja.md) | [kode](../../../projects/001-inti-niaga-baja/) |
 
 ## Template baris
 

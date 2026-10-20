@@ -3,6 +3,95 @@
 > Riwayat perubahan workspace, terbaru di atas. Format: tanggal → apa yang berubah → file terkait.
 > Catatan: bukan git log; ini ringkasan manusiawi.
 
+## 2026-10-20 (sesi #1j — roadmap evolusi, belum di-commit)
+### Ditambahkan
+- `notes/2-organize/projects/001-inti-niaga-baja-roadmap-evolusi.md` — roadmap restyle → backoffice (Laravel + Filament, VPS) → manual → go-live dinamis, dengan estimasi, kriteria selesai, risiko, pertanyaan terbuka.
+- Keputusan D-016.
+### Diubah
+- Brief 001 (tautan + baris Fase 2), HANDOFF. `TODO.md` sengaja tidak diubah (permintaan Bahri).
+### Catatan
+- Hanya dokumen; belum ada kode. Tidak ada commit/push.
+
+## 2026-10-20 (sesi #1i — project 001 Tahap 6, belum di-commit)
+### Ditambahkan
+- `notes/2-organize/projects/`: `001-inti-niaga-baja-panduan-deploy.md`, `…-checklist-migrasi.md`, `…-checklist-go-live.md`, `…-daftar-data-dummy.md` (dibuat otomatis).
+- `scripts/package-release.ps1` (zip rilis + sha256 + htaccess situs lama; entri `/`), `scripts/verify-live.ps1` (verifikasi domain asli + redirect situs lama), `check-dummy.mjs --md --out=` (daftar DUMMY sebagai Markdown).
+- Keputusan D-015.
+### Diubah
+- Penanda DUMMY dibalik menjadi `false` (bukan dihapus); validator testimoni menerima `false`; tes gate/data/JSON-LD tidak lagi bergantung pada status data contoh.
+- `CONTENT-GUIDE.md`, README project dan root, master prompt, HANDOFF, TODO.
+### Diverifikasi
+- Zip demo diekstrak di Linux (Alpine) dengan struktur & `.htaccess` utuh; `verify-live.ps1` mode demo terhadap Apache lokal 30/30; **gladi go-live** (balik semua DUMMY di salinan data → `check:dummy` nol, `build:launch` lolos, `robots` Allow+Sitemap, tanpa banner demo, HSTS+upgrade-insecure, canonical benar, 84 tes lulus) lalu data asli dipulihkan identik (hash).
+### Catatan
+- Perilaku di hosting nyata (TLS, LiteSpeed, CDN) dan Lighthouse di domain HTTPS asli belum terukur. Tidak ada commit/push.
+
+## 2026-10-20 (sesi #1g — project 001 Tahap 5, belum di-commit)
+### Ditambahkan
+- `scripts/assets.mjs` (CSS Tailwind + JS esbuild ber-hash, code-splitting), dev dependency `esbuild@0.28.2` (MIT); `build-images.mjs` menghasilkan WebP ber-hash + gambar Open Graph JPEG (`ogImages.json`).
+- `src/lib/jsonld.js` + shortcode `ldLocal/ldBreadcrumb/ldProduct/ldArticle` (HardwareStore, Product tanpa `offers` untuk harga DUMMY, Article, BreadcrumbList).
+- Templat `sitemap.xml`, `robots.txt` (noindex saat pra-rilis), `.htaccess` (CSP, header keamanan, cache immutable, paksa HTTPS + host kanonik di produksi, blok dotfile/_deploy, redirect lama), `_deploy/htaccess-situs-lama.txt`.
+- Tes: `jsonld.test.mjs`, 8 tes build baru (OG, JSON-LD, sitemap, `.htaccess`, aset ber-hash) → total 84.
+- Alat ukur: `scripts/verify-htaccess.ps1` + `apache-test.conf` (Apache 2.4 nyata, 49 pemeriksaan), `scripts/lighthouse.ps1` + `lighthouse.sh` + `lighthouse.Dockerfile`.
+- Keputusan D-013, D-014.
+### Diubah
+- `base.njk` (OG + Twitter, CSS/JS ber-hash), katalog (ruang form dicadangkan → CLS 0), `.tile` tanpa latar bawaan (cover artikel gelap kembali), tautan WA awal selalu punya `href` (crawlable).
+- `notes/2-organize/projects/001-inti-niaga-baja-master-prompt.md` — prompt master untuk AI lain (aturan, konteks, keputusan, status, sisa pekerjaan sampai live production). Atas permintaan Bahri.
+- `scripts/lighthouse.Dockerfile` (image alat ukur Chromium + Lighthouse, sekali bangun).
+### Diperbaiki setelah pengukuran
+- `.card` didefinisikan sebelum `.bg-blueprint` (panel hasil kalkulator & kartu visi gelap kembali, kontras lolos); tinggi kalkulator dicadangkan (CLS 0,223 → 0); href tautan penawaran tidak lagi dihapus (SEO 92 → 100).
+- Hasil akhir Lighthouse mobile 6 halaman: 100/100/100/100.
+### Catatan
+- `src/lib/` tidak lagi disalin ke `dist/lib`; dibundel ke JS. Tidak ada commit/push.
+
+## 2026-10-20 (sesi #1f — project 001 Tahap 4, belum di-commit)
+### Ditambahkan
+- `src/lib/`: `weights.js`, `quote-store.js`, `rotation.js`, `map-url.js`, `catalog-filter.js`, `area.js` (logika murni, dipakai browser lewat `/lib/`).
+- `src/assets/js/`: `site.js` (entry), `store`, `badge`, `toast`, `wa-page`, `catalog-page`, `product-page`, `quote-page`, `calc-page`, `area-page`, `map-page`.
+- Halaman `/kalkulator-berat/`; partial `area-check`; `products-index.json.njk` (→ `/assets/products-index.json`).
+- Template: filter+pagination katalog, input jumlah per ukuran, Daftar Penawaran lengkap (form, cetak/PDF, salin pesan), toast, tautan kalkulator (footer & beranda).
+- CSS: `.input`, `.toast`, `.print-only`; template WA `area` & `calc`; 5 pasangan kontras baru; tes `logic.test.mjs` (21) + 3 tes build → total 76.
+- Keputusan D-012.
+### Diubah
+- `validate-data` memakai `isAllowedMapUrl` (path persis `/maps/embed`); pencarian katalog hanya nama+merek; README/CONTENT-GUIDE/HANDOFF/TODO.
+### Catatan
+- Dev server perlu `docker compose restart` setelah mengubah `eleventy.config.js`. Tidak ada commit/push.
+
+## 2026-10-20 (sesi #1e — project 001 Tahap 3, belum di-commit)
+### Ditambahkan
+- Layout `base`/`article`, partial header/footer/wa-float/product-card/article-card/article-cover/breadcrumb/page-head/cta-band.
+- Halaman: beranda, tentang-kami, produk (katalog + 28 detail), kategori (7), galeri, artikel (daftar + 4), kontak, kebijakan-privasi, daftar-penawaran (cangkang), 404.
+- `src/_data/catalog.js`, `nav.json`; `src/assets/icons.svg` (sprite ikon); komponen CSS + token status stok di `main.css`.
+- Shortcode `img` & `icon`, filter `rupiah/dateId/waUrl/sanitize/excerpt/...` di `eleventy.config.js`.
+- `tests/site.test.mjs` (hasil build) + 10 pasangan kontras baru → total 55 tes.
+- Keputusan D-011.
+### Diubah
+- Artikel dipindah ke `src/artikel/posts/` (front matter: `summary`, `cover`; tanpa `image`); gambar AI → `use: "no"`; SKU seeder lebih rapi (re-seed); validator menambah aturan artikel.
+- Docs: README (peta), HANDOFF, TODO, CLAUDE, PROJECT-INDEX, README/CONTENT-GUIDE project.
+### Catatan
+- Belum ada JS interaktif; tidak ada commit/push.
+
+## 2026-10-19 (sesi #1d — project 001 Tahap 2, belum di-commit)
+### Ditambahkan
+- `projects/001-inti-niaga-baja/`: Docker dev lokal (Dockerfile, compose, .dockerignore, .env.example), `package.json` + `package-lock.json` (versi terverifikasi npm), `eleventy.config.js`, `.gitignore`, `.gitattributes`, `README.md`, `CONTENT-GUIDE.md`.
+- `src/_data/*.json` (site, categories, products [28 produk/79 varian DUMMY], services, serviceAreas, advantages, testimonials, about, gallery, redirects, images) + `env.js`; `src/artikel/` (4 artikel migrasi); `src/lib/` (wa, format, text); `src/assets/css/main.css` (token + font-face); `src/index.njk` (placeholder).
+- `scripts/`: seed-dummy, validate-data, check-dummy (gate go-live), build-images, sample-logo-colors.
+- `tests/`: 33 tes (lib, kontras WCAG, data & gate).
+- `img-source/` (33 foto sumber + manifest; tidak di-commit) dan 27 gambar WebP hasil olah di `src/assets/img/`.
+- Keputusan D-008, D-009, D-010; revisi D-006.
+### Diubah
+- `README` (peta file project 001), `CLAUDE`, `HANDOFF`, `TODO`, `PROJECT-INDEX`, `docker-conventions`, `WORKFLOW`, `LEARNINGS` (L-004…L-007), brief/audit/rencana 001.
+### Catatan
+- Tahap 2 hanya setup/data/aset. Tidak ada halaman publik. Tidak ada commit/push.
+
+## 2026-10-19 (sesi #1c — project 001, belum di-commit)
+### Ditambahkan
+- `notes/1-capture/prompts/001-inti-niaga-baja-company-profile.md` (prompt verbatim + keputusan Bahri).
+- `notes/2-organize/projects/001-inti-niaga-baja.md` (brief), `...-audit-situs-lama.md`, `...-rencana-tahap-1.md`.
+### Diubah
+- `PROJECT-INDEX` (baris 001), `DECISIONS` (D-006, D-007), `CLAUDE`, `README` (peta + pengecualian Docker), `docker-conventions`, `projects/README`, `TODO`, `HANDOFF`, `WORKFLOW`, `LEARNINGS`.
+### Catatan
+- Crawl situs lama hanya baca; tidak ada aset diunduh. Tidak ada kode project.
+
 ## 2026-10-19
 ### Ditambahkan
 - Folder `portfolio/company-profile/` beserta `projects/` dan `notes/`.

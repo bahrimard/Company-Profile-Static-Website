@@ -1,0 +1,55 @@
+<footer class="bg-navy-900 text-steel-300 on-dark no-print">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="wrap grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <p class="font-display text-2xl font-bold tracking-wide text-white"><span class="text-orange-400">INTI</span> NIAGA BAJA</p>
+      <p class="text-xs font-semibold uppercase tracking-[0.32em]">{{ site.logoLabel }}</p>
+      <p class="mt-4 text-sm leading-relaxed">{{ site.tagline }}. {{ site.positioning }}</p>
+    </div>
+
+    <div>
+      <h2 class="text-xl text-white">Kontak</h2>
+      <address class="mt-3 space-y-3 text-sm not-italic">
+        <p class="flex gap-2">{% icon "u-pin", "mt-0.5" %}<span>{{ site.name }}<br>{{ site.address.full }}</span></p>
+        <p class="flex gap-2">{% icon "u-whatsapp", "icon-fill mt-0.5" %}<a class="text-white underline underline-offset-4" href="{{ site.contact.whatsapp.number | waUrl(site.waTemplates.general) }}" target="_blank" rel="noopener" data-wa-source="footer">{{ site.contact.whatsapp.display }} ({{ site.contact.whatsapp.label }})</a></p>
+        <p class="flex gap-2">{% icon "u-phone", "mt-0.5" %}<a class="text-white underline underline-offset-4" href="tel:{{ site.contact.phone.tel }}">{{ site.contact.phone.value }}</a></p>
+        <p class="flex gap-2">{% icon "u-mail", "mt-0.5" %}<a class="text-white underline underline-offset-4" href="mailto:{{ site.contact.email.value }}">{{ site.contact.email.value }}</a></p>
+      </address>
+      <h3 class="mt-5 flex items-center gap-2 text-lg text-white">{% icon "u-clock" %}Jam Operasional</h3>
+      <ul class="mt-2 space-y-1 text-sm">
+        {% for r in site.hours.rules %}
+        <li>{{ r.label }}: {{ r.opens | replace(":", ".") }}–{{ r.closes | replace(":", ".") }} {{ site.hours.timezoneLabel }}</li>
+        {% endfor %}
+        <li>{{ site.hours.note }}</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-xl text-white">Menu</h2>
+      <ul class="mt-3 space-y-1 text-sm">
+        {% for item in nav.main %}<li><a class="inline-block py-1 text-white hover:underline" href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}
+        <li><a class="inline-block py-1 text-white hover:underline" href="/daftar-penawaran/">Daftar Penawaran</a></li>
+        <li><a class="inline-block py-1 text-white hover:underline" href="/kalkulator-berat/">Kalkulator Berat</a></li>
+        <li><a class="inline-block py-1 text-white hover:underline" href="/kebijakan-privasi/">Kebijakan Privasi</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-xl text-white">Produk</h2>
+      <ul class="mt-3 space-y-1 text-sm">
+        {% for c in catalog.categories %}<li><a class="inline-block py-1 text-white hover:underline" href="{{ c.url }}">{{ c.name }}</a></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/15">
+    <div class="wrap flex flex-col gap-3 py-5 text-sm sm:flex-row sm:items-center sm:justify-between">
+      <p>© {{ env.buildDate | truncate(4, true, "") }} {{ site.legalName }}. Melayani Cisoka, Kabupaten Tangerang, dan sekitarnya.</p>
+      <p class="flex gap-4">
+        <a class="inline-flex items-center gap-1 text-white underline underline-offset-4" href="{{ site.social.facebook.url }}" target="_blank" rel="noopener noreferrer">Facebook {% icon "u-external", "w-4 h-4" %}</a>
+        <a class="inline-flex items-center gap-1 text-white underline underline-offset-4" href="{{ site.social.instagram.url }}" target="_blank" rel="noopener noreferrer">Instagram {% icon "u-external", "w-4 h-4" %}</a>
+      </p>
+    </div>
+  </div>
+  <div class="page-end-space" aria-hidden="true"></div>
+</footer>

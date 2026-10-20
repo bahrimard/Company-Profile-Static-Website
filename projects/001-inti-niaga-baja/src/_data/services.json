@@ -1,0 +1,62 @@
+[
+  {
+    "id": "baja-profil",
+    "kind": "produk",
+    "title": "Baja Profil & Konstruksi",
+    "icon": "wf",
+    "order": 1,
+    "categorySlugs": ["baja-profil-konstruksi"],
+    "text": "Menyediakan berbagai macam baja profil berkualitas seperti H-Beam, I-Beam, Wide Flange (WF), kanal UNP, dan CNP untuk kebutuhan struktur bangunan, jembatan, serta pabrik skala besar maupun kecil.",
+    "source": "situs-lama"
+  },
+  {
+    "id": "besi-beton-wiremesh",
+    "kind": "produk",
+    "title": "Besi Beton & Wiremesh",
+    "icon": "rebar",
+    "order": 2,
+    "categorySlugs": ["besi-beton-wiremesh"],
+    "text": "Sedia besi beton (polos dan ulir) dalam berbagai ukuran standar SNI, serta wiremesh untuk memperkuat konstruksi cor beton jalan, gedung, dan pondasi agar lebih kokoh dan tahan lama.",
+    "source": "situs-lama"
+  },
+  {
+    "id": "pipa-hollow",
+    "kind": "produk",
+    "title": "Pipa Besi & Hollow",
+    "icon": "hollow",
+    "order": 3,
+    "categorySlugs": ["pipa-besi-hollow"],
+    "text": "Beragam pilihan pipa besi (hitam, galvanis, seamless) dan besi hollow (persegi/kotak) yang cocok untuk pembuatan rangka, pagar, instalasi industri, gas, air, hingga kebutuhan fabrikasi.",
+    "source": "situs-lama"
+  },
+  {
+    "id": "baja-ringan-atap",
+    "kind": "produk",
+    "title": "Baja Ringan & Penutup Atap",
+    "icon": "roof",
+    "order": 4,
+    "categorySlugs": ["baja-ringan", "atap-penutup-atap"],
+    "text": "Menyediakan material baja ringan, truss, reng, serta beragam atap spandek, bondek, dan seng berkualitas tinggi yang tahan karat, presisi, dan efisien untuk konstruksi atap modern.",
+    "source": "situs-lama"
+  },
+  {
+    "id": "distribusi-pengiriman",
+    "kind": "layanan",
+    "title": "Distribusi & Pengiriman Cepat",
+    "icon": "truck",
+    "order": 5,
+    "categorySlugs": [],
+    "text": "Kami memiliki armada logistik yang andal dan siap mengirimkan pesanan material Anda tepat waktu ke berbagai wilayah operasional, dengan jaminan keamanan muatan hingga sampai di lokasi proyek.",
+    "source": "situs-lama"
+  },
+  {
+    "id": "konsultasi-estimasi",
+    "kind": "layanan",
+    "title": "Konsultasi & Estimasi Kebutuhan",
+    "icon": "calc",
+    "order": 6,
+    "categorySlugs": [],
+    "text": "Tim kami siap membantu Anda menghitung estimasi volume dan spesifikasi material besi-baja yang dibutuhkan proyek Anda, supaya lebih hemat biaya tanpa mengurangi standar keamanan.",
+    "source": "situs-lama"
+  }
+]

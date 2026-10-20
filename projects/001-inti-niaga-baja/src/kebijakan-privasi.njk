@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+title: Kebijakan Privasi
+description: "Kebijakan privasi situs Inti Niaga Baja: data apa yang kami simpan, bagaimana Daftar Penawaran bekerja, dan layanan pihak ketiga yang digunakan."
+permalink: /kebijakan-privasi/index.html
+---
+{% set heading = "Kebijakan Privasi" %}
+{% set lead = "Ringkas dan apa adanya: situs ini tidak meminta akun, tidak memiliki formulir, dan tidak menyimpan data pribadi Anda di server kami." %}
+{% set crumbs = [{ label: "Beranda", url: "/" }, { label: "Kebijakan Privasi" }] %}
+{% include "partials/page-head.njk" %}
+
+<div class="wrap py-10">
+  <div class="prose-article">
+    <p>Terakhir diperbarui: {{ env.buildDate | dateId }}. Berlaku untuk situs {{ site.name }} ({{ site.legalName }}).</p>
+
+    <h2>Data yang kami kumpulkan</h2>
+    <p>Situs ini <strong>tidak</strong> memiliki akun pelanggan, formulir, atau pembayaran online. Kami tidak menyimpan nama, nomor telepon, atau alamat Anda di server situs ini.</p>
+
+    <h2>Daftar Penawaran</h2>
+    <p>Produk yang Anda tambahkan ke Daftar Penawaran disimpan <strong>hanya di browser Anda</strong> (penyimpanan lokal). Data ini tidak dikirim ke server kami dan dapat Anda hapus kapan saja lewat halaman Daftar Penawaran atau dengan membersihkan data situs di browser.</p>
+
+    <h2>WhatsApp</h2>
+    <p>Tombol WhatsApp membuka aplikasi atau situs WhatsApp dengan pesan yang sudah terisi. Pesan baru terkirim setelah Anda menekannya sendiri. Setelah itu, percakapan Anda tunduk pada kebijakan privasi WhatsApp.</p>
+
+    <h2>Peta Google</h2>
+    <p>Peta pada halaman Kontak hanya dimuat setelah Anda menekan tombol. Saat dimuat, Google dapat memasang cookie dan menerima alamat IP Anda sesuai kebijakan privasi Google.</p>
+
+    <h2>Cookie dan pelacakan</h2>
+    <p>Situs ini tidak memakai cookie iklan, tidak memuat skrip pelacak pihak ketiga, dan memuat semua huruf serta gambar dari server kami sendiri.</p>
+
+    <h2>Kontak</h2>
+    <p>Pertanyaan tentang privasi dapat dikirim ke <a href="mailto:{{ site.contact.email.value }}">{{ site.contact.email.value }}</a> atau lewat WhatsApp {{ site.contact.whatsapp.display }}.</p>
+  </div>
+</div>

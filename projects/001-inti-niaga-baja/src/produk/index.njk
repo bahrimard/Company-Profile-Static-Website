@@ -1,0 +1,74 @@
+---
+layout: layouts/base.njk
+title: Katalog Produk Besi, Baja Ringan & Atap
+description: "Katalog produk Inti Niaga Baja: baja profil, besi beton, pipa dan hollow, baja ringan, atap, aksesoris, dan perlengkapan las. Lihat ukuran, spesifikasi, stok, lalu pesan lewat WhatsApp."
+permalink: /produk/index.html
+---
+{% set heading = "Katalog Produk" %}
+{% set lead = "Pilih kategori atau gulir daftar di bawah. Setiap produk punya pilihan ukuran, spesifikasi, status stok, dan tombol pesan lewat WhatsApp." %}
+{% set crumbs = [{ label: "Beranda", url: "/" }, { label: "Produk" }] %}
+{% include "partials/page-head.njk" %}
+
+<div class="wrap py-8">
+  <nav aria-label="Kategori produk">
+    <ul class="flex flex-wrap gap-2">
+      {% for c in catalog.categories %}
+      <li><a href="{{ c.url }}" class="btn btn-sm btn-outline">{{ c.name }} <span class="font-normal">({{ c.count }})</span></a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  {# Kontrol filter: tampil hanya bila JavaScript aktif (peningkatan progresif) #}
+  {# Tinggi dicadangkan per breakpoint agar tidak ada pergeseran tata letak (CLS) saat form muncul #}
+  <div class="mt-6 min-h-[17.1rem] sm:min-h-[11.4rem] lg:min-h-[6.3rem]">
+  <noscript><p class="card p-4 text-sm text-steel-600">Pencarian dan filter membutuhkan JavaScript. Gulir daftar di bawah, atau pakai tautan kategori di atas.</p></noscript>
+  <form data-catalog-filter class="card grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-[2fr_1.5fr_1fr_auto]" role="search" aria-label="Cari dan saring produk" hidden>
+    <div>
+      <label for="f-q" class="block text-sm font-semibold">Cari nama produk</label>
+      <input id="f-q" type="search" maxlength="60" autocomplete="off" placeholder="mis. hollow 40, spandek, besi beton" class="input mt-1 w-full" data-f-q>
+    </div>
+    <div>
+      <label for="f-kategori" class="block text-sm font-semibold">Kategori</label>
+      <select id="f-kategori" class="input mt-1 w-full" data-f-kategori>
+        <option value="">Semua kategori</option>
+        {% for c in catalog.categories %}<option value="{{ c.slug }}">{{ c.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="f-stok" class="block text-sm font-semibold">Ketersediaan</label>
+      <select id="f-stok" class="input mt-1 w-full" data-f-stok>
+        <option value="">Semua</option>
+        <option value="tersedia">Tersedia</option>
+        <option value="inden">Inden</option>
+        <option value="habis">Habis</option>
+      </select>
+    </div>
+    <div class="flex items-end"><button type="button" class="btn btn-sm btn-outline btn-block" data-f-reset hidden>Reset</button></div>
+  </form>
+  </div>
+  <p class="mt-3 min-h-5 text-sm text-steel-600" data-catalog-count aria-live="polite"></p>
+  <div data-catalog-empty hidden class="card mt-4 p-6">
+    <h2 class="text-2xl text-navy-700">Produk tidak ditemukan</h2>
+    <p class="mt-1 text-steel-600">Coba kata kunci lain atau reset filter. Atau tanyakan langsung — kami bantu carikan.</p>
+    <a href="{{ site.contact.whatsapp.number | waUrl(site.waTemplates.general) }}" class="btn btn-wa mt-3" target="_blank" rel="noopener" data-wa-source="katalog-kosong">{% icon "u-whatsapp", "icon-fill" %}Tanya via WhatsApp</a>
+  </div>
+
+  <div id="katalog" data-catalog>
+    {% for c in catalog.categories %}
+    <section class="mt-10" aria-labelledby="kat-{{ c.slug }}" data-category-section="{{ c.slug }}">
+      <h2 id="kat-{{ c.slug }}" class="flex items-center gap-3 text-3xl text-navy-700">{% icon "i-" + c.icon, "h-9 w-9" %}<a href="{{ c.url }}" class="hover:underline">{{ c.name }}</a></h2>
+      <p class="mt-1 max-w-3xl text-steel-600">{{ c.summary }}</p>
+      <div class="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {% for p in c.products %}{% include "partials/product-card.njk" %}{% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+
+  <nav data-catalog-pager hidden class="mt-10 flex items-center justify-center gap-4" aria-label="Halaman katalog">
+    <button type="button" class="btn btn-sm btn-outline" data-pager-prev>‹ Sebelumnya</button>
+    <span class="text-sm font-semibold" data-pager-label></span>
+    <button type="button" class="btn btn-sm btn-outline" data-pager-next>Berikutnya ›</button>
+  </nav>
+</div>
+{% include "partials/cta-band.njk" %}

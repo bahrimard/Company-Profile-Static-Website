@@ -21,7 +21,7 @@ Status saat ini: repo sudah di-init (`main`), remote `origin` terpasang, sudah a
 2. **Organize** — buat brief dari `templates/project-brief.md` → `notes/2-organize/projects/NNN-slug.md`. Daftarkan di `PROJECT-INDEX.md` (nomor, port, status `PLANNED`).
 3. **Klarifikasi** — kalau prompt ambigu pada hal yang memang keputusan Bahri, tanya; selain itu pilih default masuk akal & catat di brief.
 4. **Bangun** — buat `projects/NNN-slug/` dengan file wajib (lihat `projects/README.md`).
-5. **Verifikasi** — `docker compose up --build`, cek jalan; tulis hasil di README project.
+5. **Verifikasi** — `docker compose up --build`, cek jalan; tulis hasil di README project. Untuk project statis seperti 001: `docker compose run --rm app npm test` dan `npm run build`.
 6. **Catat** — update `TODO.md`, `HANDOFF.md`, `notes/CHANGELOG.md`, `PROJECT-INDEX.md` (status), `DECISIONS.md` bila ada keputusan.
 7. **Distill & Express** — tambah pelajaran ke `3-distill/LEARNINGS.md`; rencana output ke `4-express/EXPRESS-PIPELINE.md`.
 8. **Tanya Bahri** sebelum commit/push.

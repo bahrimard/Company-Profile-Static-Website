@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "baja-profil-konstruksi",
+    "name": "Baja Profil & Konstruksi",
+    "icon": "wf",
+    "order": 1,
+    "summary": "H-Beam, I-Beam, Wide Flange (WF), kanal UNP, dan CNP untuk struktur bangunan, jembatan, serta pabrik.",
+    "description": "Berbagai baja profil untuk kebutuhan struktur bangunan, jembatan, dan pabrik skala besar maupun kecil. Tersedia H-Beam, I-Beam, Wide Flange (WF), kanal UNP, dan CNP dalam beragam ukuran."
+  },
+  {
+    "slug": "besi-beton-wiremesh",
+    "name": "Besi Beton & Wiremesh",
+    "icon": "rebar",
+    "order": 2,
+    "summary": "Besi beton polos dan ulir standar SNI, wiremesh, serta kawat bendrat untuk cor beton.",
+    "description": "Besi beton polos dan ulir berbagai ukuran standar SNI, wiremesh untuk memperkuat cor beton jalan, gedung, dan pondasi, serta kawat bendrat untuk pengikatan."
+  },
+  {
+    "slug": "pipa-besi-hollow",
+    "name": "Pipa & Besi Hollow",
+    "icon": "hollow",
+    "order": 3,
+    "summary": "Pipa besi hitam, galvanis, seamless, dan besi hollow kotak/persegi panjang untuk rangka dan fabrikasi.",
+    "description": "Pipa besi (hitam, galvanis, seamless) dan besi hollow (persegi/kotak dan persegi panjang) untuk rangka, pagar, instalasi industri, gas, air, dan kebutuhan fabrikasi."
+  },
+  {
+    "slug": "baja-ringan",
+    "name": "Baja Ringan",
+    "icon": "cchannel",
+    "order": 4,
+    "summary": "Kanal C/truss dan reng baja ringan untuk rangka atap yang kuat, presisi, dan tahan karat.",
+    "description": "Material baja ringan berupa kanal C (truss) dan reng untuk rangka atap, kanopi, dan struktur ringan yang cepat dipasang dan tahan karat."
+  },
+  {
+    "slug": "atap-penutup-atap",
+    "name": "Atap & Penutup Atap",
+    "icon": "roof",
+    "order": 5,
+    "summary": "Spandek, bondek, seng, genteng metal pasir, dan atap gelombang transparan.",
+    "description": "Beragam penutup atap: spandek, bondek, seng gelombang, genteng metal pasir, dan atap gelombang transparan yang tahan karat dan efisien untuk konstruksi atap modern."
+  },
+  {
+    "slug": "aksesoris-atap",
+    "name": "Aksesoris Atap",
+    "icon": "ridge",
+    "order": 6,
+    "summary": "Nok spandek, nok genteng pasir, nok translucent, aluminium foil, dan sekrup atap.",
+    "description": "Pelengkap pemasangan atap: nok spandek, nok genteng pasir, nok translucent, aluminium foil, dan sekrup self-drilling."
+  },
+  {
+    "slug": "perlengkapan-las",
+    "name": "Perlengkapan Las",
+    "icon": "electrode",
+    "order": 7,
+    "summary": "Kawat las (elektroda) berbagai diameter untuk kebutuhan pengelasan.",
+    "description": "Kawat las/elektroda untuk pengelasan konstruksi dan fabrikasi dalam beberapa pilihan diameter."
+  }
+]

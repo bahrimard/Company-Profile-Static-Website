@@ -1,0 +1,131 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: catalog.products
+  size: 1
+  alias: product
+  addAllPagesToCollections: true
+permalink: "/produk/{{ product.slug }}/index.html"
+eleventyComputed:
+  title: "{{ product.name | safe }}"
+  description: "{{ product.name | safe }} ({{ product.categoryName | safe }}) di {{ site.name }}, {{ site.address.district }}: pilihan ukuran, spesifikasi, dan pemesanan lewat WhatsApp."
+  ogImage: "{{ ogImages.products[product.slug] }}"
+---
+{% ldProduct product, site, env, ogImages %}
+{% set crumbs = [{ label: "Beranda", url: "/" }, { label: "Produk", url: "/produk/" }, { label: product.categoryName, url: product.categoryUrl }, { label: product.name }] %}
+<section class="border-b border-steel-300 bg-steel-50">
+  <div class="wrap py-4 text-steel-600">{% include "partials/breadcrumb.njk" %}</div>
+</section>
+
+<section class="wrap grid gap-8 py-8 lg:grid-cols-2 lg:gap-12" aria-labelledby="produk-judul">
+  {# Galeri foto #}
+  <div>
+    {% if product.hasPhoto %}
+      <div class="overflow-hidden rounded-lg border border-steel-300 bg-steel-50">{% img product.photos[0].id, product.photos[0].alt, "(min-width: 64rem) 560px, 100vw", "w-full", "eager", "high" %}</div>
+      {% if product.photos.length > 1 %}
+      <ul class="mt-3 grid grid-cols-3 gap-3">
+        {% for ph in product.photos %}{% if not loop.first %}
+        <li class="overflow-hidden rounded-md border border-steel-300 bg-steel-50">{% img ph.id, ph.alt, "(min-width: 64rem) 180px, 33vw", "aspect-[4/3] w-full object-cover", "lazy" %}</li>
+        {% endif %}{% endfor %}
+      </ul>
+      {% endif %}
+    {% else %}
+      <div class="tile bg-blueprint-light rounded-lg border border-steel-300" role="img" aria-label="Foto {{ product.name }} belum tersedia">
+        <div class="flex flex-col items-center gap-3 text-center">
+          {% icon product.categoryIcon, "h-28 w-28 text-navy-700" %}
+          <span class="text-sm font-semibold text-steel-600">Foto produk menyusul</span>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  {# Info utama #}
+  <div>
+    <p class="text-sm font-semibold uppercase tracking-wide text-steel-600"><a href="{{ product.categoryUrl }}" class="underline underline-offset-4 hover:no-underline">{{ product.categoryName }}</a></p>
+    <h1 id="produk-judul" class="mt-1 text-4xl text-navy-700 sm:text-5xl">{{ product.name }}</h1>
+    <p class="mt-3 flex flex-wrap items-center gap-2">
+      <span class="badge badge-{{ product.stockKey }}">{% if product.stockKey == "habis" %}{% icon "u-x", "h-4 w-4" %}{% else %}{% icon "u-check", "h-4 w-4" %}{% endif %}{{ product.stockLabel }}</span>
+      {% if product.standard %}<span class="chip">{{ product.standard }}</span>{% endif %}
+      {% if product.brand %}<span class="chip">Merek: {{ product.brand }}</span>{% endif %}
+    </p>
+    <p class="mt-4 text-lg leading-relaxed">{{ product.description }}</p>
+
+    {% if product.extraSpecs.length %}
+    <dl class="mt-5 grid gap-x-6 gap-y-2 rounded-lg bg-steel-50 p-4 text-sm sm:grid-cols-2">
+      {% for s in product.extraSpecs %}<div><dt class="font-semibold text-steel-600">{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}
+    </dl>
+    {% endif %}
+
+    <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+      {% set generalMsg = ("Halo Inti Niaga Baja, saya tertarik dengan " + product.name + ". Link: " + (product.url | absUrl(env.siteUrl)) + ". Mohon info harga dan ketersediaannya.") %}
+      <a href="{{ site.contact.whatsapp.number | waUrl(generalMsg) }}" class="btn btn-wa" target="_blank" rel="noopener" data-wa-source="produk" data-product="{{ product.slug }}">{% icon "u-whatsapp", "icon-fill" %}Tanya produk ini via WhatsApp</a>
+      <a href="#ukuran" class="btn btn-outline">Lihat ukuran &amp; harga</a>
+    </div>
+  </div>
+</section>
+
+{# Tabel varian #}
+<section class="bg-white pb-10" id="ukuran" aria-labelledby="ukuran-judul">
+  <div class="wrap">
+    <h2 id="ukuran-judul" class="text-3xl text-navy-700">Pilihan ukuran &amp; harga</h2>
+    <p class="mt-1 text-sm text-steel-600">Harga dapat berubah mengikuti pasar; tanggal pembaruan tertera pada tiap harga. Hubungi kami untuk harga terbaik, terutama untuk jumlah besar.</p>
+    <div class="mt-5">
+      <table class="spec-table" data-variants data-wa-number="{{ site.contact.whatsapp.number }}" data-wa-template="{{ site.waTemplates.product }}" data-product-name="{{ product.name }}" data-product-url="{{ product.url | absUrl(env.siteUrl) }}">
+        <caption class="sr-only">Pilihan ukuran, harga, dan stok {{ product.name }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Ukuran</th>
+            {% if product.cols.thickness %}<th scope="col">Tebal</th>{% endif %}
+            {% if product.cols.length %}<th scope="col">Panjang</th>{% endif %}
+            {% if product.cols.weight %}<th scope="col">Berat*</th>{% endif %}
+            <th scope="col">Satuan</th>
+            <th scope="col">Harga</th>
+            <th scope="col">Stok</th>
+            <th scope="col"><span class="sr-only">Pesan</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for v in product.variants %}
+          <tr data-sku="{{ v.sku }}" data-variant-label="{{ v.label }}" data-unit="{{ v.unitLabel }}">
+            <td data-label="Ukuran"><div class="cell"><strong>{{ v.size }}</strong><span class="block text-xs text-steel-600">Kode {{ v.sku }}</span></div></td>
+            {% if product.cols.thickness %}<td data-label="Tebal"><div class="cell">{{ v.thicknessText or "–" }}</div></td>{% endif %}
+            {% if product.cols.length %}<td data-label="Panjang"><div class="cell">{{ v.lengthText or "–" }}</div></td>{% endif %}
+            {% if product.cols.weight %}<td data-label="Berat*"><div class="cell">{{ v.weightText or "–" }}</div></td>{% endif %}
+            <td data-label="Satuan"><div class="cell">{{ v.unitLabel }}</div></td>
+            <td data-label="Harga">
+              <div class="cell">
+              {% if v.priceText %}<strong>{{ v.priceText }}</strong>/{{ v.unitLabel }}<span class="block text-xs text-steel-600">diperbarui {{ v.priceDateText }}{% if v.dummy %} · harga contoh{% endif %}</span>
+              {% else %}<span class="font-semibold">Hubungi kami untuk harga terbaik</span>{% endif %}
+              </div>
+            </td>
+            <td data-label="Stok"><div class="cell"><span class="badge badge-{{ v.stock }}">{{ v.stockLabel }}</span></div></td>
+            <td data-label="">
+              {% set msg = site.waTemplates.product | fillTpl({ produk: product.name, varian: v.label, jumlah: 1, satuan: v.unitLabel, url: (product.url | absUrl(env.siteUrl)) }) %}
+              <div class="flex w-full flex-col gap-2 md:items-end">
+                <label class="js-only flex items-center justify-between gap-2 text-sm font-semibold md:justify-end" hidden>Jumlah<input type="number" inputmode="numeric" min="1" max="99999" value="1" class="input w-24" data-qty aria-label="Jumlah {{ v.unitLabel }} untuk {{ v.size }}"></label>
+                <a href="{{ site.contact.whatsapp.number | waUrl(msg) }}" class="btn btn-sm btn-wa btn-block md:w-auto" target="_blank" rel="noopener" data-wa-source="produk" data-product="{{ product.slug }}" data-sku="{{ v.sku }}">{% icon "u-whatsapp", "icon-fill" %}Pesan</a>
+                <button type="button" class="js-only btn btn-sm btn-outline btn-block md:w-auto" data-quote-add data-product="{{ product.slug }}" data-sku="{{ v.sku }}" hidden>{% icon "u-list" %}Tambah ke Daftar</button>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if product.cols.weight %}<p class="mt-3 text-xs text-steel-600">*Berat teoritis per satuan; berat nyata dapat sedikit berbeda.</p>{% endif %}
+    <p class="mt-5 text-sm">Butuh beberapa item sekaligus? <a href="/daftar-penawaran/" class="font-semibold text-orange-700 underline underline-offset-4">Buka Daftar Penawaran</a> lalu kirim semuanya dalam satu pesan WhatsApp.</p>
+  </div>
+</section>
+
+{% set related = catalog.related(product) %}
+{% if related.length %}
+<section class="bg-steel-50 py-12" aria-labelledby="terkait-judul">
+  <div class="wrap">
+    <h2 id="terkait-judul" class="section-title">Produk terkait</h2>
+    <div class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {% for p in related %}{% include "partials/product-card.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% include "partials/cta-band.njk" %}

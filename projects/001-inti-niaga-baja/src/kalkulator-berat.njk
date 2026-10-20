@@ -1,0 +1,94 @@
+---
+layout: layouts/base.njk
+title: Kalkulator Berat Besi & Baja
+description: "Hitung perkiraan berat besi beton, hollow, pipa, dan plat baja untuk estimasi kebutuhan proyek. Gratis, langsung di browser, lalu minta penawaran lewat WhatsApp."
+permalink: /kalkulator-berat/index.html
+---
+{% set heading = "Kalkulator Berat Besi & Baja" %}
+{% set lead = "Perkirakan berat teoritis material untuk menghitung kebutuhan dan ongkos angkut. Hasil bersifat perkiraan; berat nyata mengikuti toleransi pabrik." %}
+{% set crumbs = [{ label: "Beranda", url: "/" }, { label: "Kalkulator Berat" }] %}
+{% include "partials/page-head.njk" %}
+
+{% macro field(id, name, label, value, hint) %}
+<div>
+  <label for="{{ id }}" class="block text-sm font-semibold">{{ label }}</label>
+  <input id="{{ id }}" name="{{ name }}" type="text" inputmode="decimal" autocomplete="off" value="{{ value }}" maxlength="10" class="input mt-1 w-full">
+  {% if hint %}<p class="mt-1 text-xs text-steel-600">{{ hint }}</p>{% endif %}
+</div>
+{% endmacro %}
+
+<div class="wrap grid gap-8 py-10 lg:grid-cols-[1.2fr_1fr]">
+  <section aria-labelledby="hitung-judul">
+    <h2 id="hitung-judul" class="section-title">Hitung berat</h2>
+
+    {# Tinggi dicadangkan (hasil ukur per breakpoint) agar form yang muncul lewat JS tidak menggeser konten (CLS) #}
+    <div class="mt-4 min-h-[28.4rem] sm:min-h-[23.1rem]">
+    <p class="card p-5" data-calc-nojs>Kalkulator ini membutuhkan JavaScript. Aktifkan JavaScript, atau kirim ukuran material Anda lewat <a class="font-semibold text-orange-700 underline underline-offset-4" href="{{ site.contact.whatsapp.number | waUrl(site.waTemplates.general) }}" target="_blank" rel="noopener">WhatsApp</a> dan kami hitungkan.</p>
+
+    <form data-calc class="card space-y-5 p-5" data-wa-number="{{ site.contact.whatsapp.number }}" data-wa-template="{{ site.waTemplates.calc }}" hidden>
+      <div>
+        <label for="c-shape" class="block text-sm font-semibold">Jenis material</label>
+        <select id="c-shape" class="input mt-1 w-full" data-calc-shape>
+          <option value="bar">Besi beton (polos/ulir)</option>
+          <option value="hollow">Besi hollow (kotak / persegi panjang)</option>
+          <option value="pipe">Pipa bulat</option>
+          <option value="plate">Plat / lembaran</option>
+        </select>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2" data-shape-group="bar">
+        {{ field("c-bar-d", "d", "Diameter (mm)", "13", "mis. 10, 13, 16, 19") }}
+        {{ field("c-bar-len", "length", "Panjang per batang (m)", "12") }}
+        {{ field("c-bar-qty", "qty", "Jumlah batang", "10") }}
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2" data-shape-group="hollow" hidden>
+        {{ field("c-h-a", "a", "Sisi A (mm)", "40") }}
+        {{ field("c-h-b", "b", "Sisi B (mm)", "40", "Hollow kotak: A = B") }}
+        {{ field("c-h-t", "t", "Tebal (mm)", "1,2") }}
+        {{ field("c-h-len", "length", "Panjang per batang (m)", "6") }}
+        {{ field("c-h-qty", "qty", "Jumlah batang", "20") }}
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2" data-shape-group="pipe" hidden>
+        {{ field("c-p-od", "od", "Diameter luar (mm)", "60,3") }}
+        {{ field("c-p-t", "t", "Tebal dinding (mm)", "2,9") }}
+        {{ field("c-p-len", "length", "Panjang per batang (m)", "6") }}
+        {{ field("c-p-qty", "qty", "Jumlah batang", "5") }}
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2" data-shape-group="plate" hidden>
+        {{ field("c-pl-t", "t", "Tebal (mm)", "6") }}
+        {{ field("c-pl-w", "w", "Lebar (m)", "1,22") }}
+        {{ field("c-pl-l", "l", "Panjang (m)", "2,44") }}
+        {{ field("c-pl-qty", "qty", "Jumlah lembar", "2") }}
+      </div>
+
+      <p class="rounded-lg bg-warn-100 p-3 text-sm text-warn-900" data-calc-error role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary">Hitung</button>
+    </form>
+    </div>
+  </section>
+
+  <aside class="space-y-4" aria-label="Hasil perhitungan">
+    <div class="min-h-[23.6rem] sm:min-h-[22.4rem]">
+    <div class="card bg-blueprint on-dark p-6" data-calc-result hidden aria-live="polite">
+      <h2 class="text-2xl text-white">Perkiraan berat</h2>
+      <dl class="mt-3 space-y-3">
+        <div><dt class="text-sm text-steel-300">Per satuan</dt><dd class="font-display text-3xl font-bold text-orange-400" data-r-piece></dd></div>
+        <div><dt class="text-sm text-steel-300">Total</dt><dd class="font-display text-5xl font-bold text-white" data-r-total></dd></div>
+        <div><dt class="text-sm text-steel-300">Setara</dt><dd class="text-xl font-semibold text-white" data-r-ton></dd></div>
+      </dl>
+      <a href="{{ site.contact.whatsapp.number | waUrl(site.waTemplates.general) }}" class="btn btn-wa mt-5" target="_blank" rel="noopener" data-calc-wa data-wa-source="kalkulator">{% icon "u-whatsapp", "icon-fill" %}Minta penawaran untuk hitungan ini</a>
+    </div>
+    </div>
+    <div class="card p-5 text-sm leading-relaxed text-steel-600">
+      <h2 class="text-xl text-navy-700">Cara menghitung</h2>
+      <ul class="mt-2 list-disc space-y-1 pl-5">
+        <li>Massa jenis baja dipakai 7,85 g/cm³.</li>
+        <li>Besi beton: 0,00617 × diameter² kg per meter.</li>
+        <li>Hollow & pipa dihitung dari luas penampang dinding.</li>
+        <li>Plat: tebal × lebar × panjang × 7,85.</li>
+        <li>Untuk baja profil (WF, H-Beam, UNP) lihat berat per meter pada tabel produk atau tanyakan ke kami.</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+{% include "partials/cta-band.njk" %}

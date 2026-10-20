@@ -1,0 +1,38 @@
+{
+  "_comment": "Katalog gambar (kurasi manual). file = path relatif ke img-source/. use: ok = layak pakai; review = perlu keputusan Bahri/verifikasi; no = JANGAN dipakai/diproses. Hasil olah (WebP + ukuran) dibuat oleh scripts/build-images.mjs ke src/assets/img dan src/_data/imageSizes.json. Semua foto produk lama diduga gambar internet/stok (bukan foto sendiri) sampai dikonfirmasi klien.",
+  "items": [
+    { "id": "logo-full", "file": "original/logo/logo-niagabaja.jpeg", "kind": "logo", "use": "ok", "alt": "Logo Inti Niaga Baja Toko Besi", "note": "Logo asli dari situs lama (JPEG 1254px, latar putih). Perlu versi vektor/PNG transparan dari klien." },
+
+    { "id": "p-kawat-bendrat", "file": "original/produk/wa-2026-10-09-at-00-54-48.jpeg", "kind": "produk", "use": "review", "alt": "Gulungan kawat bendrat dari baja", "note": "Kemungkinan foto internet; kualitas rendah (550px)." },
+    { "id": "p-wiremesh", "file": "original/produk/wa-2026-10-09-at-00-54-48-1.jpeg", "kind": "produk", "use": "review", "alt": "Tumpukan wiremesh untuk cor beton", "note": "Resolusi rendah, latar putih." },
+    { "id": "p-sekrup-self-drilling", "file": "original/produk/wa-2026-10-09-at-00-54-49.jpeg", "kind": "produk", "use": "review", "alt": "Sekrup self drilling untuk atap dalam kemasan dus", "note": "Merek PROFIT terlihat di kemasan; verifikasi apakah toko menjual merek ini." },
+    { "id": "p-nok-spandek", "file": "original/produk/wa-2026-10-09-at-00-54-49-1.jpeg", "kind": "produk", "use": "review", "alt": "Nok spandek berwarna merah", "note": "Latar putih; kemungkinan foto internet." },
+    { "id": "p-bondek", "file": "original/produk/wa-2026-10-09-at-00-54-49-2.jpeg", "kind": "produk", "use": "review", "alt": "Lembaran bondek (floor deck) galvanis", "note": "Kemungkinan foto internet." },
+    { "id": "p-nok-spandek-banner", "file": "original/produk/wa-2026-10-09-at-00-54-50.jpeg", "kind": "produk", "use": "no", "alt": "Nok spandek merah pada materi promosi pihak lain", "note": "DITOLAK: gambar berupa banner promosi pihak lain (pita biru/kuning)." },
+    { "id": "p-spandek-merah", "file": "original/produk/wa-2026-10-09-at-00-54-50-1.jpeg", "kind": "produk", "use": "review", "alt": "Tumpukan atap spandek warna merah bata", "note": "Kemungkinan foto internet." },
+    { "id": "p-spandek-silver", "file": "original/produk/wa-2026-10-09-at-00-54-50-2.jpeg", "kind": "produk", "use": "review", "alt": "Tiga lembar atap spandek warna perak", "note": "Kemungkinan foto internet." },
+    { "id": "p-nok-jurai-translucent", "file": "original/produk/wa-2026-10-09-at-00-54-51.jpeg", "kind": "produk", "use": "no", "alt": "Nok jurai atap UPVC translucent", "note": "DITOLAK: memuat logo dan nama perusahaan lain (Aman Roof)." },
+    { "id": "p-nok-genteng-pasir", "file": "original/produk/wa-2026-10-09-at-00-54-51-1.jpeg", "kind": "produk", "use": "review", "alt": "Nok genteng metal pasir berwarna merah muda", "note": "Kemungkinan foto internet." },
+    { "id": "p-atap-transparan", "file": "original/produk/wa-2026-10-09-at-00-54-51-2.jpeg", "kind": "produk", "use": "review", "alt": "Lembaran atap gelombang transparan", "note": "Kemungkinan foto internet; kecil (350px)." },
+    { "id": "p-aluminium-foil", "file": "original/produk/wa-2026-10-09-at-00-54-52-1.jpeg", "kind": "produk", "use": "review", "alt": "Gulungan aluminium foil untuk lapisan atap", "note": "Kemungkinan foto internet." },
+    { "id": "p-kanal-c", "file": "original/produk/wa-2026-10-09-at-00-54-52-2.jpeg", "kind": "produk", "use": "review", "alt": "Tumpukan kanal C baja ringan", "note": "Kemungkinan foto sendiri/gudang; verifikasi." },
+    { "id": "p-kawat-las", "file": "original/produk/wa-2026-10-09-at-00-54-53.jpeg", "kind": "produk", "use": "review", "alt": "Kotak kawat las (elektroda) di bengkel las", "note": "Poster bergaya promosi; merek NIKKO STEEL terlihat; verifikasi merek dan hak pakai." },
+
+    { "id": "g-genteng-metal-pasir", "file": "original/galeri/wa-2026-10-09-at-00-54-52.jpeg", "kind": "produk", "use": "review", "alt": "Tumpukan genteng metal pasir warna merah", "note": "Dipakai di galeri lama (bercampur dengan produk). Pakai sebagai foto produk kedua." },
+    { "id": "g-bondek-berkarat", "file": "original/galeri/wa-2026-10-09-at-00-54-54.jpeg", "kind": "produk", "use": "review", "alt": "Tumpukan bondek galvanis", "note": "Foto galeri lama; cocok sebagai foto produk bondek." },
+    { "id": "g-bondek-galvanis", "file": "original/galeri/wa-2026-10-09-at-00-54-54-1.jpeg", "kind": "produk", "use": "review", "alt": "Bondek galvanis ditumpuk", "note": "Foto galeri lama; cocok sebagai foto produk bondek." },
+    { "id": "g-atap-merah-rumah", "file": "original/galeri/wa-2026-10-09-at-00-54-55.jpeg", "kind": "proyek", "use": "review", "alt": "Atap spandek merah terpasang pada sebuah bangunan", "note": "Asal foto belum jelas (kemungkinan bukan proyek sendiri)." },
+    { "id": "g-spandek-merah-tumpuk", "file": "original/galeri/wa-2026-10-09-at-00-54-55-1.jpeg", "kind": "produk", "use": "review", "alt": "Tumpukan panjang atap spandek merah", "note": "Foto galeri lama; cocok sebagai foto produk spandek." },
+    { "id": "g-spandek-gudang", "file": "original/galeri/wa-2026-10-09-at-00-54-55-2.jpeg", "kind": "produk", "use": "review", "alt": "Atap spandek merah dan perak di dalam gudang", "note": "Foto galeri lama; asal belum jelas." },
+
+    { "id": "s-toko-truk-pengiriman", "file": "original/lain/wa-2026-10-07-at-02-16-57.jpeg", "kind": "toko", "use": "review", "alt": "Truk pengangkut material baja di depan Toko Besi Niaga Baja", "note": "FOTO ASLI TOKO. Papan nama memuat nomor lama; plat truk terlihat sebagian. Pertimbangkan crop/blur." },
+    { "id": "s-rangka-atap-proyek", "file": "original/lain/wa-2026-10-07-at-02-16-57-2.jpeg", "kind": "toko", "use": "review", "alt": "Pekerja memasang rangka baja ringan dan atap di dekat toko", "note": "FOTO ASLI TOKO. Papan nama dengan nomor lama; ada pekerja terlihat." },
+    { "id": "s-bondek-di-truk", "file": "original/lain/wa-2026-10-07-at-02-16-57-3.jpeg", "kind": "toko", "use": "review", "alt": "Bondek dan besi di atas bak truk siap kirim", "note": "FOTO ASLI TOKO. Plat truk terlihat sebagian." },
+    { "id": "s-gudang-spandek-merah", "file": "original/lain/wa-2026-10-07-at-02-16-58.jpeg", "kind": "toko", "use": "ok", "alt": "Tumpukan atap spandek merah di gudang dengan rangka oranye", "note": "FOTO ASLI TOKO. Aman dipakai; warna rangka oranye selaras dengan brand." },
+
+    { "id": "ai-artikel-toko-besi", "file": "unused-ai/gemini-generated-image-knx0ufknx0ufknx0.jpg", "kind": "ai-ilustrasi", "use": "no", "alt": "Ilustrasi buatan AI untuk artikel toko besi dan baja", "note": "Gambar buatan AI (Gemini). TIDAK dipakai (D-011): artikel memakai ilustrasi SVG penampang baja." },
+    { "id": "ai-artikel-pengadaan", "file": "unused-ai/gemini-generated-image-ktbo69ktbo69ktbo.jpg", "kind": "ai-ilustrasi", "use": "no", "alt": "Ilustrasi buatan AI untuk artikel pengadaan besi dan baja", "note": "Gambar buatan AI (Gemini). TIDAK dipakai (D-011)." },
+    { "id": "ai-artikel-baja-ringan", "file": "unused-ai/gemini-generated-image-tx6ezhtx6ezhtx6e.jpg", "kind": "ai-ilustrasi", "use": "no", "alt": "Ilustrasi buatan AI untuk artikel baja ringan", "note": "Gambar buatan AI (Gemini). TIDAK dipakai (D-011)." },
+    { "id": "ai-artikel-distributor", "file": "unused-ai/gemini-generated-image-86noum86noum86no.jpeg", "kind": "ai-ilustrasi", "use": "no", "alt": "Ilustrasi buatan AI untuk artikel pusat distributor besi dan baja", "note": "Gambar buatan AI (Gemini). TIDAK dipakai (D-011)." }
+  ]
+}

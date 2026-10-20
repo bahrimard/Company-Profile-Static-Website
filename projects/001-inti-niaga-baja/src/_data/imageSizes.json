@@ -1,0 +1,220 @@
+{
+  "logo-full": {
+    "width": 929,
+    "height": 649,
+    "widths": [
+      320,
+      640,
+      929
+    ],
+    "hash": "e0fd6462b3"
+  },
+  "p-kawat-bendrat": {
+    "width": 550,
+    "height": 550,
+    "widths": [
+      320,
+      550
+    ],
+    "hash": "76f8dcd637"
+  },
+  "p-wiremesh": {
+    "width": 554,
+    "height": 554,
+    "widths": [
+      320,
+      554
+    ],
+    "hash": "f44516fc92"
+  },
+  "p-sekrup-self-drilling": {
+    "width": 447,
+    "height": 447,
+    "widths": [
+      320,
+      447
+    ],
+    "hash": "65e1789b1e"
+  },
+  "p-nok-spandek": {
+    "width": 554,
+    "height": 554,
+    "widths": [
+      320,
+      554
+    ],
+    "hash": "8c60dfd8d9"
+  },
+  "p-bondek": {
+    "width": 500,
+    "height": 500,
+    "widths": [
+      320,
+      500
+    ],
+    "hash": "d3dab37795"
+  },
+  "p-spandek-merah": {
+    "width": 554,
+    "height": 554,
+    "widths": [
+      320,
+      554
+    ],
+    "hash": "d76491b058"
+  },
+  "p-spandek-silver": {
+    "width": 500,
+    "height": 500,
+    "widths": [
+      320,
+      500
+    ],
+    "hash": "6f8a4f1330"
+  },
+  "p-nok-genteng-pasir": {
+    "width": 563,
+    "height": 545,
+    "widths": [
+      320,
+      563
+    ],
+    "hash": "3f986ccebd"
+  },
+  "p-atap-transparan": {
+    "width": 350,
+    "height": 350,
+    "widths": [
+      320
+    ],
+    "hash": "ae05de45df"
+  },
+  "p-aluminium-foil": {
+    "width": 554,
+    "height": 554,
+    "widths": [
+      320,
+      554
+    ],
+    "hash": "0bf9a7b733"
+  },
+  "p-kanal-c": {
+    "width": 447,
+    "height": 447,
+    "widths": [
+      320,
+      447
+    ],
+    "hash": "73bb764142"
+  },
+  "p-kawat-las": {
+    "width": 1131,
+    "height": 1600,
+    "widths": [
+      320,
+      640,
+      960,
+      1131
+    ],
+    "hash": "c55081517e"
+  },
+  "g-genteng-metal-pasir": {
+    "width": 447,
+    "height": 447,
+    "widths": [
+      320,
+      447
+    ],
+    "hash": "e9a576819b"
+  },
+  "g-bondek-berkarat": {
+    "width": 554,
+    "height": 554,
+    "widths": [
+      320,
+      554
+    ],
+    "hash": "38fc876e13"
+  },
+  "g-bondek-galvanis": {
+    "width": 729,
+    "height": 421,
+    "widths": [
+      320,
+      640,
+      729
+    ],
+    "hash": "3fc884f1b4"
+  },
+  "g-atap-merah-rumah": {
+    "width": 554,
+    "height": 554,
+    "widths": [
+      320,
+      554
+    ],
+    "hash": "b77a83d0da"
+  },
+  "g-spandek-merah-tumpuk": {
+    "width": 500,
+    "height": 500,
+    "widths": [
+      320,
+      500
+    ],
+    "hash": "3c4b10d5fc"
+  },
+  "g-spandek-gudang": {
+    "width": 479,
+    "height": 640,
+    "widths": [
+      320,
+      479
+    ],
+    "hash": "a23aaedf43"
+  },
+  "s-toko-truk-pengiriman": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      320,
+      640,
+      960,
+      1200
+    ],
+    "hash": "7b72f5f998"
+  },
+  "s-rangka-atap-proyek": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      320,
+      640,
+      960,
+      1200
+    ],
+    "hash": "77250d1587"
+  },
+  "s-bondek-di-truk": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      320,
+      640,
+      960,
+      1200
+    ],
+    "hash": "a3828490ee"
+  },
+  "s-gudang-spandek-merah": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      320,
+      640,
+      960,
+      1200
+    ],
+    "hash": "4cf8f9b8d4"
+  }
+}

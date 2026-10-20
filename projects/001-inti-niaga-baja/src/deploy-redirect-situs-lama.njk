@@ -1,0 +1,22 @@
+---
+permalink: /_deploy/htaccess-situs-lama.txt
+eleventyExcludeFromCollections: true
+---
+# ============================================================================
+# KHUSUS SITUS LAMA ({{ "niagabajacipacung.com" }}). JANGAN di-upload ke situs baru.
+# Cara pakai: setelah situs baru live di {{ env.siteUrl }}, hapus file PHP situs lama
+# lalu simpan isi file ini sebagai .htaccess di public_html situs lama.
+# Setiap URL lama diarahkan 301 (satu lompatan) ke halaman baru yang relevan.
+# Tidak ada pengalihan "tangkap semua": URL lama yang tidak dikenal dibiarkan 404.
+# Dibuat dari src/_data/redirects.json; domain tujuan = SITE_URL saat build.
+# ============================================================================
+RewriteEngine On
+
+{% for r in redirects.rules -%}
+{% if r.query %}RewriteCond %{QUERY_STRING} ^{{ r.query | htaccessPath | safe }}$
+{% endif %}RewriteRule ^{{ r.from | htaccessPath | safe }}$ {{ env.siteUrl }}{{ r.to }}? [R=301,L]
+{% endfor -%}
+{% for g in redirects.gone %}
+# Panel admin lama: dihapus permanen (410 Gone)
+RewriteRule ^{{ g | htaccessDir | safe }}$ - [G,L]
+{% endfor %}

@@ -1,0 +1,34 @@
+<form data-area-check data-wa-number="{{ site.contact.whatsapp.number }}" data-wa-template="{{ site.waTemplates.area }}" class="card mt-5 p-5" aria-labelledby="area-cek-judul" hidden>
+  <h3 id="area-cek-judul" class="text-2xl text-navy-700">Cek area pengiriman</h3>
+  <label for="area-select" class="mt-3 block text-sm font-semibold">Pilih kecamatan lokasi proyek Anda</label>
+  <select id="area-select" class="input mt-1 w-full" data-area-select>
+    <option value="">— Pilih kecamatan —</option>
+    {% for r in serviceAreas.regions %}
+    <optgroup label="{{ r.regency }}">
+      {% for d in r.districts %}<option value="{{ d }}" data-regency="{{ r.regency }}">{{ d }}</option>{% endfor %}
+    </optgroup>
+    {% endfor %}
+    <option value="__lain">Daerah lain (ketik sendiri)</option>
+  </select>
+  <div data-area-other hidden class="mt-3">
+    <label for="area-other" class="block text-sm font-semibold">Nama kecamatan/daerah</label>
+    <input id="area-other" type="text" maxlength="60" autocomplete="off" class="input mt-1 w-full">
+  </div>
+
+  <div data-area-in hidden class="mt-4 rounded-lg bg-ok-100 p-4 text-ok-800" role="status">
+    <p class="font-bold"><strong data-area-name></strong> (<span data-area-regency></span>) termasuk area layanan pengiriman kami.</p>
+    <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
+      <li>{{ serviceAreas.delivery.fleet }}</li>
+      <li>Gratis ongkir radius ±{{ serviceAreas.delivery.freeShipping.radiusKm }} km dari toko dengan minimal pembelian {{ serviceAreas.delivery.freeShipping.minPurchase | rupiah }}. Jarak pastinya kami konfirmasi lewat WhatsApp.</li>
+      <li>Kirim di hari yang sama untuk pesanan yang dikonfirmasi sebelum pukul {{ serviceAreas.delivery.sameDay.confirmBefore | replace(":", ".") }} {{ serviceAreas.delivery.sameDay.timezoneLabel }}, {{ serviceAreas.delivery.sameDay.note }}.</li>
+    </ul>
+    <a data-area-wa href="{{ site.contact.whatsapp.number | waUrl(site.waTemplates.general) }}" class="btn btn-wa mt-3" target="_blank" rel="noopener" data-wa-source="area">{% icon "u-whatsapp", "icon-fill" %}Tanya jadwal &amp; ongkir</a>
+  </div>
+
+  <div data-area-out hidden class="mt-4 rounded-lg bg-warn-100 p-4 text-warn-900" role="status">
+    <p class="font-bold"><strong data-area-name></strong> belum ada di daftar area layanan kami.</p>
+    <p class="mt-1 text-sm">{{ serviceAreas.outsideAreaText }}</p>
+    <a data-area-wa href="{{ site.contact.whatsapp.number | waUrl(site.waTemplates.general) }}" class="btn btn-wa mt-3" target="_blank" rel="noopener" data-wa-source="area">{% icon "u-whatsapp", "icon-fill" %}Cek ketersediaan pengiriman</a>
+  </div>
+</form>
+<noscript><p class="mt-4 text-sm text-steel-600">Aktifkan JavaScript untuk cek area otomatis, atau tanyakan lewat WhatsApp.</p></noscript>

@@ -1,0 +1,97 @@
+---
+layout: layouts/base.njk
+title: Daftar Penawaran
+description: "Kumpulkan beberapa produk dan ukuran, lalu kirim sebagai satu permintaan penawaran lewat WhatsApp ke Inti Niaga Baja."
+permalink: /daftar-penawaran/index.html
+---
+{% set heading = "Daftar Penawaran" %}
+{% set lead = "Kumpulkan beberapa produk sekaligus, lalu kirim ke WhatsApp dalam satu pesan rapi. Daftar tersimpan di browser Anda saja." %}
+{% set crumbs = [{ label: "Beranda", url: "/" }, { label: "Daftar Penawaran" }] %}
+{% include "partials/page-head.njk" %}
+
+<div class="wrap py-10">
+  <div id="quote-root" data-quote-root data-max-items="{{ site.quote.maxItems }}" data-max-chars="{{ site.quote.maxMessageChars }}" data-wa-number="{{ site.contact.whatsapp.number }}" data-wa-intro="{{ site.waTemplates.quoteIntro }}">
+    <noscript>
+      <div class="card p-6">
+        <h2 class="text-2xl text-navy-700">Fitur ini butuh JavaScript</h2>
+        <p class="mt-2">Aktifkan JavaScript untuk memakai Daftar Penawaran. Atau langsung kirim kebutuhan Anda lewat WhatsApp.</p>
+        <a href="{{ site.contact.whatsapp.number | waUrl(site.waTemplates.general) }}" class="btn btn-wa mt-4" target="_blank" rel="noopener" data-wa-source="penawaran">{% icon "u-whatsapp", "icon-fill" %}Chat WhatsApp</a>
+      </div>
+    </noscript>
+
+    <div class="card p-6" data-quote-empty>
+      <h2 class="text-2xl text-navy-700">Daftar Anda masih kosong</h2>
+      <p class="mt-2 text-steel-600">Buka halaman produk, pilih ukuran, lalu tekan <strong>Tambah ke Daftar</strong>. Anda bisa menambahkan sampai {{ site.quote.maxItems }} item.</p>
+      <a href="/produk/" class="btn btn-primary mt-4">Lihat Produk {% icon "u-arrow" %}</a>
+    </div>
+
+    <p class="mb-4 rounded-lg bg-warn-100 p-3 text-sm text-warn-900" data-quote-nopersist hidden>Penyimpanan browser Anda dinonaktifkan (mis. mode privat). Daftar hanya bertahan selama halaman ini terbuka; kirim sebelum menutupnya.</p>
+
+    <div data-quote-panel hidden>
+      <div class="print-only mb-6">
+        <p class="font-display text-3xl font-bold">{{ site.legalName }}</p>
+        <p>{{ site.address.full }}</p>
+        <p>WhatsApp {{ site.contact.whatsapp.display }} · {{ site.contact.phone.value }} · {{ site.contact.email.value }}</p>
+        <p class="mt-2 font-semibold">Daftar Penawaran — {{ env.buildDate | dateId }}</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-3xl text-navy-700">Item penawaran</h2>
+        <p class="text-sm text-steel-600" data-quote-total></p>
+      </div>
+      <ul class="mt-4 space-y-3" data-quote-list></ul>
+
+      <div class="card mt-6 grid gap-4 p-5 md:grid-cols-2 no-print">
+        <div>
+          <label for="q-lokasi" class="block text-sm font-semibold">Lokasi proyek (opsional)</label>
+          <input id="q-lokasi" type="text" maxlength="100" autocomplete="off" class="input mt-1 w-full" data-quote-location placeholder="mis. Cisoka, dekat pasar">
+        </div>
+        <div>
+          <label for="q-catatan" class="block text-sm font-semibold">Catatan (opsional)</label>
+          <textarea id="q-catatan" maxlength="300" rows="2" class="input mt-1 w-full" data-quote-note placeholder="mis. butuh kirim besok pagi"></textarea>
+        </div>
+      </div>
+
+      <p class="mt-4 rounded-lg bg-warn-100 p-3 text-sm text-warn-900" data-quote-warning hidden role="alert"></p>
+
+      <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap no-print">
+        <a href="{{ site.contact.whatsapp.number | waUrl(site.waTemplates.quoteIntro) }}" class="btn btn-wa" target="_blank" rel="noopener" data-quote-send data-wa-source="penawaran">{% icon "u-whatsapp", "icon-fill" %}Kirim Daftar via WhatsApp</a>
+        <button type="button" class="btn btn-outline" data-quote-copy>Salin pesan lengkap</button>
+        <button type="button" class="btn btn-outline" data-quote-print>Cetak / simpan PDF</button>
+        <button type="button" class="btn btn-outline" data-quote-clear>Kosongkan daftar</button>
+      </div>
+
+      <details class="mt-5 no-print">
+        <summary class="cursor-pointer text-sm font-semibold text-orange-700 underline underline-offset-4">Lihat pesan yang akan dikirim</summary>
+        <label for="q-preview" class="sr-only">Pesan lengkap</label>
+        <textarea id="q-preview" readonly rows="10" class="input mt-2 w-full font-mono text-sm" data-quote-preview></textarea>
+      </details>
+    </div>
+
+    <template data-quote-item-tpl>
+      <li class="card p-4">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0">
+            <p class="font-display text-2xl font-bold text-navy-700" data-name></p>
+            <p class="text-sm text-steel-600" data-variant></p>
+            <p class="mt-1 rounded bg-warn-100 px-2 py-1 text-sm text-warn-900" data-warning hidden></p>
+          </div>
+          <div class="flex items-end gap-3">
+            <label class="text-sm font-semibold">Jumlah<input type="number" inputmode="numeric" min="1" max="99999" class="input mt-1 block w-24" data-qty></label>
+            <span class="pb-2 text-sm" data-unit></span>
+            <button type="button" class="btn btn-sm btn-outline no-print" data-remove>Hapus</button>
+          </div>
+        </div>
+      </li>
+    </template>
+  </div>
+
+  <section class="mt-12 no-print" aria-labelledby="cara-judul">
+    <h2 id="cara-judul" class="section-title">Cara kerjanya</h2>
+    <ol class="mt-6 grid gap-4 md:grid-cols-3">
+      <li class="card p-5"><span class="font-display text-4xl font-bold text-orange-700">1</span><p class="mt-2">Pilih produk dan ukuran, tentukan jumlahnya.</p></li>
+      <li class="card p-5"><span class="font-display text-4xl font-bold text-orange-700">2</span><p class="mt-2">Isi lokasi proyek dan catatan (opsional).</p></li>
+      <li class="card p-5"><span class="font-display text-4xl font-bold text-orange-700">3</span><p class="mt-2">Kirim ke WhatsApp. Kami balas dengan harga dan ketersediaan.</p></li>
+    </ol>
+  </section>
+</div>

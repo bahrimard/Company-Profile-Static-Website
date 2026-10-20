@@ -1,0 +1,15 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+{%- if env.launched %}
+User-agent: *
+Allow: /
+Disallow: /_deploy/
+
+Sitemap: {{ env.siteUrl }}/sitemap.xml
+{%- else %}
+# Pra-rilis (demo): jangan diindeks.
+User-agent: *
+Disallow: /
+{%- endif %}

@@ -1,0 +1,19 @@
+{
+  "regions": [
+    {
+      "regency": "Kabupaten Tangerang",
+      "districts": ["Cisoka", "Solear", "Tigaraksa", "Jambe", "Jayanti", "Balaraja", "Sukamulya", "Kresek", "Cikupa"]
+    },
+    {
+      "regency": "Kabupaten Serang",
+      "districts": ["Cikande"]
+    }
+  ],
+  "outsideAreaText": "Hubungi kami untuk cek ketersediaan pengiriman.",
+  "delivery": {
+    "fleet": "Armada sendiri: pikap dan truk engkel.",
+    "freeShipping": { "radiusKm": 10, "minPurchase": 5000000 },
+    "sameDay": { "confirmBefore": "12:00", "timezoneLabel": "WIB", "note": "selama stok tersedia" }
+  },
+  "dummy": true
+}

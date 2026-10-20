@@ -1,0 +1,15 @@
+# Dependensi & hasil build
+node_modules/
+dist/
+
+releases/
+.tmp-test-dist/
+.tmp-apache/
+.tmp-*/
+
+# Rahasia / lokal
+.env
+
+# Foto sumber dari situs lama: berasal dari pihak lain/belum jelas hak pakainya (lihat src/_data/images.json).
+# Tidak di-commit. Hasil olah publik ada di src/assets/img.
+img-source/

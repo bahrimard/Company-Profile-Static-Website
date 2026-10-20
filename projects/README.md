@@ -7,7 +7,9 @@ Tempat semua project portfolio. **Satu folder = satu project**, masing-masing be
 `NNN-slug/` — `NNN` nomor urut 3 digit (001, 002, …), `slug` huruf kecil-dengan-strip.
 Contoh: `001-nama-project/`
 
-## Isi wajib tiap project
+## Isi wajib tiap project (berbasis Docker)
+
+> **001-inti-niaga-baja** memakai Docker hanya untuk dev lokal (`Dockerfile`, `docker-compose.yml`, `.dockerignore`, `.env.example`, `README.md` + `package.json`); produksinya statis di shared hosting (upload `dist/`).
 
 | File | Fungsi |
 |---|---|
@@ -27,4 +29,6 @@ Detail: [notes/WORKFLOW.md](../notes/WORKFLOW.md), konvensi: [notes/2-organize/r
 
 ## Daftar project
 
-_Belum ada. Menunggu prompt project #1._
+| No | Project | Status |
+|---|---|---|
+| 001 | [inti-niaga-baja](001-inti-niaga-baja/README.md) (statis) | Tahap 1–6 selesai; menunggu data asli, domain final, dan foto untuk go-live |

@@ -1,0 +1,1586 @@
+[
+  {
+    "brand": null,
+    "standard": null,
+    "images": [],
+    "placeholder": "baja-profil-konstruksi",
+    "featured": true,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "besi-wf-wide-flange",
+    "name": "Besi WF (Wide Flange)",
+    "category": "baja-profil-konstruksi",
+    "description": "Baja profil WF untuk kolom dan balok struktur bangunan, gudang, dan pabrik. Panjang standar 12 m.",
+    "variants": [
+      {
+        "sku": "WF-150x75x5x7",
+        "size": "150 × 75 × 5 × 7 mm",
+        "thickness": null,
+        "length": 12,
+        "weight": 168,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 2654500,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "WF-200x100x5.5x8",
+        "size": "200 × 100 × 5,5 × 8 mm",
+        "thickness": null,
+        "length": 12,
+        "weight": 255.6,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 4038500,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "WF-250x125x6x9",
+        "size": "250 × 125 × 6 × 9 mm",
+        "thickness": null,
+        "length": 12,
+        "weight": 355.2,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 5612000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "WF-300x150x6.5x9",
+        "size": "300 × 150 × 6,5 × 9 mm",
+        "thickness": null,
+        "length": 12,
+        "weight": 440.4,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 6958500,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [],
+    "placeholder": "baja-profil-konstruksi",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "besi-h-beam",
+    "name": "Besi H-Beam",
+    "category": "baja-profil-konstruksi",
+    "description": "Baja profil H-Beam dengan sayap lebar untuk kolom dan struktur beban berat. Panjang standar 12 m.",
+    "variants": [
+      {
+        "sku": "HB-150x150x7x10",
+        "size": "150 × 150 × 7 × 10 mm",
+        "thickness": null,
+        "length": 12,
+        "weight": 378,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": null,
+        "stock": "tersedia",
+        "priceUpdatedAt": null,
+        "dummy": true
+      },
+      {
+        "sku": "HB-200x200x8x12",
+        "size": "200 × 200 × 8 × 12 mm",
+        "thickness": null,
+        "length": 12,
+        "weight": 598.8,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 9461000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "HB-250x250x9x14",
+        "size": "250 × 250 × 9 × 14 mm",
+        "thickness": null,
+        "length": 12,
+        "weight": 868.8,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": null,
+        "stock": "tersedia",
+        "priceUpdatedAt": null,
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [],
+    "placeholder": "baja-profil-konstruksi",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "besi-i-beam",
+    "name": "Besi I-Beam",
+    "category": "baja-profil-konstruksi",
+    "description": "Baja profil I-Beam untuk balok dan rangka struktur. Harga dikonfirmasi per proyek.",
+    "variants": [
+      {
+        "sku": "IB-100x55x4.1x5.7",
+        "size": "100 × 55 × 4,1 × 5,7 mm",
+        "thickness": null,
+        "length": 12,
+        "weight": 97.2,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": null,
+        "stock": "tersedia",
+        "priceUpdatedAt": null,
+        "dummy": true
+      },
+      {
+        "sku": "IB-140x73x4.7x6.9",
+        "size": "140 × 73 × 4,7 × 6,9 mm",
+        "thickness": null,
+        "length": 12,
+        "weight": 154.8,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": null,
+        "stock": "tersedia",
+        "priceUpdatedAt": null,
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [],
+    "placeholder": "baja-profil-konstruksi",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "besi-kanal-unp",
+    "name": "Besi Kanal UNP",
+    "category": "baja-profil-konstruksi",
+    "description": "Baja kanal bentuk U untuk rangka, tangga, dan struktur penopang. Panjang standar 6 m.",
+    "variants": [
+      {
+        "sku": "UNP-100x50x5x7.5",
+        "size": "100 × 50 × 5 × 7,5 mm",
+        "thickness": null,
+        "length": 6,
+        "weight": 56.2,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 888000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "UNP-125x65x6x8",
+        "size": "125 × 65 × 6 × 8 mm",
+        "thickness": null,
+        "length": 6,
+        "weight": 80.4,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": null,
+        "stock": "inden",
+        "priceUpdatedAt": null,
+        "dummy": true
+      },
+      {
+        "sku": "UNP-150x75x6.5x10",
+        "size": "150 × 75 × 6,5 × 10 mm",
+        "thickness": null,
+        "length": 6,
+        "weight": 111.6,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 1763500,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [],
+    "placeholder": "baja-profil-konstruksi",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "besi-kanal-cnp",
+    "name": "Besi Kanal CNP (C Lip)",
+    "category": "baja-profil-konstruksi",
+    "description": "Baja kanal C berlip untuk gording, rangka atap, dan struktur ringan-menengah. Panjang standar 6 m.",
+    "variants": [
+      {
+        "sku": "CNP-100x50x20-2.3",
+        "size": "100 × 50 × 20 mm",
+        "thickness": 2.3,
+        "length": 6,
+        "weight": 24.5,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 387000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "CNP-100x50x20-3.2",
+        "size": "100 × 50 × 20 mm",
+        "thickness": 3.2,
+        "length": 6,
+        "weight": 33.3,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 526000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "CNP-125x50x20-3.2",
+        "size": "125 × 50 × 20 mm",
+        "thickness": 3.2,
+        "length": 6,
+        "weight": 37,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 584500,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "CNP-150x65x20-3.2",
+        "size": "150 × 65 × 20 mm",
+        "thickness": 3.2,
+        "length": 6,
+        "weight": 45.3,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 715500,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": "SNI 2052",
+    "images": [],
+    "placeholder": "besi-beton-wiremesh",
+    "featured": true,
+    "active": true,
+    "extraSpecs": [
+      {
+        "label": "Jenis",
+        "value": "Ulir (deformed)"
+      }
+    ],
+    "needsVerification": true,
+    "slug": "besi-beton-ulir-sni",
+    "name": "Besi Beton Ulir SNI",
+    "category": "besi-beton-wiremesh",
+    "description": "Besi beton ulir untuk tulangan struktur beton: pondasi, kolom, balok, dan pelat. Panjang 12 m.",
+    "variants": [
+      {
+        "sku": "BU-10",
+        "size": "D10 mm",
+        "thickness": null,
+        "length": 12,
+        "weight": 7.4,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": null,
+        "stock": "habis",
+        "priceUpdatedAt": null,
+        "dummy": true
+      },
+      {
+        "sku": "BU-13",
+        "size": "D13 mm",
+        "thickness": null,
+        "length": 12,
+        "weight": 12.5,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 177500,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "BU-16",
+        "size": "D16 mm",
+        "thickness": null,
+        "length": 12,
+        "weight": 19,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 270000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "BU-19",
+        "size": "D19 mm",
+        "thickness": null,
+        "length": 12,
+        "weight": 26.7,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 379000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": "SNI 2052",
+    "images": [],
+    "placeholder": "besi-beton-wiremesh",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [
+      {
+        "label": "Jenis",
+        "value": "Polos (plain)"
+      }
+    ],
+    "needsVerification": true,
+    "slug": "besi-beton-polos-sni",
+    "name": "Besi Beton Polos SNI",
+    "category": "besi-beton-wiremesh",
+    "description": "Besi beton polos untuk sengkang dan tulangan ringan. Panjang 12 m.",
+    "variants": [
+      {
+        "sku": "BP-8",
+        "size": "Ø8 mm",
+        "thickness": null,
+        "length": 12,
+        "weight": 4.7,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 65000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "BP-10",
+        "size": "Ø10 mm",
+        "thickness": null,
+        "length": 12,
+        "weight": 7.4,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 102000,
+        "stock": "inden",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "BP-12",
+        "size": "Ø12 mm",
+        "thickness": null,
+        "length": 12,
+        "weight": 10.7,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": null,
+        "stock": "tersedia",
+        "priceUpdatedAt": null,
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [
+      "p-wiremesh"
+    ],
+    "placeholder": "besi-beton-wiremesh",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [
+      {
+        "label": "Ukuran lembar",
+        "value": "2,1 × 5,4 m"
+      },
+      {
+        "label": "Jarak antar kawat",
+        "value": "15 × 15 cm"
+      }
+    ],
+    "needsVerification": true,
+    "slug": "wiremesh",
+    "name": "Wiremesh",
+    "category": "besi-beton-wiremesh",
+    "description": "Anyaman besi las untuk pelat lantai, jalan beton, dan pengecoran luas. Ukuran lembar 2,1 × 5,4 m.",
+    "variants": [
+      {
+        "sku": "WM-6x6",
+        "size": "M6 (Ø6 mm)",
+        "thickness": null,
+        "length": null,
+        "weight": null,
+        "weightNote": null,
+        "unit": "lembar",
+        "price": 385000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "WM-8x8",
+        "size": "M8 (Ø8 mm)",
+        "thickness": null,
+        "length": null,
+        "weight": null,
+        "weightNote": null,
+        "unit": "lembar",
+        "price": 640000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "WM-10x10",
+        "size": "M10 (Ø10 mm)",
+        "thickness": null,
+        "length": null,
+        "weight": null,
+        "weightNote": null,
+        "unit": "lembar",
+        "price": null,
+        "stock": "tersedia",
+        "priceUpdatedAt": null,
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [
+      "p-kawat-bendrat"
+    ],
+    "placeholder": "besi-beton-wiremesh",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "kawat-bendrat",
+    "name": "Kawat Bendrat",
+    "category": "besi-beton-wiremesh",
+    "description": "Kawat pengikat tulangan besi beton. Tersedia eceran per kilogram dan gulungan.",
+    "variants": [
+      {
+        "sku": "KB-Eceran",
+        "size": "Eceran",
+        "thickness": null,
+        "length": null,
+        "weight": null,
+        "weightNote": null,
+        "unit": "kg",
+        "price": 21500,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "KB-25",
+        "size": "Gulungan 25 kg",
+        "thickness": null,
+        "length": null,
+        "weight": 25,
+        "weightNote": "teoritis",
+        "unit": "roll",
+        "price": 520000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [],
+    "placeholder": "pipa-besi-hollow",
+    "featured": true,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "besi-hollow-kotak",
+    "name": "Besi Hollow Kotak (Persegi)",
+    "category": "pipa-besi-hollow",
+    "description": "Besi hollow kotak untuk rangka kanopi, pagar, kusen, dan fabrikasi. Panjang 6 m.",
+    "variants": [
+      {
+        "sku": "HK-20x20-0.8",
+        "size": "20 × 20 mm",
+        "thickness": 0.8,
+        "length": 6,
+        "weight": 2.9,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": null,
+        "stock": "tersedia",
+        "priceUpdatedAt": null,
+        "dummy": true
+      },
+      {
+        "sku": "HK-30x30-1",
+        "size": "30 × 30 mm",
+        "thickness": 1,
+        "length": 6,
+        "weight": 5.5,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 91000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "HK-40x40-1.2",
+        "size": "40 × 40 mm",
+        "thickness": 1.2,
+        "length": 6,
+        "weight": 8.8,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 145000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "HK-40x40-1.6",
+        "size": "40 × 40 mm",
+        "thickness": 1.6,
+        "length": 6,
+        "weight": 11.6,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 191500,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "HK-50x50-1.6",
+        "size": "50 × 50 mm",
+        "thickness": 1.6,
+        "length": 6,
+        "weight": 14.6,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 241000,
+        "stock": "inden",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "HK-50x50-2",
+        "size": "50 × 50 mm",
+        "thickness": 2,
+        "length": 6,
+        "weight": 18.1,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 298500,
+        "stock": "habis",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "HK-60x60-2",
+        "size": "60 × 60 mm",
+        "thickness": 2,
+        "length": 6,
+        "weight": 21.9,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": null,
+        "stock": "tersedia",
+        "priceUpdatedAt": null,
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [],
+    "placeholder": "pipa-besi-hollow",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "besi-hollow-persegi-panjang",
+    "name": "Besi Hollow Persegi Panjang",
+    "category": "pipa-besi-hollow",
+    "description": "Besi hollow persegi panjang untuk rangka pintu, pagar, dan konstruksi ringan. Panjang 6 m.",
+    "variants": [
+      {
+        "sku": "HP-20x40-1.2",
+        "size": "20 × 40 mm",
+        "thickness": 1.2,
+        "length": 6,
+        "weight": 6.5,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 107500,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "HP-40x60-1.6",
+        "size": "40 × 60 mm",
+        "thickness": 1.6,
+        "length": 6,
+        "weight": 14.6,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 241000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "HP-40x60-2",
+        "size": "40 × 60 mm",
+        "thickness": 2,
+        "length": 6,
+        "weight": 18.1,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 298500,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "HP-50x100-2",
+        "size": "50 × 100 mm",
+        "thickness": 2,
+        "length": 6,
+        "weight": 27.5,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 454000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [],
+    "placeholder": "pipa-besi-hollow",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "besi-hollow-galvanis",
+    "name": "Besi Hollow Galvanis",
+    "category": "pipa-besi-hollow",
+    "description": "Besi hollow berlapis galvanis, lebih tahan karat untuk area terbuka. Panjang 6 m.",
+    "variants": [
+      {
+        "sku": "HG-40x40-1.2",
+        "size": "40 × 40 mm",
+        "thickness": 1.2,
+        "length": 6,
+        "weight": 8.8,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 171500,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "HG-40x40-1.6",
+        "size": "40 × 40 mm",
+        "thickness": 1.6,
+        "length": 6,
+        "weight": 11.6,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": null,
+        "stock": "tersedia",
+        "priceUpdatedAt": null,
+        "dummy": true
+      },
+      {
+        "sku": "HG-50x50-1.6",
+        "size": "50 × 50 mm",
+        "thickness": 1.6,
+        "length": 6,
+        "weight": 14.6,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 284500,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [],
+    "placeholder": "pipa-besi-hollow",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "pipa-besi-hitam",
+    "name": "Pipa Besi Hitam",
+    "category": "pipa-besi-hollow",
+    "description": "Pipa besi hitam untuk instalasi air, gas, dan rangka. Panjang 6 m.",
+    "variants": [
+      {
+        "sku": "PH-1x2x21.3-2",
+        "size": "1/2\" (Ø luar 21,3 mm)",
+        "thickness": 2,
+        "length": 6,
+        "weight": 5.7,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 100000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "PH-3x4x26.7-2.3",
+        "size": "3/4\" (Ø luar 26,7 mm)",
+        "thickness": 2.3,
+        "length": 6,
+        "weight": 8.3,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 145500,
+        "stock": "inden",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "PH-1x33.4-2.6",
+        "size": "1\" (Ø luar 33,4 mm)",
+        "thickness": 2.6,
+        "length": 6,
+        "weight": 11.8,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 206500,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "PH-2x60.3-2.9",
+        "size": "2\" (Ø luar 60,3 mm)",
+        "thickness": 2.9,
+        "length": 6,
+        "weight": 24.6,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 430500,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [],
+    "placeholder": "pipa-besi-hollow",
+    "featured": true,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "pipa-besi-galvanis",
+    "name": "Pipa Besi Galvanis",
+    "category": "pipa-besi-hollow",
+    "description": "Pipa besi berlapis galvanis, tahan karat untuk instalasi air dan struktur luar ruangan. Panjang 6 m.",
+    "variants": [
+      {
+        "sku": "PG-1x2x21.3-2",
+        "size": "1/2\" (Ø luar 21,3 mm)",
+        "thickness": 2,
+        "length": 6,
+        "weight": 5.7,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": null,
+        "stock": "tersedia",
+        "priceUpdatedAt": null,
+        "dummy": true
+      },
+      {
+        "sku": "PG-3x4x26.7-2.3",
+        "size": "3/4\" (Ø luar 26,7 mm)",
+        "thickness": 2.3,
+        "length": 6,
+        "weight": 8.3,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 170000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "PG-1x33.4-2.6",
+        "size": "1\" (Ø luar 33,4 mm)",
+        "thickness": 2.6,
+        "length": 6,
+        "weight": 11.8,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 242000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "PG-2x60.3-2.9",
+        "size": "2\" (Ø luar 60,3 mm)",
+        "thickness": 2.9,
+        "length": 6,
+        "weight": 24.6,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 504500,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [],
+    "placeholder": "pipa-besi-hollow",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "pipa-seamless",
+    "name": "Pipa Seamless (Hitam)",
+    "category": "pipa-besi-hollow",
+    "description": "Pipa seamless tanpa sambungan las untuk tekanan tinggi dan industri. Harga dikonfirmasi per ukuran.",
+    "variants": [
+      {
+        "sku": "PS-2x40x60.3-3.9",
+        "size": "2\" Sch 40 (Ø luar 60,3 mm)",
+        "thickness": 3.9,
+        "length": 6,
+        "weight": 32.5,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": null,
+        "stock": "habis",
+        "priceUpdatedAt": null,
+        "dummy": true
+      },
+      {
+        "sku": "PS-3x40x88.9-5.5",
+        "size": "3\" Sch 40 (Ø luar 88,9 mm)",
+        "thickness": 5.5,
+        "length": 6,
+        "weight": 67.9,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": null,
+        "stock": "tersedia",
+        "priceUpdatedAt": null,
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [
+      "p-kanal-c"
+    ],
+    "placeholder": "baja-ringan",
+    "featured": true,
+    "active": true,
+    "extraSpecs": [
+      {
+        "label": "Lapisan",
+        "value": "Galvalum"
+      }
+    ],
+    "needsVerification": true,
+    "slug": "kanal-c-baja-ringan",
+    "name": "Kanal C Baja Ringan (Truss)",
+    "category": "baja-ringan",
+    "description": "Kanal C baja ringan untuk rangka atap (kuda-kuda). Berlapis anti karat, ringan, dan cepat dipasang. Panjang 6 m.",
+    "variants": [
+      {
+        "sku": "KC-75x35x10-0.65",
+        "size": "C75 × 35 × 10 mm",
+        "thickness": 0.65,
+        "length": 6,
+        "weight": 4.9,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 74000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "KC-75x35x10-0.75",
+        "size": "C75 × 35 × 10 mm",
+        "thickness": 0.75,
+        "length": 6,
+        "weight": 5.7,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": 92000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "KC-75x35x10-1",
+        "size": "C75 × 35 × 10 mm",
+        "thickness": 1,
+        "length": 6,
+        "weight": 7.5,
+        "weightNote": "teoritis",
+        "unit": "batang",
+        "price": null,
+        "stock": "inden",
+        "priceUpdatedAt": null,
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [],
+    "placeholder": "baja-ringan",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [
+      {
+        "label": "Lapisan",
+        "value": "Galvalum"
+      }
+    ],
+    "needsVerification": true,
+    "slug": "reng-baja-ringan",
+    "name": "Reng Baja Ringan",
+    "category": "baja-ringan",
+    "description": "Reng baja ringan sebagai dudukan penutup atap. Panjang 6 m.",
+    "variants": [
+      {
+        "sku": "RB-30x30-0.45",
+        "size": "R30 (lebar 30 mm)",
+        "thickness": 0.45,
+        "length": 6,
+        "weight": null,
+        "weightNote": null,
+        "unit": "batang",
+        "price": 38500,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "RB-30x30-0.55",
+        "size": "R30 (lebar 30 mm)",
+        "thickness": 0.55,
+        "length": 6,
+        "weight": null,
+        "weightNote": null,
+        "unit": "batang",
+        "price": null,
+        "stock": "tersedia",
+        "priceUpdatedAt": null,
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [
+      "p-spandek-merah",
+      "p-spandek-silver",
+      "g-spandek-merah-tumpuk"
+    ],
+    "placeholder": "atap-penutup-atap",
+    "featured": true,
+    "active": true,
+    "extraSpecs": [
+      {
+        "label": "Profil gelombang",
+        "value": "Trapesium"
+      },
+      {
+        "label": "Pilihan warna",
+        "value": "Perak (galvalum), merah bata, biru, hijau (sesuai stok)"
+      }
+    ],
+    "needsVerification": true,
+    "slug": "atap-spandek",
+    "name": "Atap Spandek",
+    "category": "atap-penutup-atap",
+    "description": "Atap spandek berlapis galvalum/warna. Dipotong sesuai panjang kebutuhan, dihitung per meter lari.",
+    "variants": [
+      {
+        "sku": "SP-Permeterlari-0.3",
+        "size": "Per meter lari",
+        "thickness": 0.3,
+        "length": null,
+        "weight": null,
+        "weightNote": null,
+        "unit": "meter",
+        "price": 42000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "SP-Permeterlari-0.35",
+        "size": "Per meter lari",
+        "thickness": 0.35,
+        "length": null,
+        "weight": null,
+        "weightNote": null,
+        "unit": "meter",
+        "price": 48000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "SP-Permeterlari-0.4",
+        "size": "Per meter lari",
+        "thickness": 0.4,
+        "length": null,
+        "weight": null,
+        "weightNote": null,
+        "unit": "meter",
+        "price": 56000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [
+      "p-bondek",
+      "g-bondek-berkarat",
+      "g-bondek-galvanis"
+    ],
+    "placeholder": "atap-penutup-atap",
+    "featured": true,
+    "active": true,
+    "extraSpecs": [
+      {
+        "label": "Lapisan",
+        "value": "Galvanis"
+      }
+    ],
+    "needsVerification": true,
+    "slug": "bondek",
+    "name": "Bondek (Floor Deck)",
+    "category": "atap-penutup-atap",
+    "description": "Lantai baja gelombang sebagai bekisting dan tulangan pelat beton lantai. Dihitung per meter lari.",
+    "variants": [
+      {
+        "sku": "BD-Permeterlari-0.75",
+        "size": "Per meter lari",
+        "thickness": 0.75,
+        "length": null,
+        "weight": null,
+        "weightNote": null,
+        "unit": "meter",
+        "price": 95000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "BD-Permeterlari-1",
+        "size": "Per meter lari",
+        "thickness": 1,
+        "length": null,
+        "weight": null,
+        "weightNote": null,
+        "unit": "meter",
+        "price": 118000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [],
+    "placeholder": "atap-penutup-atap",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "seng-gelombang",
+    "name": "Seng Gelombang (BJLS)",
+    "category": "atap-penutup-atap",
+    "description": "Seng gelombang berlapis seng untuk atap bangunan sederhana, gudang, dan kandang.",
+    "variants": [
+      {
+        "sku": "SG-20x0.8x1.8-0.2",
+        "size": "BJLS 20 (lembar 0,8 × 1,8 m)",
+        "thickness": 0.2,
+        "length": 1.8,
+        "weight": null,
+        "weightNote": null,
+        "unit": "lembar",
+        "price": 58000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "SG-25x0.8x1.8-0.25",
+        "size": "BJLS 25 (lembar 0,8 × 1,8 m)",
+        "thickness": 0.25,
+        "length": 1.8,
+        "weight": null,
+        "weightNote": null,
+        "unit": "lembar",
+        "price": null,
+        "stock": "tersedia",
+        "priceUpdatedAt": null,
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [
+      "g-genteng-metal-pasir"
+    ],
+    "placeholder": "atap-penutup-atap",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [
+      {
+        "label": "Pilihan warna",
+        "value": "Merah bata, hijau, abu-abu (sesuai stok)"
+      }
+    ],
+    "needsVerification": true,
+    "slug": "genteng-metal-pasir",
+    "name": "Genteng Metal Pasir",
+    "category": "atap-penutup-atap",
+    "description": "Genteng metal berlapis butiran pasir, tampilan menyerupai genteng keramik namun ringan.",
+    "variants": [
+      {
+        "sku": "GM-Perlembar-0.35",
+        "size": "Per lembar",
+        "thickness": 0.35,
+        "length": null,
+        "weight": null,
+        "weightNote": null,
+        "unit": "lembar",
+        "price": 62000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "GM-Perlembar-0.4",
+        "size": "Per lembar",
+        "thickness": 0.4,
+        "length": null,
+        "weight": null,
+        "weightNote": null,
+        "unit": "lembar",
+        "price": 69000,
+        "stock": "inden",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [
+      "p-atap-transparan"
+    ],
+    "placeholder": "atap-penutup-atap",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "atap-gelombang-transparan",
+    "name": "Atap Gelombang Transparan",
+    "category": "atap-penutup-atap",
+    "description": "Atap gelombang transparan untuk pencahayaan alami pada kanopi, carport, dan gudang.",
+    "variants": [
+      {
+        "sku": "AT-1.0x2.0-0.8",
+        "size": "Lembar 1,0 × 2,0 m",
+        "thickness": 0.8,
+        "length": 2,
+        "weight": null,
+        "weightNote": null,
+        "unit": "lembar",
+        "price": 85000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "AT-1.0x3.0-0.8",
+        "size": "Lembar 1,0 × 3,0 m",
+        "thickness": 0.8,
+        "length": 3,
+        "weight": null,
+        "weightNote": null,
+        "unit": "lembar",
+        "price": null,
+        "stock": "habis",
+        "priceUpdatedAt": null,
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [
+      "p-nok-spandek"
+    ],
+    "placeholder": "aksesoris-atap",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "nok-spandek",
+    "name": "Nok Spandek",
+    "category": "aksesoris-atap",
+    "description": "Penutup bubungan atap spandek, tersedia warna menyesuaikan atap. Panjang 2 m.",
+    "variants": [
+      {
+        "sku": "NS-2-0.3",
+        "size": "Panjang 2 m",
+        "thickness": 0.3,
+        "length": 2,
+        "weight": null,
+        "weightNote": null,
+        "unit": "batang",
+        "price": 34000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "NS-2-0.35",
+        "size": "Panjang 2 m",
+        "thickness": 0.35,
+        "length": 2,
+        "weight": null,
+        "weightNote": null,
+        "unit": "batang",
+        "price": 39000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [
+      "p-nok-genteng-pasir"
+    ],
+    "placeholder": "aksesoris-atap",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "nok-genteng-pasir",
+    "name": "Nok Genteng Pasir",
+    "category": "aksesoris-atap",
+    "description": "Nok untuk genteng metal pasir, menutup bubungan agar rapi dan kedap air.",
+    "variants": [
+      {
+        "sku": "NG-Perbuah",
+        "size": "Per buah",
+        "thickness": null,
+        "length": null,
+        "weight": null,
+        "weightNote": null,
+        "unit": "buah",
+        "price": 28000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [],
+    "placeholder": "aksesoris-atap",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "nok-translucent",
+    "name": "Nok Translucent",
+    "category": "aksesoris-atap",
+    "description": "Nok transparan/tembus cahaya untuk pasangan atap gelombang transparan.",
+    "variants": [
+      {
+        "sku": "NT-2",
+        "size": "Panjang 2 m",
+        "thickness": null,
+        "length": 2,
+        "weight": null,
+        "weightNote": null,
+        "unit": "batang",
+        "price": null,
+        "stock": "tersedia",
+        "priceUpdatedAt": null,
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": null,
+    "standard": null,
+    "images": [
+      "p-aluminium-foil"
+    ],
+    "placeholder": "aksesoris-atap",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "aluminium-foil",
+    "name": "Aluminium Foil (Alufoil)",
+    "category": "aksesoris-atap",
+    "description": "Lapisan aluminium foil di bawah atap untuk membantu mengurangi panas dan kondensasi.",
+    "variants": [
+      {
+        "sku": "AF-1x20",
+        "size": "Roll 1 × 20 m",
+        "thickness": null,
+        "length": 20,
+        "weight": null,
+        "weightNote": null,
+        "unit": "roll",
+        "price": 295000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "AF-1x30",
+        "size": "Roll 1 × 30 m",
+        "thickness": null,
+        "length": 30,
+        "weight": null,
+        "weightNote": null,
+        "unit": "roll",
+        "price": 420000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": "Profit",
+    "standard": null,
+    "images": [
+      "p-sekrup-self-drilling"
+    ],
+    "placeholder": "aksesoris-atap",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [],
+    "needsVerification": true,
+    "slug": "sekrup-self-drilling",
+    "name": "Sekrup Self Drilling (Roofing)",
+    "category": "aksesoris-atap",
+    "description": "Sekrup self drilling untuk memasang atap spandek dan baja ringan, tanpa perlu dibor awal.",
+    "variants": [
+      {
+        "sku": "SD-12x20x500",
+        "size": "12 × 20 mm (isi 500 pcs)",
+        "thickness": null,
+        "length": null,
+        "weight": null,
+        "weightNote": null,
+        "unit": "dus",
+        "price": 175000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "SD-14x50x250",
+        "size": "14 × 50 mm (isi 250 pcs)",
+        "thickness": null,
+        "length": null,
+        "weight": null,
+        "weightNote": null,
+        "unit": "dus",
+        "price": null,
+        "stock": "tersedia",
+        "priceUpdatedAt": null,
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  },
+  {
+    "brand": "Nikko Steel",
+    "standard": null,
+    "images": [
+      "p-kawat-las"
+    ],
+    "placeholder": "perlengkapan-las",
+    "featured": false,
+    "active": true,
+    "extraSpecs": [
+      {
+        "label": "Tipe",
+        "value": "RD-260"
+      }
+    ],
+    "needsVerification": true,
+    "slug": "kawat-las-elektroda",
+    "name": "Kawat Las (Elektroda)",
+    "category": "perlengkapan-las",
+    "description": "Kawat las elektroda untuk pengelasan baja konstruksi dan fabrikasi.",
+    "variants": [
+      {
+        "sku": "KL-2.6",
+        "size": "Ø 2,6 mm",
+        "thickness": null,
+        "length": null,
+        "weight": null,
+        "weightNote": null,
+        "unit": "dus",
+        "price": 245000,
+        "stock": "inden",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "KL-3.2",
+        "size": "Ø 3,2 mm",
+        "thickness": null,
+        "length": null,
+        "weight": null,
+        "weightNote": null,
+        "unit": "dus",
+        "price": 238000,
+        "stock": "tersedia",
+        "priceUpdatedAt": "2026-10-19",
+        "dummy": true
+      },
+      {
+        "sku": "KL-4.0",
+        "size": "Ø 4,0 mm",
+        "thickness": null,
+        "length": null,
+        "weight": null,
+        "weightNote": null,
+        "unit": "dus",
+        "price": null,
+        "stock": "tersedia",
+        "priceUpdatedAt": null,
+        "dummy": true
+      }
+    ],
+    "dummy": true
+  }
+]

@@ -1,0 +1,87 @@
+---
+permalink: /.htaccess
+eleventyExcludeFromCollections: true
+---
+# ============================================================================
+# Dibuat otomatis oleh Eleventy dari src/htaccess.njk. JANGAN edit di server:
+# ubah sumbernya, lalu build ulang dan upload lagi.
+# Mode build : {{ "PRODUKSI" if env.launched else "PRA-RILIS / DEMO (noindex, tanpa paksa HTTPS)" }}
+# Domain     : {{ env.siteUrl }}
+# Cocok untuk Apache 2.4 dan LiteSpeed (shared hosting). Tiap blok dibungkus <IfModule>
+# agar tidak menyebabkan error 500 bila sebuah modul tidak tersedia.
+# ============================================================================
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+ServerSignature Off
+ErrorDocument 403 /404.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_mime.c>
+  AddType application/javascript .js .mjs
+  AddType application/json .json
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # --- 1) URL situs lama -> URL baru: satu lompatan langsung ke alamat kanonik (tanpa rantai).
+  #        Tujuan HANYA path internal dari src/_data/redirects.json (tidak pernah dari input pengunjung).
+{% for r in redirects.rules -%}
+{% if r.query %}  RewriteCond %{QUERY_STRING} ^{{ r.query | htaccessPath | safe }}$
+{% endif %}  RewriteRule ^{{ r.from | htaccessPath | safe }}$ {{ env.siteUrl }}{{ r.to }}? [R=301,L]
+{% endfor -%}
+{% for g in redirects.gone -%}
+  RewriteRule ^{{ g | htaccessDir | safe }}$ - [G,L]
+{% endfor %}
+{% if env.launched -%}
+  # --- 2) Paksa HTTPS dan host kanonik (satu lompatan; query string dipertahankan)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ {{ env.siteUrl }}%{REQUEST_URI} [R=301,L,QSA]
+
+  RewriteCond %{HTTP_HOST} !^{{ env.siteHost | regexEscape | safe }}$ [NC]
+  RewriteRule ^ {{ env.siteUrl }}%{REQUEST_URI} [R=301,L,QSA]
+
+{% endif -%}
+  # --- 3) Sembunyikan file/folder yang tidak boleh dilayani
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+  RewriteRule ^(_deploy|node_modules|src|scripts|tests|img-source)(/|$) - [R=404,L]
+  RewriteRule \.(env|log|bak|sql|ini|sh|md|map|lock|ya?ml|php)$ - [R=404,L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/json application/javascript image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  # --- 4) Cache. Aset ber-hash (css/js/gambar) aman di-cache setahun; HTML dan data selalu divalidasi ulang.
+  <FilesMatch "\.(html|json|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(png|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(woff2|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "[.-][0-9A-Za-z]{8,10}\.(css|js|webp|jpg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # --- 5) Header keamanan (OWASP A05). 'always' = juga pada halaman error.
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # CSP: semua skrip/gaya/huruf/gambar dari domain sendiri; tanpa inline script/style dan tanpa eval.
+  # Satu-satunya pihak ketiga: iframe Google Maps (frame-src), dan itu hanya dimuat setelah tombol ditekan.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.google.com/maps/; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'{{ "; upgrade-insecure-requests" if env.launched }}"
+{% if env.launched %}  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+{% else %}  Header always set X-Robots-Tag "noindex, nofollow"
+{% endif %}  Header unset X-Powered-By
+</IfModule>

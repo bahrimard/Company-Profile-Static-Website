@@ -19,7 +19,7 @@ Tujuannya: membangun **banyak portfolio project bertema "Company Profile"** (web
 2a. **PAT GitHub** ada di `C:\Users\mardi\Documents\bahri\.env` (`GITHUB_PAT`, di luar repo). Jangan dibaca/ditampilkan tanpa perlu, jangan ditaruh di remote URL, `.git/config`, file repo, atau output chat. Hanya dipakai saat push yang sudah dikonfirmasi (lihat `notes/DECISIONS.md` D-005).
 3. **Jangan hapus / timpa file** tanpa melihat isinya dulu dan tanpa konfirmasi untuk yang berisiko.
 4. **Jangan taruh secret** (password, token, API key) di file apa pun yang ter-commit. Pakai `.env` (di-ignore) + `.env.example`.
-5. **Docker wajib** untuk setiap project (lihat §5).
+5. **Docker wajib untuk development lokal** setiap project (lihat §5). Target produksi boleh berbeda: **001-inti-niaga-baja** = website statis untuk shared hosting, produksi tanpa Docker (D-006). Jangan install Node/tool di host; jalankan lewat container.
 
 ## 3. Cara kerja bersama
 
@@ -43,7 +43,7 @@ Peta lengkap (semua file + deskripsi) ada di [README.md](README.md). Ringkasnya:
 | `projects/` | Semua project (satu folder per project, masing-masing ber-Docker) |
 | `notes/` | Semua catatan MD detail, disusun per CODE + PARA |
 
-## 5. Konvensi project (ringkas — detail di `notes/2-organize/resources/docker-conventions.md`)
+## 5. Konvensi project (ringkas — detail di `notes/2-organize/resources/docker-conventions.md`, berlaku untuk project berbasis Docker)
 
 - Lokasi: `projects/NNN-slug/` (NNN = nomor urut 3 digit, mis. `001-nama-project`).
 - Wajib ada di tiap project: `README.md`, `Dockerfile`, `docker-compose.yml`, `.dockerignore`, `.env.example`.
@@ -53,4 +53,4 @@ Peta lengkap (semua file + deskripsi) ada di [README.md](README.md). Ringkasnya:
 
 ## 6. Status saat ini
 
-Lihat [HANDOFF.md](HANDOFF.md) untuk posisi terkini. Per 2026-10-19: scaffolding selesai, git + remote terpasang, commit pertama sudah di-push ke `origin/main`, **menunggu prompt project pertama dari Bahri**.
+Lihat [HANDOFF.md](HANDOFF.md) untuk posisi terkini. Per 2026-10-19: scaffolding selesai, git + remote terpasang & ter-push. **Project 001 (Inti Niaga Baja, website statis)**: **Tahap 1–6 selesai** (49 halaman, 84 tes lulus, `.htaccess` terverifikasi di Apache nyata, Lighthouse mobile 100×4, dokumen deploy/migrasi/go-live + daftar DUMMY + alat rilis). **Sisa = go-live**, menunggu **data asli, domain final, foto, dan keputusan commit** dari Bahri. Alat (butuh Docker): `scripts/package-release.ps1`, `verify-live.ps1`, `verify-htaccess.ps1`, `lighthouse.ps1`. Penanda DUMMY dibalik ke `"dummy": false` (bukan dihapus). Master prompt untuk AI lain: `notes/2-organize/projects/001-inti-niaga-baja-master-prompt.md`. Jangan menulis literal U+2028/2029 lewat tool Write (merusak file JS) — bentuk dari `String.fromCharCode`. Perintah: `cd projects/001-inti-niaga-baja && docker compose run --rm app npm test|run build`. Docker Desktop harus berjalan. Bahasa kode/identifier: Inggris; UI & dokumen: Indonesia. Hanya WhatsApp 0877-8252-1990 yang data ASLI; sisanya DUMMY (`dummy: true`). Jangan commit `img-source/`; PowerShell `Set-Content -Encoding UTF8` menambah BOM (merusak JSON) — gunakan tool Write/Edit.

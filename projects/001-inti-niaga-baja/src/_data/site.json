@@ -1,0 +1,73 @@
+{
+  "name": "Inti Niaga Baja",
+  "legalName": "PT. Inti Niaga Baja",
+  "logoLabel": "Toko Besi",
+  "tagline": "Spesialis Besi Hollow dan Baja Ringan",
+  "positioning": "Distributor utama dan solusi konstruksi baja terpercaya di wilayah Provinsi Banten.",
+  "foundingYear": 2025,
+
+  "contact": {
+    "whatsapp": {
+      "label": "Sales Admin",
+      "number": "6287782521990",
+      "display": "0877-8252-1990",
+      "dummy": false
+    },
+    "whatsappMode": "primary",
+    "whatsappPool": [],
+    "phone": { "value": "(021) 0000-0000", "tel": "+62210000000", "dummy": true },
+    "email": { "value": "info@intiniagabaja.test", "dummy": true }
+  },
+
+  "address": {
+    "street": "Jl. Raya Cisoka No. 88",
+    "village": "Desa Cisoka",
+    "district": "Cisoka",
+    "regency": "Kabupaten Tangerang",
+    "province": "Banten",
+    "postalCode": "15730",
+    "country": "ID",
+    "full": "Jl. Raya Cisoka No. 88, Desa Cisoka, Kecamatan Cisoka, Kabupaten Tangerang, Banten 15730",
+    "dummy": true
+  },
+
+  "geo": { "lat": -6.258, "lng": 106.4215, "dummy": true },
+
+  "hours": {
+    "rules": [
+      { "days": ["Mo", "Tu", "We", "Th", "Fr", "Sa"], "label": "Senin–Sabtu", "opens": "07:30", "closes": "17:00" },
+      { "days": ["Su"], "label": "Minggu", "opens": "08:00", "closes": "13:00" }
+    ],
+    "note": "Tanggal merah tutup",
+    "timezoneLabel": "WIB",
+    "dummy": true
+  },
+
+  "social": {
+    "facebook": { "url": "https://facebook.com/intiniagabaja.dummy", "dummy": true },
+    "instagram": { "url": "https://instagram.com/intiniagabaja.dummy", "dummy": true }
+  },
+
+  "map": {
+    "embedUrl": null,
+    "note": "Isi dengan URL 'src' dari Google Maps > Bagikan > Sematkan peta. Harus berbentuk https://www.google.com/maps/embed?pb=...",
+    "dummy": true
+  },
+
+  "waTemplates": {
+    "general": "Halo Inti Niaga Baja, saya tertarik dengan produk dan layanan Anda.",
+    "product": "Halo Inti Niaga Baja, saya tertarik dengan {produk} ukuran {varian} sebanyak {jumlah} {satuan}. Link: {url}. Mohon info harga dan ketersediaannya.",
+    "quoteIntro": "Halo Inti Niaga Baja, saya mau minta penawaran untuk:",
+    "area": "Halo Inti Niaga Baja, lokasi proyek saya di {daerah}. Apakah bisa dikirim ke sana? Mohon info ongkir dan jadwal pengirimannya.",
+    "calc": "Halo Inti Niaga Baja, saya menghitung kebutuhan material: {hitungan}. Mohon info harga dan ketersediaannya."
+  },
+
+  "quote": { "maxItems": 30, "maxMessageChars": 1500 },
+
+  "seo": {
+    "titleSuffix": "Inti Niaga Baja",
+    "homeTitle": "Inti Niaga Baja – Toko Besi & Baja Ringan di Cisoka, Tangerang",
+    "homeDescription": "Toko besi dan distributor material baja di Cisoka, Kabupaten Tangerang: besi hollow, baja ringan, besi beton, baja profil, pipa, dan atap. Pesan mudah lewat WhatsApp.",
+    "dummy": true
+  }
+}

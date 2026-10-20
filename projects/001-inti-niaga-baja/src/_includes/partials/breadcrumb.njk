@@ -1,0 +1,11 @@
+<nav aria-label="Jejak halaman" class="text-sm">
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+    {% for c in crumbs %}
+      <li class="flex items-center gap-2">
+        {% if loop.last %}<span aria-current="page" class="font-semibold">{{ c.label }}</span>
+        {% else %}<a href="{{ c.url }}" class="underline underline-offset-4 hover:no-underline">{{ c.label }}</a><span aria-hidden="true">›</span>{% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</nav>
+{% ldBreadcrumb crumbs, env, page.url %}
