@@ -7,7 +7,9 @@
 
 | ID | Project | Jenis output | Status | Target tanggal | Lokasi draft | Catatan |
 |---|---|---|---|---|---|---|
-| — | — | _belum ada_ | | | | |
+| E-001 | 001 | Case study: redesign + migrasi situs toko besi → statis, Lighthouse 100 | IDEA | setelah go-live | — | Bahan: brief 001, LEARNINGS L-001…L-010, audit situs lama, Lighthouse lab vs domain asli |
+| E-002 | 001 | Blog/post: "Quotation 3 jalur dari satu file data" (toolkit quotation) | DRAFTING | — | [001-quotation-toolkit-outline.md](001-quotation-toolkit-outline.md) | Bahan: L-011…L-015, [quotation-toolkit](../2-organize/resources/quotation-toolkit.md); contoh harga disamarkan bila dipublikasi |
+| E-003 | 001 | Portfolio page: galeri screenshot halaman & fitur (desktop + mobile) | IDEA | — | `../../quotation/screenshots/` | 24 screenshot siap; ambil ulang setelah data asli masuk (tanpa banner "Versi demo") |
 
 ## Catatan
 

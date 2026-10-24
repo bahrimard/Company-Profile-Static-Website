@@ -181,6 +181,7 @@ company-profile/
 | [IDEAS.md](notes/1-capture/IDEAS.md) | Ide project/fitur/eksperimen |
 | [prompts/_TEMPLATE.md](notes/1-capture/prompts/_TEMPLATE.md) | Template untuk menyimpan prompt project dari Bahri (verbatim) |
 | [prompts/001-inti-niaga-baja-company-profile.md](notes/1-capture/prompts/001-inti-niaga-baja-company-profile.md) | Prompt project 001 (verbatim, versi Laravel) + keputusan Bahri yang mengubahnya jadi statis |
+| [prompts/001-inti-niaga-baja-quotation-requests.md](notes/1-capture/prompts/001-inti-niaga-baja-quotation-requests.md) | Permintaan quotation A/B/C, tech stack, dan admin REST API (verbatim, 2026-10-24) + tafsir Claude |
 
 #### `notes/2-organize/` — **O**rganize: PARA
 
@@ -191,6 +192,7 @@ company-profile/
 | [projects/001-inti-niaga-baja-audit-situs-lama.md](notes/2-organize/projects/001-inti-niaga-baja-audit-situs-lama.md) | Hasil crawl situs lama: URL, produk, artikel, temuan, aset |
 | [projects/001-inti-niaga-baja-rencana-tahap-1.md](notes/2-organize/projects/001-inti-niaga-baja-rencana-tahap-1.md) | Rencana Tahap 1: paket, struktur, data, URL+redirect, visual, OWASP, tes |
 | [projects/001-inti-niaga-baja-roadmap-evolusi.md](notes/2-organize/projects/001-inti-niaga-baja-roadmap-evolusi.md) | **Roadmap evolusi**: restyle → backoffice Laravel+Filament (VPS) → manual → go-live dinamis; estimasi, kriteria selesai, risiko (D-016) |
+| [projects/001-inti-niaga-baja-quotation.md](notes/2-organize/projects/001-inti-niaga-baja-quotation.md) | **Quotation 6 tipe** (A statis, B Laravel+Filament VPS, C PHP hemat; rinci/ringkas): harga, struktur biaya, cara memperbarui (D-017) |
 | [projects/001-inti-niaga-baja-master-prompt.md](notes/2-organize/projects/001-inti-niaga-baja-master-prompt.md) | **Master prompt untuk AI lain**: aturan, konteks, keputusan, status, sisa pekerjaan sampai live production, kriteria selesai |
 | [projects/001-inti-niaga-baja-panduan-deploy.md](notes/2-organize/projects/001-inti-niaga-baja-panduan-deploy.md) | Panduan deploy shared hosting: paket rilis, backup, unggah, HTTPS, verifikasi, rollback, troubleshooting |
 | [projects/001-inti-niaga-baja-checklist-migrasi.md](notes/2-organize/projects/001-inti-niaga-baja-checklist-migrasi.md) | Checklist migrasi dari situs lama: peta redirect, Search Console, Google Business Profile, pemantauan |
@@ -199,6 +201,7 @@ company-profile/
 | [areas/personal-improvement.md](notes/2-organize/areas/personal-improvement.md) | Area: tujuan & standar pengembangan diri |
 | [areas/docker-and-devops.md](notes/2-organize/areas/docker-and-devops.md) | Area: skill Docker/DevOps yang ingin diasah |
 | [resources/docker-conventions.md](notes/2-organize/resources/docker-conventions.md) | Resource: konvensi Docker (draft) — struktur, port, env, healthcheck |
+| [resources/quotation-toolkit.md](notes/2-organize/resources/quotation-toolkit.md) | Resource: toolkit quotation (data → MD + PDF + screenshot otomatis), kartu tarif acuan, cara pakai di project lain |
 | [archive/ARCHIVE-LOG.md](notes/2-organize/archive/ARCHIVE-LOG.md) | Log item yang diarsipkan |
 
 #### `notes/3-distill/` & `notes/4-express/`
@@ -206,7 +209,18 @@ company-profile/
 | File | Deskripsi singkat |
 |---|---|
 | [3-distill/LEARNINGS.md](notes/3-distill/LEARNINGS.md) | **D**istill: pelajaran & insight yang diringkas dari tiap project |
+| [3-distill/L-011-quotation-satu-sumber-data.md](notes/3-distill/L-011-quotation-satu-sumber-data.md) | Catatan pelajaran lengkap (progressive summarization): dokumen banyak varian dari satu sumber data |
 | [4-express/EXPRESS-PIPELINE.md](notes/4-express/EXPRESS-PIPELINE.md) | **E**xpress: rencana output (case study, post, demo) dari tiap project |
+| [4-express/001-quotation-toolkit-outline.md](notes/4-express/001-quotation-toolkit-outline.md) | Draft kerangka post E-002 "Quotation 3 jalur dari satu file data" |
+
+### `quotation/` — penawaran harga
+
+| File | Isi |
+|---|---|
+| [quotation/README.md](quotation/README.md) | Indeks 6 tipe quotation (A.1, A.2, B.1, B.2, C.1, C.2), struktur folder, cara generate |
+| `quotation/QUO-INB-2026-10-001-*.md` / `.pdf` | Quotation per tipe (dihasilkan otomatis; MD punya lampiran internal) |
+| `quotation/src/` | `data.mjs` (satu sumber data), `build.mjs`, `build-pdf.ps1`, `capture-screenshots.ps1` |
+| `quotation/screenshots/`, `quotation/build/` | 24 screenshot halaman & fitur; HTML sumber PDF |
 
 #### `notes/templates/`
 

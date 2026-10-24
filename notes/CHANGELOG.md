@@ -3,6 +3,17 @@
 > Riwayat perubahan workspace, terbaru di atas. Format: tanggal → apa yang berubah → file terkait.
 > Catatan: bukan git log; ini ringkasan manusiawi.
 
+## 2026-10-24 (sesi #1k — quotation harga project 001, belum di-commit)
+### Ditambahkan
+- `quotation/` — penawaran harga website Inti Niaga Baja: `QUO-INB-2026-10-001.md` (rincian per halaman & per fitur, opsi include/exclude hosting, lampiran internal), `QUO-INB-2026-10-001.pdf` (versi klien, tanpa lampiran internal), `quotation.html` (sumber PDF), `build-pdf.ps1` (PDF via Edge headless).
+- Revisi: screenshot halaman & fitur (`quotation/screenshots/`, 24 gambar, diambil dari dev server lokal oleh `capture-screenshots.ps1` via Edge headless/DevTools Protocol) ditempel per halaman di MD & PDF (PDF kini 14 halaman, ± 2,6 MB). `.claude/launch.json` untuk menjalankan dev server dari Claude.
+- Revisi 2: generator `quotation/src/{data.mjs,build.mjs,build-pdf.ps1}` menghasilkan 6 tipe (A.1, A.2, B.1, B.2, C.1, C.2) MD + PDF dari satu sumber data, plus bagian **Tech Stack** di semua tipe dan `quotation/README.md`. File lama `QUO-INB-2026-10-001.{md,pdf}` + `quotation.html` diganti `…-A1.*`; skrip dipindah ke `quotation/src/`.
+- Dokumentasi CODE untuk kerjaan hari ini: `1-capture/prompts/001-inti-niaga-baja-quotation-requests.md` (verbatim), INBOX & IDEAS (I-002, I-003); `2-organize/projects/001-inti-niaga-baja-quotation.md`, `2-organize/resources/quotation-toolkit.md`, D-017, D-018 (PROPOSED); LEARNINGS L-011…L-016 + `3-distill/L-011-quotation-satu-sumber-data.md`; EXPRESS-PIPELINE E-001…E-003 + `4-express/001-quotation-toolkit-outline.md`.
+### Diubah
+- README (peta file: quotation & catatan baru), brief 001 (tautan quotation, catatan Distill/Express), HANDOFF, TODO (T-036).
+### Catatan
+- Harga pengembangan (exclude / include hosting th-1): A Rp 15 jt / 16,4 jt · B Rp 33 jt / 38,5 jt · C Rp 25 jt / 26,8 jt. Harga hosting/VPS perkiraan, belum dicek ke provider. Sistem admin REST API belum dimulai (D-018 PROPOSED). Tidak ada commit/push.
+
 ## 2026-10-20 (sesi #1j — roadmap evolusi, belum di-commit)
 ### Ditambahkan
 - `notes/2-organize/projects/001-inti-niaga-baja-roadmap-evolusi.md` — roadmap restyle → backoffice (Laravel + Filament, VPS) → manual → go-live dinamis, dengan estimasi, kriteria selesai, risiko, pertanyaan terbuka.

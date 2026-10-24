@@ -7,6 +7,7 @@
 - **Prompt asli:** [../../1-capture/prompts/001-inti-niaga-baja-company-profile.md](../../1-capture/prompts/001-inti-niaga-baja-company-profile.md)
 - **Audit situs lama:** [001-inti-niaga-baja-audit-situs-lama.md](001-inti-niaga-baja-audit-situs-lama.md)
 - **Roadmap lanjutan (restyle → backoffice → manual):** [001-inti-niaga-baja-roadmap-evolusi.md](001-inti-niaga-baja-roadmap-evolusi.md) (D-016)
+- **Quotation (6 tipe: A statis, B Laravel+Filament, C PHP hemat):** [001-inti-niaga-baja-quotation.md](001-inti-niaga-baja-quotation.md) (D-017); admin REST API diajukan di D-018
 - **Rencana Tahap 1:** [001-inti-niaga-baja-rencana-tahap-1.md](001-inti-niaga-baja-rencana-tahap-1.md)
 - **Kode:** [../../../projects/001-inti-niaga-baja/](../../../projects/001-inti-niaga-baja/)
 - **Port:** 8001 (dev server lokal via Docker). Produksi: shared hosting statis, tanpa Docker.
@@ -63,3 +64,4 @@ Semua data usaha dari prompt (tertanda DUMMY) disimpan di `src/_data/*.json` den
 ## Catatan Distill & Express
 - Pelajaran yang diharapkan: audit & migrasi situs, redirect 301 di shared hosting, kontras WCAG pada warna brand, pipeline gambar statis.
 - Output yang direncanakan: case study "redesign + migrasi situs UMKM", sebelum/sesudah Lighthouse.
+- Tambahan 2026-10-24: pelajaran quotation L-011…L-016 di LEARNINGS; output E-001…E-003 di EXPRESS-PIPELINE (case study, toolkit quotation, galeri screenshot).

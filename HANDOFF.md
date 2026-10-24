@@ -4,7 +4,9 @@
 > **Timpa bagian "Posisi Terkini"** setiap akhir sesi; **tambahkan** satu entri baru di "Riwayat Sesi".
 > Untuk AI lain: baca juga **[master prompt](notes/2-organize/projects/001-inti-niaga-baja-master-prompt.md)** (aturan, keputusan, status, sisa pekerjaan sampai live production).
 
-## 🧭 Posisi Terkini (per 2026-10-20)
+## 🧭 Posisi Terkini (per 2026-10-24)
+
+- **Baru (2026-10-24):** 6 tipe quotation project 001 di [`quotation/`](quotation/README.md) — A.1/A.2 (statis, Rp 15 jt), B.1/B.2 (+ admin Laravel+Filament di VPS, Rp 33 jt), C.1/C.2 (+ admin PHP ringan di shared hosting, Rp 25 jt); x.1 = rincian per fitur + screenshot, x.2 = ringkasan subtotal per halaman; semua ada tech stack. Satu sumber data `quotation/src/data.mjs` → MD + PDF (`src/build-pdf.ps1`). Menunggu review Bahri (T-036). **Permintaan baru Bahri: sistem admin terpisah berbasis REST API** — belum dimulai, menunggu jawaban pertanyaan arsitektur (bertabrakan dengan D-016 Filament).
 
 - **Fase:** **Project 001 (Inti Niaga Baja, website statis) — Tahap 6 selesai (semua 6 tahap rencana).** Yang tersisa adalah **go-live**, dan itu bergantung pada Bahri: data asli (T-034), domain final (T-011), foto/logo (T-018, T-013), serta keputusan commit (T-035). Tujuan: MVP untuk penawaran ke calon klien; Fase 2 (Laravel+Filament) diparkir (T-020).
 - **Hasil Tahap 6 (terverifikasi):**
@@ -21,7 +23,7 @@
 - **Temuan & perbaikan Tahap 5:** `.card`/`.tile` menimpa latar `.bg-blueprint` (cover artikel & panel hasil kalkulator terang → kontras gagal); CLS 0,084 (katalog) dan 0,223 (kalkulator) karena form/hasil muncul via JS → tinggi dicadangkan; tautan WA tanpa `href` tidak crawlable; regex `.htaccess` untuk nama file ber-hash; pagination Eleventy tidak masuk sitemap (`addAllPagesToCollections`); karakter U+2028 mentah merusak file JS.
 - **Yang BELUM ada:** panduan deploy & checklist go-live (Tahap 6); data asli (semua `dummy:true` kecuali WhatsApp 0877-8252-1990); domain final; foto produk milik sendiri; logo vektor; statistik klik WA (butuh server → Fase 2).
 - **Gate go-live:** `npm run build:launch` **sengaja gagal** (54 entri DUMMY, 21 gambar `review`, 6 catatan `needsReview`, `SITE_URL` placeholder).
-- **Git:** `main` terhubung ke `origin` (`https://github.com/bahrimard/Company-Profile-Static-Website.git`). Commit terakhir ter-push: `5d3b1c0`. **Seluruh pekerjaan project 001 + catatan (sesi #1c–#1i) BELUM di-commit/push** — butuh konfirmasi Bahri (T-035). Identitas git lokal: `bahrimardiansyah`.
+- **Git:** `main` terhubung ke `origin` (`https://github.com/bahrimard/Company-Profile-Static-Website.git`). Pekerjaan 001 Tahap 1–6 + roadmap sudah di-push (`6958f59`). Sesi #1k (quotation + dokumentasi CODE) di-commit & push atas konfirmasi Bahri 2026-10-24. `.claude/` sengaja tidak di-commit. Identitas git lokal: `bahrimardiansyah`.
 - **Yang ditunggu dari Bahri:** review dokumen/alat Tahap 6 (T-033); **data asli** (T-034, blocker utama); domain final (T-011); logo vektor (T-013); foto produk milik sendiri/hak pakai (T-018); crop foto toko (T-027); URL embed peta (T-029); tinjau Kebijakan Privasi (T-026); checklist Fase 2 (T-020); keputusan commit (T-035).
 - **Dokumen:** [prompt asli](notes/1-capture/prompts/001-inti-niaga-baja-company-profile.md) · [brief](notes/2-organize/projects/001-inti-niaga-baja.md) · [audit situs lama](notes/2-organize/projects/001-inti-niaga-baja-audit-situs-lama.md) · [rencana Tahap 1](notes/2-organize/projects/001-inti-niaga-baja-rencana-tahap-1.md) · [**master prompt untuk AI lain**](notes/2-organize/projects/001-inti-niaga-baja-master-prompt.md) · [README project](projects/001-inti-niaga-baja/README.md) · keputusan D-001…D-014 di [DECISIONS](notes/DECISIONS.md).
 
@@ -64,6 +66,13 @@ Resume bersama Claude: buka Claude Code di folder `company-profile/`, lalu bilan
 - Domain final belum ada: redirect/`SITE_URL` memakai placeholder `niagabajacisoka.local` dan gate menolak build launch sampai diganti.
 
 ## 📜 Riwayat Sesi (terbaru di atas)
+
+### 2026-10-24 — Sesi #1k: Quotation harga project 001
+- **Dikerjakan:** assessment halaman & fitur project 001 → penawaran harga di `quotation/` (MD + PDF + sumber HTML + `build-pdf.ps1`). Biaya per halaman & per fitur + fondasi + teknis; Opsi A exclude hosting Rp 15.000.000, Opsi B include hosting tahun-1 Rp 16.400.000.
+- **Lanjutan sesi yang sama:** dev server dijalankan (Docker) → 24 screenshot otomatis → generator 6 tipe quotation (A.1/A.2 statis, B.1/B.2 Laravel+Filament VPS, C.1/C.2 PHP shared hosting) + tech stack → dokumentasi CODE lengkap: Capture ([permintaan verbatim](notes/1-capture/prompts/001-inti-niaga-baja-quotation-requests.md), INBOX, IDEAS I-002/I-003), Organize ([quotation 001](notes/2-organize/projects/001-inti-niaga-baja-quotation.md), [quotation-toolkit](notes/2-organize/resources/quotation-toolkit.md), D-017, D-018 PROPOSED), Distill (L-011…L-016 + [catatan L-011](notes/3-distill/L-011-quotation-satu-sumber-data.md)), Express (E-001…E-003 + [draft E-002](notes/4-express/001-quotation-toolkit-outline.md)).
+- **Keputusan:** D-017; D-018 PROPOSED (admin REST API).
+- **Tidak dilakukan:** cek harga hosting provider terkini, sistem admin REST API (menunggu jawaban arsitektur D-018), commit/push.
+- **Lanjut dari:** review Bahri (T-036); jawaban D-018 (default diajukan: Laravel API + Sanctum, admin Vue 3 + Vite, situs publik tetap statis rebuild dari API, project baru 002).
 
 ### 2026-10-20 — Sesi #1j: Estimasi & roadmap evolusi
 - **Dikerjakan:** estimasi (admin lengkap, WordPress vs Laravel, restyle, manual) → keputusan Bahri (Laravel+Filament, restyle dulu, VPS, go-live statis dulu) → dokumen [roadmap evolusi](notes/2-organize/projects/001-inti-niaga-baja-roadmap-evolusi.md).

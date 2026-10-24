@@ -5,6 +5,8 @@
 
 | ID | Tanggal | Judul | Status |
 |---|---|---|---|
+| D-018 | 2026-10-24 | Arsitektur admin terpisah berbasis REST API (permintaan Bahri) vs Filament (D-016) — opsi & default diajukan | PROPOSED |
+| D-017 | 2026-10-24 | Quotation 3 jalur (A statis, B Laravel+Filament VPS, C PHP shared hosting) × 2 tingkat detail, dari satu sumber data | ACCEPTED |
 | D-016 | 2026-10-20 | Arah backoffice: Laravel + Filament di VPS (bukan WordPress); restyle dulu; go-live statis tetap lebih dulu | ACCEPTED |
 | D-015 | 2026-10-20 | Alat rilis (zip/verify-live) + tes tidak bergantung pada status data contoh | ACCEPTED |
 | D-014 | 2026-10-20 | Redirect URL lama: dihasilkan untuk situs baru DAN file terpisah untuk situs lama (domain beda) | ACCEPTED |
@@ -23,6 +25,17 @@
 | D-001 | 2026-10-19 | Dilarang auto commit/push/merge; selalu konfirmasi | ACCEPTED |
 
 ---
+
+## D-018 — Arsitektur admin terpisah berbasis REST API (PROPOSED)
+- **Konteks:** 2026-10-24 Bahri minta "sistem admin terpisah, berbasis REST API, memperhatikan keamanan". D-016 memilih Laravel + **Filament**, yang merupakan panel server-rendered (Livewire), **bukan** REST API. Memori Claude untuk workspace ini kosong; spesifikasi admin hanya ada di prompt asli (`<admin_cms>`) dan roadmap Fase B.
+- **Opsi:** backend (Laravel API + Sanctum · PHP native · Node) × frontend admin (Vue 3 + Vite · React + Vite · vanilla) × cara situs publik mengambil data (tetap statis & rebuild dari API · fetch di browser · server-render) × lokasi kerja (project baru `002` di session terpisah · session yang sama).
+- **Default yang diajukan Claude:** Laravel API + Sanctum + MySQL; admin SPA Vue 3 + Vite di subdomain/path terpisah; situs publik tetap Eleventy statis yang menarik data dari API saat build (Lighthouse 100 & CSP ketat tetap); project baru `projects/002-…` dengan Docker sesuai WORKFLOW §2.
+- **Status:** menunggu jawaban Bahri. Bila diterima, D-016 menjadi SUPERSEDED sebagian (Filament diganti API + SPA) dan quotation Tipe B/C perlu direvisi (D-017).
+
+## D-017 — Quotation 3 jalur × 2 tingkat detail dari satu sumber data
+- **Konteks:** Bahri minta quotation harga per halaman & per fitur (include/exclude hosting), lalu versi ringkas, versi dengan admin, versi PHP hemat tanpa VPS, dan tech stack di semua versi.
+- **Keputusan:** (1) Folder sendiri `quotation/` di root repo. (2) Tipe **A** statis (yang sudah jadi), **B** + admin Laravel + Filament di VPS (mengikuti D-016), **C** + admin PHP 8 + MySQL ringan di shared hosting; **x.1** rinci per fitur + screenshot, **x.2** ringkas subtotal per halaman. (3) Semua dari **`quotation/src/data.mjs`** → `build.mjs` (Node di Docker) → MD + HTML → PDF Edge headless; tidak ada MD/HTML yang diedit manual. (4) Harga dasar: A 15 jt, B 33 jt, C 25 jt (exclude hosting).
+- **Dampak:** Mengubah harga cukup di satu tempat; generator & alat screenshot jadi resource lintas project ([quotation-toolkit](2-organize/resources/quotation-toolkit.md)). Detail: [quotation 001](2-organize/projects/001-inti-niaga-baja-quotation.md).
 
 ## D-016 — Arah backoffice dan urutan evolusi
 - **Konteks:** Setelah MVP statis selesai, Bahri meminta backoffice lengkap, restyle modern, dan manual operator; WordPress boleh bila lebih baik. Bahri memakai Hostinger tetapi mencoba VPS.
