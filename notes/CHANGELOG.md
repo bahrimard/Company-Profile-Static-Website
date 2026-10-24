@@ -3,6 +3,15 @@
 > Riwayat perubahan workspace, terbaru di atas. Format: tanggal → apa yang berubah → file terkait.
 > Catatan: bukan git log; ini ringkasan manusiawi.
 
+## 2026-10-24 (sesi #1k lanjutan — demo publik Cloudflare Pages, belum di-commit)
+### Ditambahkan
+- `projects/001-inti-niaga-baja/scripts/cloudflare-pages.mjs` (build → `_headers` dari `.htaccess`, `_redirects` dari `redirects.json`, robots `Allow` + noindex) dan `scripts/deploy-cloudflare.ps1` (build demo, cek token, deploy via Wrangler `4.149.0` di Docker).
+- Demo live **https://inti-niaga-baja-demo.pages.dev** (project Cloudflare Pages `inti-niaga-baja-demo`). Keputusan D-019; pelajaran L-017, L-018.
+### Diverifikasi
+- Simulator `wrangler pages dev` lalu situs live: 14 URL 200, 404 kustom, `.htaccess`/`_deploy`/`_headers`/`_redirects` 404, redirect 301 lama, HTTP→HTTPS, 7 header keamanan (CSP ketat), `X-Robots-Tag: noindex` di halaman & gambar, meta noindex 49/49, kalkulator + link WA berfungsi, console tanpa error.
+### Catatan
+- Commit `46116da` belum ter-push (laptop ini belum login GitHub). Kredensial Cloudflare di `.env` root (di-ignore), tidak pernah ditampilkan.
+
 ## 2026-10-24 (sesi #1k — quotation harga project 001, belum di-commit)
 ### Ditambahkan
 - `quotation/` — penawaran harga website Inti Niaga Baja: `QUO-INB-2026-10-001.md` (rincian per halaman & per fitur, opsi include/exclude hosting, lampiran internal), `QUO-INB-2026-10-001.pdf` (versi klien, tanpa lampiran internal), `quotation.html` (sumber PDF), `build-pdf.ps1` (PDF via Edge headless).

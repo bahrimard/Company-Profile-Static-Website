@@ -5,6 +5,7 @@
 
 | ID | Tanggal | Judul | Status |
 |---|---|---|---|
+| D-019 | 2026-10-24 | Demo publik di Cloudflare Pages (bukan GitHub Pages/Vercel); `_headers`/`_redirects` diturunkan dari `.htaccess`; demo noindex + robots Allow | ACCEPTED |
 | D-018 | 2026-10-24 | Arsitektur admin terpisah berbasis REST API (permintaan Bahri) vs Filament (D-016) — opsi & default diajukan | PROPOSED |
 | D-017 | 2026-10-24 | Quotation 3 jalur (A statis, B Laravel+Filament VPS, C PHP shared hosting) × 2 tingkat detail, dari satu sumber data | ACCEPTED |
 | D-016 | 2026-10-20 | Arah backoffice: Laravel + Filament di VPS (bukan WordPress); restyle dulu; go-live statis tetap lebih dulu | ACCEPTED |
@@ -25,6 +26,11 @@
 | D-001 | 2026-10-19 | Dilarang auto commit/push/merge; selalu konfirmasi | ACCEPTED |
 
 ---
+
+## D-019 — Demo publik di Cloudflare Pages
+- **Konteks:** Bahri ingin web bisa diakses publik untuk demo ke klien, gratis, dan **tidak terindeks Google**. Data masih DUMMY sehingga go-live resmi (shared hosting, `build:launch`) belum bisa.
+- **Keputusan:** (1) Hosting demo = **Cloudflare Pages** (bandwidth tak dibatasi, HTTPS, dukung `_headers`/`_redirects`); GitHub Pages ditolak (tak bisa set header CSP, repo harus publik), Vercel ditolak (paket gratis non-komersial). (2) `scripts/cloudflare-pages.mjs` **menurunkan** `_headers` dari `.htaccess` hasil build (satu sumber: `src/htaccess.njk`) dan `_redirects` dari `redirects.json`; redirect berbasis query string (9) dilewati karena tak didukung Pages; `.htaccess` & `_deploy/` dibuang. (3) Demo noindex berlapis: meta robots + `X-Robots-Tag` di semua respons; **`robots.txt` diubah ke `Allow: /`** khusus Cloudflare, karena `Disallow` mencegah Google membaca noindex (script gagal bila header noindex tak ada). (4) Deploy lewat `scripts/deploy-cloudflare.ps1` (Wrangler `4.149.0` di Docker), token Cloudflare berizin **Pages: Edit saja** di `.env` root (di-ignore), tidak pernah ditampilkan. Tiap deploy = aksi publik → konfirmasi Bahri.
+- **Dampak:** Demo live di https://inti-niaga-baja-demo.pages.dev (diverifikasi: 14 URL 200, 404 kustom, file config tak terlayani, 301 redirect, HTTP→HTTPS, 7 header keamanan, noindex). Bukan pengganti go-live resmi (D-006, checklist go-live). Proteksi login (Cloudflare Access) opsional bila data sensitif.
 
 ## D-018 — Arsitektur admin terpisah berbasis REST API (PROPOSED)
 - **Konteks:** 2026-10-24 Bahri minta "sistem admin terpisah, berbasis REST API, memperhatikan keamanan". D-016 memilih Laravel + **Filament**, yang merupakan panel server-rendered (Livewire), **bukan** REST API. Memori Claude untuk workspace ini kosong; spesifikasi admin hanya ada di prompt asli (`<admin_cms>`) dan roadmap Fase B.

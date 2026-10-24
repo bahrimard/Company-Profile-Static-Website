@@ -35,6 +35,18 @@ docker compose down                                # hentikan
 2. Zip isi folder `dist/` **kecuali `_deploy/`** → upload ke `public_html` (File Manager/FTP) → ekstrak. Pastikan `.htaccess` (file tersembunyi) ikut ter-upload.
 3. Di situs **lama**: simpan isi `dist/_deploy/htaccess-situs-lama.txt` sebagai `.htaccess` (redirect 301 ke domain baru).
 
+## Demo publik di Cloudflare Pages (noindex)
+
+Live: **https://inti-niaga-baja-demo.pages.dev** (mode demo: banner "Versi demo", tidak diindeks mesin pencari).
+
+```bash
+powershell -File scripts/deploy-cloudflare.ps1           # build demo + konversi ke .tmp-cf/site (tanpa upload)
+powershell -File scripts/deploy-cloudflare.ps1 -Check    # + cek akses token ke Cloudflare Pages
+powershell -File scripts/deploy-cloudflare.ps1 -Deploy   # + upload (PUBLIK — konfirmasi Bahri dulu)
+```
+
+Kredensial `CLOUDFLARE_API_TOKEN` (izin Pages: Edit) + `CLOUDFLARE_ACCOUNT_ID` di `.env` root repo (di-ignore). `scripts/cloudflare-pages.mjs` menurunkan `_headers` dari `.htaccess` dan `_redirects` dari `redirects.json` (redirect berbasis query string tidak didukung Pages), membuang `.htaccess`/`_deploy`, dan membuat `robots.txt` `Allow` agar `noindex` terbaca (D-019).
+
 ## Rilis & verifikasi (butuh Docker Desktop; PowerShell)
 
 ```bash
@@ -62,7 +74,7 @@ Dokumen go-live: `notes/2-organize/projects/001-inti-niaga-baja-{panduan-deploy,
 | `src/assets/css/main.css` | Design token (Tailwind v4 `@theme`), font-face, komponen CSS |
 | `src/assets/icons.svg` | Sprite ikon penampang profil baja + ikon antarmuka |
 | `src/assets/img/` | Hasil olah gambar (WebP responsif + ikon) — dihasilkan, jangan edit manual |
-| `scripts/` | `seed-dummy`, `validate-data`, `check-dummy`, `build-images`, `sample-logo-colors` |
+| `scripts/` | `seed-dummy`, `validate-data`, `check-dummy`, `build-images`, `sample-logo-colors`, `cloudflare-pages.mjs` + `deploy-cloudflare.ps1` (demo Cloudflare Pages) |
 | `tests/` | Tes `node:test` |
 | `img-source/` | Foto sumber dari situs lama (**tidak di-commit**) + `manifest.json` |
 | `dist/` | Hasil build (yang di-upload; tidak di-commit) |
