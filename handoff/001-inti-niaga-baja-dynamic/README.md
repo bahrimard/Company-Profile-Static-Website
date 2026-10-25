@@ -1,61 +1,53 @@
-# Paket Handoff — Repo Baru "Inti Niaga Baja Dinamis"
+# Paket Handoff — 001 Inti Niaga Baja → Versi Dinamis
 
-> **Apa ini:** semua bahan yang dibutuhkan AI lain (atau sesi Claude baru) untuk memulai versi **dinamis** Inti Niaga Baja di **repo baru**, tanpa harus membaca seluruh repo statis ini.
-> **Dibuat:** 2026-10-25 oleh Claude atas permintaan Bahri. Keputusan pemisahan repo: [D-020](../../notes/DECISIONS.md).
-> **Sumber:** repo `bahrimard/Company-Profile-Static-Website`, branch `main`. Commit acuan dicatat otomatis oleh skrip ekspor di `docs/legacy/SOURCE.md`.
+> **Apa ini:** dokumen yang dibutuhkan AI lain (atau sesi Claude baru) untuk membuat versi **dinamis** project statis 001 di repo `Company-Profile-Dynamic-Website`.
+> **Dibuat:** 2026-10-25 oleh Claude atas permintaan Bahri. Keputusan: [D-020](../../notes/DECISIONS.md) (repo baru), [D-021](../../notes/DECISIONS.md) (konvensi git & handoff per project), [D-022](../../notes/DECISIONS.md) (repo dinamis per project, banyak model, repo statis sebagai submodule).
 
-## Isi paket
+## Struktur repo dinamis
 
-| File | Untuk siapa | Isi |
-|---|---|---|
-| `README.md` | Bahri | File ini: cara pindah ke repo baru |
-| [`MASTER-PROMPT.md`](MASTER-PROMPT.md) | AI di repo baru | Konteks, aturan keras, keputusan yang terbawa, **pola arsitektur & stack yang masih terbuka** (monolit → API-first → microservices), ruang lingkup, urutan kerja, kriteria selesai |
-| [`DATA-MODEL.md`](DATA-MODEL.md) | AI di repo baru | Peta data JSON statis → tabel database, kontrak URL yang wajib dipertahankan, aturan seeder |
-| [`CLAUDE.template.md`](CLAUDE.template.md) | Repo baru | Calon `CLAUDE.md` di root repo baru (diganti nama oleh skrip ekspor) |
-| [`export-to-new-repo.ps1`](export-to-new-repo.ps1) | Bahri | Menyalin paket ini + data + aset + dokumen acuan ke folder repo baru |
+Repo dinamis adalah **workspace banyak project**. Repo statis dipasang utuh sebagai **git submodule** di `upstream/static/`, jadi data, aset, kode situs, dan dokumen statis **tidak disalin**: cukup dirujuk, dan di-update dengan bump submodule. Satu project statis bisa punya **beberapa model dinamis**.
 
-## Cara pakai (± 10 menit)
+```
+Company-Profile-Dynamic-Website/
+├─ .gitmodules                        ← upstream/static → repo statis
+├─ upstream/static/                   ← SUBMODULE (repo statis utuh, dikunci di satu commit, read-only)
+│  ├─ projects/001-inti-niaga-baja/   ← kode situs, data JSON, artikel, aset, logika + tes
+│  └─ notes/                          ← prompt asli, keputusan, roadmap, checklist, pricing hosting
+├─ CLAUDE.md                          ← aturan workspace (dari CLAUDE.template.md)
+├─ docs/GIT-CONVENTIONS.md            ← kode `001`, `001-m1`, `ws` (D-021)
+└─ projects/
+   └─ 001-inti-niaga-baja/
+      ├─ README.md                    ← peta bahan di submodule + tabel model (dari PROJECT-README.template.md)
+      ├─ docs/handoff/                ← MASTER-PROMPT.md, DATA-MODEL.md, README.md (file ini)
+      └─ models/                      ← dibuat per model: m1-<pola>/, m2-<pola>/, …
+```
 
-1. **Buat repo kosong** di GitHub (usulan nama: `Company-Profile-Dynamic-Website`), lalu clone ke laptop. Contoh:
-   `C:\Users\Mardiansyah Bahri\Documents\portfolio\company profile\Company-Profile-Dynamic-Website`
-2. **Jalankan skrip ekspor** dari root repo statis ini:
+## Isi paket (di repo statis)
+
+| File | Jadi apa di repo dinamis |
+|---|---|
+| [`MASTER-PROMPT.md`](MASTER-PROMPT.md) | `projects/001-…/docs/handoff/` — instruksi AI: aturan, submodule, model & pola arsitektur yang masih terbuka, tahap kerja, kriteria selesai |
+| [`DATA-MODEL.md`](DATA-MODEL.md) | `projects/001-…/docs/handoff/` — kontrak URL, peta JSON → tabel, modul pemilik data, aturan seeder |
+| [`CLAUDE.template.md`](CLAUDE.template.md) | `CLAUDE.md` root |
+| [`PROJECT-README.template.md`](PROJECT-README.template.md) | `projects/001-…/README.md` |
+| [`export-to-new-repo.ps1`](export-to-new-repo.ps1) | (tidak disalin) skrip yang menyalin 6 dokumen di atas + konvensi git |
+
+## Cara pakai
+
+1. Repo `Company-Profile-Dynamic-Website` di-clone di sebelah repo statis (sudah, 2026-10-25).
+2. Dari root repo statis, salin dokumen:
    ```powershell
    powershell -File handoff/001-inti-niaga-baja-dynamic/export-to-new-repo.ps1 -Target "C:\path\ke\Company-Profile-Dynamic-Website"
    ```
-   Skrip hanya **menyalin** (tidak menghapus apa pun, menolak menimpa file yang sudah ada kecuali `-Force`), tidak menjalankan git, dan tidak menyalin `.env`, `img-source/`, `node_modules/`, atau `dist/` (kecuali font hasil build).
-3. **Buka Claude Code (atau AI lain) di folder repo baru** dan bilang:
-   > "Baca CLAUDE.md dan docs/handoff/MASTER-PROMPT.md, lalu jalankan langkah pertama."
-   AI akan **bertanya dulu** soal keputusan arsitektur yang masih terbuka (lihat MASTER-PROMPT §5) sebelum menulis kode.
-4. Commit pertama di repo baru dilakukan **setelah Bahri melihat isinya** (aturan tanpa auto commit tetap berlaku).
+3. Di repo dinamis, pasang repo statis sebagai submodule (sekali):
+   ```bash
+   git submodule add https://github.com/bahrimard/Company-Profile-Static-Website.git upstream/static
+   ```
+4. Tinjau, lalu commit (dengan konfirmasi Bahri).
+5. Buka AI di repo dinamis: *"Baca CLAUDE.md dan projects/001-inti-niaga-baja/docs/handoff/MASTER-PROMPT.md, lalu jalankan langkah pertama."*
 
-## Hasil di repo baru
+## Merawat setelah itu
 
-```
-<repo-baru>/
-├─ CLAUDE.md                     ← dari CLAUDE.template.md
-├─ docs/
-│  ├─ GIT-CONVENTIONS.md         ← branch `feature-001/...`, commit `feat(001): ...` (D-021)
-│  ├─ handoff/                   ← MASTER-PROMPT.md, DATA-MODEL.md, README.md
-│  └─ legacy/                    ← dokumen acuan dari repo statis (read-only)
-│     ├─ SOURCE.md               ← repo + commit asal, tanggal ekspor
-│     ├─ prompt-asli.md          ← prompt asli verbatim (spesifikasi fungsional; stack-nya tidak mengikat)
-│     ├─ roadmap-evolusi.md, decisions-statis.md, brief.md, audit-situs-lama.md
-│     ├─ hosting-pricing-portfolio.md  ← perbandingan biaya hosting (statis/monolit/microservices)
-│     ├─ checklist-go-live.md, checklist-migrasi.md, panduan-deploy-statis.md
-│     ├─ daftar-data-dummy.md, quotation-001.md
-│     └─ content-guide-statis.md
-└─ seed/legacy-static/           ← bahan seeder & aset (read-only, jangan diedit; impor ke DB)
-   ├─ data/*.json                ← sumber data (site, kategori, produk+varian, dst.)
-   ├─ articles/*.md              ← 4 artikel (front matter + Markdown)
-   ├─ assets/css/main.css        ← design token & komponen (Tailwind v4 @theme)
-   ├─ assets/icons.svg           ← sprite ikon + ilustrasi penampang baja
-   ├─ assets/img/                ← gambar hasil olah (WebP ber-hash, favicon, OG)
-   ├─ assets/fonts/              ← font self-host (dari build terakhir)
-   └─ reference/src/lib + tests/ ← logika murni yang sudah teruji (WA, berat, filter, JSON-LD…)
-```
-
-## Yang TIDAK ikut (sengaja)
-
-- `img-source/` (foto sumber situs lama, hak pakai belum jelas — D-010) dan `.env` (secret).
-- Kode Eleventy (template `.njk`, `eleventy.config.js`) — stack berbeda; lihat langsung di repo statis bila butuh referensi markup.
-- Repo statis ini **tetap hidup** sebagai produk sendiri (go-live shared hosting + demo Cloudflare Pages). Perubahan data di sini tidak otomatis ikut ke repo baru; jalankan ulang skrip ekspor ke folder lain bila perlu bahan terbaru.
+- **Update statis** (setelah ada commit baru di repo statis): di repo dinamis `git submodule update --remote upstream/static` → tinjau → commit `chore(001): bump static to <sha>`.
+- **Clone di mesin lain:** `git clone --recurse-submodules https://github.com/bahrimard/Company-Profile-Dynamic-Website.git` (repo statis private: akun yang sama harus punya akses).
+- Revisi MASTER-PROMPT/DATA-MODEL berikutnya dilakukan **di repo dinamis**; paket di sini jadi arsip versi awal.

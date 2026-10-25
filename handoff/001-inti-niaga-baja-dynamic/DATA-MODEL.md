@@ -1,6 +1,6 @@
 # Data Model & Kontrak URL — dari Statis ke Dinamis
 
-> Bahan: `seed/legacy-static/data/*.json` dan `seed/legacy-static/articles/*.md` (salinan repo statis, lihat `docs/legacy/SOURCE.md`).
+> Bahan: `upstream/static/projects/001-inti-niaga-baja/src/_data/*.json` dan `upstream/static/projects/001-inti-niaga-baja/src/artikel/posts/*.md` (submodule repo statis; path relatif terhadap root repo dinamis, versi terkunci: `git submodule status`).
 > Nama tabel/kolom di bawah adalah **usulan logis, agnostik stack/DB** (relasional diasumsikan karena data katalog sangat relasional; bila memilih lain, catat alasannya). Boleh disesuaikan di Tahap 0 asal pemetaan seeder tetap 1:1 dan tercatat di `docs/DECISIONS.md`. Pada pola microservices, tiap kelompok tabel menjadi milik satu service (lihat kolom **Modul**).
 > Angka per 2026-10-25: 7 kategori, 28 produk, 79 varian (21 tanpa harga), 4 artikel, 5 galeri, 3 testimoni, 6 layanan, 5 keunggulan, 15 aturan redirect, 29 entri katalog gambar, **54 entri DUMMY**.
 
@@ -86,7 +86,7 @@ Front matter: `title`, `slug`, `date` → `published_at`, `summary`, `cover` (id
 
 ## 5. Aturan seeder
 
-1. Seeder membaca **langsung** dari `seed/legacy-static/` (jangan salin-tempel isi ke kode).
+1. Seeder membaca **langsung** dari `upstream/static/projects/001-inti-niaga-baja/src/` (jangan salin-tempel isi ke kode). Setelah submodule di-bump, seeder dijalankan ulang dan selisihnya ditinjau.
 2. Idempoten (upsert by `slug`/`sku`/`id`); jalankan dua kali → hasil sama.
 3. Hitung & cocokkan jumlah baris dengan angka di kepala file ini; gagal keras bila beda.
 4. Entri `use: "no"` di katalog gambar tidak diimpor.
