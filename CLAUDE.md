@@ -15,6 +15,7 @@ Tujuannya: membangun **banyak portfolio project bertema "Company Profile"** (web
 ## 2. ATURAN KERAS (tidak boleh dilanggar)
 
 1. **DILARANG auto commit, auto push, auto merge.** Selalu minta konfirmasi eksplisit dari Bahri di chat *sebelum* menjalankan `git commit`, `git push`, `git merge`, `git rebase`, `git pull`, buka PR, atau sinonimnya. Persetujuan sekali tidak berlaku untuk aksi berikutnya.
+1b. **DILARANG menghapus branch** — lokal maupun remote, termasuk opsi "delete branch after merge" saat merge PR/MR. Branch lama dibiarkan setelah di-merge. Hapus **hanya** bila Bahri sendiri yang meminta, dan **wajib konfirmasi ulang** (sebut nama branch + lokal/remote) lalu tunggu jawaban "ya"/"yes" sebelum dieksekusi (D-023).
 2. **Git repo sudah di-init** (branch `main`, remote `origin` = `https://github.com/bahrimard/Company-Profile-Static-Website.git`) atas arahan Bahri. Commit pertama sudah di-push. **Jangan ubah remote** tanpa konfirmasi.
 2a. **PAT GitHub** ada di `C:\Users\mardi\Documents\bahri\.env` (`GITHUB_PAT`, di luar repo). Jangan dibaca/ditampilkan tanpa perlu, jangan ditaruh di remote URL, `.git/config`, file repo, atau output chat. Hanya dipakai saat push yang sudah dikonfirmasi (lihat `notes/DECISIONS.md` D-005).
 3. **Jangan hapus / timpa file** tanpa melihat isinya dulu dan tanpa konfirmasi untuk yang berisiko.

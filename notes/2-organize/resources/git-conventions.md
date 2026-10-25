@@ -33,7 +33,7 @@ Aturan:
 - Basis: `main` (selalu bisa di-build & tesnya hijau). Branch berumur pendek; satu branch = satu tujuan.
 - Deskripsi: huruf kecil, kebab-case, Inggris, ≤ 5 kata.
 - Gabung ke `main` lewat PR (lebih disukai) atau merge lokal — **keduanya setelah konfirmasi Bahri**. Tanpa force-push ke `main`.
-- Hapus branch setelah digabung (dengan konfirmasi).
+- **Branch TIDAK dihapus** setelah digabung — lokal maupun remote; saat merge PR/MR jangan centang "delete branch" (D-023). Branch lama tetap ada sebagai jejak. Hapus hanya bila Bahri yang meminta, dan wajib konfirmasi ulang (nama branch + lokal/remote) sampai dijawab "ya"/"yes".
 - Perubahan kecil dokumen status (`HANDOFF.md`, `TODO.md`, `CHANGELOG.md`) boleh ikut branch pekerjaannya; tidak perlu branch sendiri.
 
 ## 3. Pesan commit

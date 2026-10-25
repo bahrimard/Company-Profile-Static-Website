@@ -10,6 +10,7 @@
 | `git push` | ❌ Tidak. Konfirmasi dulu. |
 | `git merge` / `rebase` / `pull` / buka PR | ❌ Tidak. Konfirmasi dulu. |
 | `git init` / tambah remote | ❌ Tidak. Konfirmasi dulu. |
+| Hapus branch (lokal/remote, termasuk "delete branch after merge") | ❌ Tidak pernah, kecuali Bahri yang meminta → **konfirmasi ulang** (nama branch + lokal/remote) → tunggu "ya"/"yes" (D-023) |
 | `git status` / `diff` / `log` (baca saja) | ✅ Boleh |
 
 Cara minta konfirmasi: tampilkan ringkasan perubahan + usulan pesan commit, lalu tunggu "ya" dari Bahri. Persetujuan hanya berlaku untuk aksi yang disebut.

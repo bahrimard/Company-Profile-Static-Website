@@ -19,6 +19,7 @@ Workspace milik Bahri untuk versi **dinamis** (backoffice + situs publik berbasi
 ## 2. ATURAN KERAS
 
 1. **DILARANG auto commit, push, merge, rebase, pull, buka PR, ubah remote.** Selalu minta konfirmasi eksplisit Bahri di chat. Persetujuan sekali tidak berlaku untuk aksi berikutnya. Pesan commit **tanpa** trailer `Co-Authored-By`.
+1b. **DILARANG menghapus branch** — lokal maupun remote, termasuk opsi "delete branch after merge" saat merge PR/MR. Branch lama dibiarkan setelah di-merge. Hapus **hanya** bila Bahri sendiri yang meminta, dan **wajib konfirmasi ulang** (sebut nama branch + lokal/remote) lalu tunggu "ya"/"yes" sebelum dieksekusi.
 2. **Branch & commit** ikut [`docs/GIT-CONVENTIONS.md`](docs/GIT-CONVENTIONS.md): kode `NNN` untuk bahan bersama project, `NNN-mN` untuk model (mis. branch `feature-001-m1/create-login`, commit `feat(001-m1): add admin login`), `ws` untuk workspace. Jangan kerja langsung di `main`.
 3. **Jangan taruh secret** di file ter-commit. Pakai `.env` (di-ignore) + `.env.example`. Jangan tampilkan token/kredensial di chat.
 4. **Jangan hapus/timpa file** tanpa melihat isinya dan tanpa konfirmasi untuk yang berisiko.

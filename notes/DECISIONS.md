@@ -5,6 +5,7 @@
 
 | ID | Tanggal | Judul | Status |
 |---|---|---|---|
+| D-023 | 2026-10-25 | Branch tidak pernah dihapus (lokal/remote, termasuk setelah merge PR/MR) kecuali Bahri meminta + konfirmasi ulang "ya" | ACCEPTED |
 | D-022 | 2026-10-25 | Repo dinamis = workspace per project, banyak model per project statis (`models/mN-<pola>/`), repo statis dipasang sebagai git submodule `upstream/static/` | ACCEPTED |
 | D-021 | 2026-10-25 | Konvensi git per project: branch `<jenis>-<kode>/<deskripsi>`, commit `<type>(<kode>): …`, tag `<kode>-v<semver>`; handoff per project di `handoff/NNN-slug-<tujuan>/` | ACCEPTED |
 | D-020 | 2026-10-25 | Versi dinamis 001 dibuat di **repo baru** (bukan fork); bahan dibawa lewat paket `handoff/001-inti-niaga-baja-dynamic/` | ACCEPTED |
@@ -29,6 +30,11 @@
 | D-001 | 2026-10-19 | Dilarang auto commit/push/merge; selalu konfirmasi | ACCEPTED |
 
 ---
+
+## D-023 — Branch tidak pernah dihapus
+- **Konteks:** 2026-10-25 Claude menghapus dua branch lokal yang sudah di-merge (`docs-ws/git-conventions-and-handoff`, lalu `docs-ws/dynamic-submodule-layout` dan `chore-ws/static-submodule` atas permintaan). Bahri menetapkan aturan baru: branch lama dibiarkan sebagai jejak.
+- **Keputusan:** (1) Setelah merge (lokal, PR, atau MR) branch **tidak dihapus**, baik lokal maupun remote; opsi "delete branch after merge" tidak dicentang. (2) Penghapusan hanya bila **Bahri yang meminta**, dan Claude **wajib konfirmasi ulang** (sebut nama branch + lokal/remote) lalu menunggu jawaban "ya"/"yes" sebelum eksekusi. (3) Berlaku di repo statis dan repo dinamis (CLAUDE.md, WORKFLOW, git-conventions, MASTER-PROMPT). Menggantikan butir "hapus branch setelah digabung" di D-021.
+- **Dampak:** Tiga branch yang sudah terhapus (semuanya sudah di-merge, isinya ada di `main`) bisa dibuat ulang di commit terakhirnya bila Bahri mau: `docs-ws/git-conventions-and-handoff` @ `263b673`, `docs-ws/dynamic-submodule-layout` @ `4213f27` (statis), `chore-ws/static-submodule` @ `6adf6a6` (dinamis).
 
 ## D-022 — Repo dinamis per project, banyak model, statis sebagai submodule
 - **Konteks:** Bahri: repo dinamis harus per project (akan ada 002, dst.), satu project statis bisa punya **beberapa model dinamis** sebagai referensi, dan update di repo statis cukup di-*pull* ke repo dinamis. Commit pertama repo dinamis (`85088f5`) masih berisi **salinan** bahan statis di root (`docs/legacy/`, `seed/`).

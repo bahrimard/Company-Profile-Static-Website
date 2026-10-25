@@ -3,6 +3,10 @@
 > Riwayat perubahan workspace, terbaru di atas. Format: tanggal → apa yang berubah → file terkait.
 > Catatan: bukan git log; ini ringkasan manusiawi.
 
+## 2026-10-25 (sesi #1l lanjutan 4 — aturan larangan hapus branch, belum di-commit)
+### Diubah
+- Aturan baru D-023: branch tidak pernah dihapus (lokal/remote, termasuk "delete branch after merge" di PR/MR); hapus hanya atas permintaan Bahri + konfirmasi ulang "ya"/"yes". Ditulis di `CLAUDE.md` (1b), `notes/WORKFLOW.md` §1, `git-conventions.md`, master prompt statis, paket handoff (`CLAUDE.template.md`, `MASTER-PROMPT.md`), dan disalin ke repo dinamis (`CLAUDE.md`, `docs/GIT-CONVENTIONS.md`, `projects/001-…/docs/handoff/MASTER-PROMPT.md`).
+
 ## 2026-10-25 (sesi #1l lanjutan 3 — repo dinamis per project + submodule)
 ### Diubah
 - Paket `handoff/001-inti-niaga-baja-dynamic/` (D-022): repo dinamis = workspace per project, banyak model (`models/mN-<pola>/`, kode git `001-mN`), repo statis sebagai submodule `upstream/static/`. `export-to-new-repo.ps1` ditulis ulang: hanya menyalin 6 dokumen hidup (CLAUDE.md, GIT-CONVENTIONS, README project, 3 dokumen handoff) + mencetak perintah submodule; tidak lagi menyalin data/aset/dokumen legacy. MASTER-PROMPT/DATA-MODEL merujuk `upstream/static/…`; tambah §5.0 (model mana?).
