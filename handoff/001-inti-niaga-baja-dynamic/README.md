@@ -9,7 +9,7 @@
 | File | Untuk siapa | Isi |
 |---|---|---|
 | `README.md` | Bahri | File ini: cara pindah ke repo baru |
-| [`MASTER-PROMPT.md`](MASTER-PROMPT.md) | AI di repo baru | Konteks, aturan keras, keputusan yang terbawa, **keputusan yang masih terbuka**, ruang lingkup, urutan kerja, kriteria selesai |
+| [`MASTER-PROMPT.md`](MASTER-PROMPT.md) | AI di repo baru | Konteks, aturan keras, keputusan yang terbawa, **pola arsitektur & stack yang masih terbuka** (monolit → API-first → microservices), ruang lingkup, urutan kerja, kriteria selesai |
 | [`DATA-MODEL.md`](DATA-MODEL.md) | AI di repo baru | Peta data JSON statis → tabel database, kontrak URL yang wajib dipertahankan, aturan seeder |
 | [`CLAUDE.template.md`](CLAUDE.template.md) | Repo baru | Calon `CLAUDE.md` di root repo baru (diganti nama oleh skrip ekspor) |
 | [`export-to-new-repo.ps1`](export-to-new-repo.ps1) | Bahri | Menyalin paket ini + data + aset + dokumen acuan ke folder repo baru |
@@ -20,7 +20,7 @@
    `C:\Users\Mardiansyah Bahri\Documents\portfolio\company profile\Company-Profile-Dynamic-Website`
 2. **Jalankan skrip ekspor** dari root repo statis ini:
    ```powershell
-   powershell -File handoff/dynamic-repo/export-to-new-repo.ps1 -Target "C:\path\ke\Company-Profile-Dynamic-Website"
+   powershell -File handoff/001-inti-niaga-baja-dynamic/export-to-new-repo.ps1 -Target "C:\path\ke\Company-Profile-Dynamic-Website"
    ```
    Skrip hanya **menyalin** (tidak menghapus apa pun, menolak menimpa file yang sudah ada kecuali `-Force`), tidak menjalankan git, dan tidak menyalin `.env`, `img-source/`, `node_modules/`, atau `dist/` (kecuali font hasil build).
 3. **Buka Claude Code (atau AI lain) di folder repo baru** dan bilang:
@@ -34,11 +34,13 @@
 <repo-baru>/
 ├─ CLAUDE.md                     ← dari CLAUDE.template.md
 ├─ docs/
+│  ├─ GIT-CONVENTIONS.md         ← branch `feature-001/...`, commit `feat(001): ...` (D-021)
 │  ├─ handoff/                   ← MASTER-PROMPT.md, DATA-MODEL.md, README.md
 │  └─ legacy/                    ← dokumen acuan dari repo statis (read-only)
 │     ├─ SOURCE.md               ← repo + commit asal, tanggal ekspor
-│     ├─ prompt-asli.md          ← prompt Laravel+Filament verbatim (spesifikasi baseline)
+│     ├─ prompt-asli.md          ← prompt asli verbatim (spesifikasi fungsional; stack-nya tidak mengikat)
 │     ├─ roadmap-evolusi.md, decisions-statis.md, brief.md, audit-situs-lama.md
+│     ├─ hosting-pricing-portfolio.md  ← perbandingan biaya hosting (statis/monolit/microservices)
 │     ├─ checklist-go-live.md, checklist-migrasi.md, panduan-deploy-statis.md
 │     ├─ daftar-data-dummy.md, quotation-001.md
 │     └─ content-guide-statis.md

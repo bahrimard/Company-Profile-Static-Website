@@ -157,7 +157,7 @@ Root workspace: `portfolio/company-profile/` (git root). Peta lengkap + deskrips
 
 **Git (diperbarui 2026-10-25):** pekerjaan Tahap 1–6, quotation, dan demo Cloudflare sudah ter-push (`fe02893`); lihat `HANDOFF.md` untuk yang belum. `img-source/` tidak boleh di-commit (D-010).
 
-**Versi dinamis (2026-10-25):** dikerjakan di **repo baru** (D-020), bukan di sini. Bahan & instruksi untuk AI di repo itu: `handoff/dynamic-repo/`.
+**Versi dinamis (2026-10-25):** dikerjakan di **repo baru** (D-020), bukan di sini. Bahan & instruksi untuk AI di repo itu: `handoff/001-inti-niaga-baja-dynamic/`.
 </status_saat_ini>
 
 ---

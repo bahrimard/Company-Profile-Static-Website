@@ -1,7 +1,7 @@
 # Data Model & Kontrak URL — dari Statis ke Dinamis
 
 > Bahan: `seed/legacy-static/data/*.json` dan `seed/legacy-static/articles/*.md` (salinan repo statis, lihat `docs/legacy/SOURCE.md`).
-> Nama tabel/kolom di bawah adalah **usulan**; boleh disesuaikan di Tahap 0 asal pemetaan seeder tetap 1:1 dan tercatat di `docs/DECISIONS.md`.
+> Nama tabel/kolom di bawah adalah **usulan logis, agnostik stack/DB** (relasional diasumsikan karena data katalog sangat relasional; bila memilih lain, catat alasannya). Boleh disesuaikan di Tahap 0 asal pemetaan seeder tetap 1:1 dan tercatat di `docs/DECISIONS.md`. Pada pola microservices, tiap kelompok tabel menjadi milik satu service (lihat kolom **Modul**).
 > Angka per 2026-10-25: 7 kategori, 28 produk, 79 varian (21 tanpa harga), 4 artikel, 5 galeri, 3 testimoni, 6 layanan, 5 keunggulan, 15 aturan redirect, 29 entri katalog gambar, **54 entri DUMMY**.
 
 ## 1. Kontrak URL publik (WAJIB sama dengan versi statis)
@@ -72,19 +72,21 @@ Navigasi utama (`label`, `url`) → konfigurasi/menu. `ogImages` (default + per 
 ### 3.13 Artikel (`articles/*.md`) → `articles`
 Front matter: `title`, `slug`, `date` → `published_at`, `summary`, `cover` (id ilustrasi SVG, mis. `i-cchannel` — D-011), `legacyId` + `legacyUrl` (untuk redirect), `migrated`, `legacyImage` (catatan). Isi Markdown → HTML **tersanitasi** saat disimpan/ditampilkan. Tambah `status` (draft/terbit), `meta_title`, `meta_description`.
 
+**Modul pemilik data** (MASTER-PROMPT §5.1): `catalog` = 3.1, 3.2 · `site` = 3.3, 3.7, 3.10, 3.12 · `content` = 3.4, 3.5, 3.6, 3.8, 3.11, 3.13 · `media` = 3.9. Antar-service hanya saling merujuk lewat ID/slug dan API, bukan join lintas database.
+
 ## 4. Tabel baru (tidak ada di statis)
 
-| Tabel | Isi |
-|---|---|
-| `users` + peran | Super Admin, Editor (policy per resource) |
-| `wa_clicks` | `product_id?`, `variant_id?`, `source` (`product|quote|floating|hero|area|calc`), `page_path`, `created_at` — **tanpa IP/nomor/data pribadi** |
-| `activity_log` | Siapa ubah apa, kapan (khusus Super Admin) |
-| `banners` | Hero beranda |
-| `jobs`/`failed_jobs`, `cache` | Queue driver database; cache file/Redis tanpa tags |
+| Tabel | Modul | Isi |
+|---|---|---|
+| `users` + peran | `identity` | Super Admin, Editor (policy per resource, ditegakkan di server) |
+| `activity_log` | `identity` | Siapa ubah apa, kapan (khusus Super Admin) |
+| `wa_clicks` | `analytics` | `product_id?`, `variant_id?`, `source` (`product|quote|floating|hero|area|calc`), `page_path`, `created_at` — **tanpa IP/nomor/data pribadi** |
+| `banners` | `content` | Hero beranda |
+| antrean & cache | infrastruktur | Sesuai stack; wajib ada fallback tanpa layanan berbayar |
 
 ## 5. Aturan seeder
 
-1. Seeder membaca **langsung** dari `seed/legacy-static/` (jangan salin-tempel isi ke PHP).
+1. Seeder membaca **langsung** dari `seed/legacy-static/` (jangan salin-tempel isi ke kode).
 2. Idempoten (upsert by `slug`/`sku`/`id`); jalankan dua kali → hasil sama.
 3. Hitung & cocokkan jumlah baris dengan angka di kepala file ini; gagal keras bila beda.
 4. Entri `use: "no"` di katalog gambar tidak diimpor.

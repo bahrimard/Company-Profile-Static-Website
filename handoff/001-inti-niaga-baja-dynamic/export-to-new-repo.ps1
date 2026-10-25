@@ -5,11 +5,11 @@
 .DESCRIPTION
   Hanya MENYALIN. Tidak menghapus apa pun, tidak menjalankan git di repo tujuan, tidak menyalin
   .env / img-source / node_modules. Bila ada file tujuan yang sudah ada, skrip berhenti sebelum
-  menyalin apa pun (kecuali -Force). Lihat handoff/dynamic-repo/README.md.
+  menyalin apa pun (kecuali -Force). Lihat handoff/001-inti-niaga-baja-dynamic/README.md.
 
 .EXAMPLE
-  powershell -File handoff/dynamic-repo/export-to-new-repo.ps1 -Target "C:\path\ke\Company-Profile-Dynamic-Website"
-  powershell -File handoff/dynamic-repo/export-to-new-repo.ps1 -Target "C:\tmp\uji" -DryRun
+  powershell -File handoff/001-inti-niaga-baja-dynamic/export-to-new-repo.ps1 -Target "C:\path\ke\Company-Profile-Dynamic-Website"
+  powershell -File handoff/001-inti-niaga-baja-dynamic/export-to-new-repo.ps1 -Target "C:\tmp\uji" -DryRun
 #>
 param(
   [Parameter(Mandatory = $true)][string]$Target,
@@ -51,6 +51,8 @@ Add-Copy (Join-Path $handoffDir 'CLAUDE.template.md') 'CLAUDE.md'
 foreach ($f in 'README.md', 'MASTER-PROMPT.md', 'DATA-MODEL.md') {
   Add-Copy (Join-Path $handoffDir $f) (Join-Path 'docs\handoff' $f)
 }
+# Konvensi branch/commit dipakai juga di repo baru (dokumen hidup, bukan legacy)
+Add-Copy (Join-Path $notes '2-organize\resources\git-conventions.md') 'docs\GIT-CONVENTIONS.md'
 
 # 2. Dokumen acuan (read-only di repo baru)
 $p = Join-Path $notes '2-organize\projects'
@@ -67,6 +69,7 @@ $legacyDocs = [ordered]@{
   (Join-Path $p '001-inti-niaga-baja-daftar-data-dummy.md')                     = 'daftar-data-dummy.md'
   (Join-Path $p '001-inti-niaga-baja-quotation.md')                             = 'quotation-001.md'
   (Join-Path $project 'CONTENT-GUIDE.md')                                       = 'content-guide-statis.md'
+  (Join-Path $notes '2-organize\resources\hosting-pricing-portfolio.md')        = 'hosting-pricing-portfolio.md'
 }
 foreach ($k in $legacyDocs.Keys) { Add-Copy $k (Join-Path 'docs\legacy' $legacyDocs[$k]) }
 
