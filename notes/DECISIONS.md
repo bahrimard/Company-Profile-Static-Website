@@ -5,6 +5,7 @@
 
 | ID | Tanggal | Judul | Status |
 |---|---|---|---|
+| D-020 | 2026-10-25 | Versi dinamis 001 dibuat di **repo baru** (bukan fork); bahan dibawa lewat paket `handoff/dynamic-repo/` | ACCEPTED |
 | D-019 | 2026-10-24 | Demo publik di Cloudflare Pages (bukan GitHub Pages/Vercel); `_headers`/`_redirects` diturunkan dari `.htaccess`; demo noindex + robots Allow | ACCEPTED |
 | D-018 | 2026-10-24 | Arsitektur admin terpisah berbasis REST API (permintaan Bahri) vs Filament (D-016) — opsi & default diajukan | PROPOSED |
 | D-017 | 2026-10-24 | Quotation 3 jalur (A statis, B Laravel+Filament VPS, C PHP shared hosting) × 2 tingkat detail, dari satu sumber data | ACCEPTED |
@@ -26,6 +27,11 @@
 | D-001 | 2026-10-19 | Dilarang auto commit/push/merge; selalu konfirmasi | ACCEPTED |
 
 ---
+
+## D-020 — Versi dinamis di repo baru, bukan fork
+- **Konteks:** Bahri mau membuat web statis 001 menjadi dinamis dan bertanya apakah repo baru sebaiknya fork dari repo ini. GitHub tidak bisa fork repo milik sendiri ke akun yang sama; stack (Laravel vs Eleventy) dan target hosting (VPS vs shared hosting) berbeda; repo statis tetap produk sendiri (go-live MVP + demo).
+- **Keputusan:** (1) Repo baru yang bersih (usulan `Company-Profile-Dynamic-Website`), tanpa membawa history. (2) Bahan dibawa lewat salinan terpilih: `handoff/dynamic-repo/export-to-new-repo.ps1` menyalin dokumen acuan (`docs/legacy/`), data JSON + artikel + aset + logika teruji (`seed/legacy-static/`, read-only), dan instruksi AI (`CLAUDE.md`, `docs/handoff/`); commit asal dicatat di `SOURCE.md`. (3) Keputusan arsitektur D-016 vs D-018 **tidak** diputuskan di sini; AI di repo baru wajib menanyakannya ke Bahri sebelum menulis kode (MASTER-PROMPT §5).
+- **Dampak:** Repo ini tetap dirawat untuk go-live statis. Kontrak URL publik wajib sama di versi dinamis (DATA-MODEL §1) agar SEO aman saat domain dialihkan. Bila data statis berubah setelah ekspor, jalankan ulang skrip ke folder baru atau impor lewat admin.
 
 ## D-019 — Demo publik di Cloudflare Pages
 - **Konteks:** Bahri ingin web bisa diakses publik untuk demo ke klien, gratis, dan **tidak terindeks Google**. Data masih DUMMY sehingga go-live resmi (shared hosting, `build:launch`) belum bisa.

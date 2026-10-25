@@ -202,6 +202,7 @@ company-profile/
 | [areas/docker-and-devops.md](notes/2-organize/areas/docker-and-devops.md) | Area: skill Docker/DevOps yang ingin diasah |
 | [resources/docker-conventions.md](notes/2-organize/resources/docker-conventions.md) | Resource: konvensi Docker (draft) — struktur, port, env, healthcheck |
 | [resources/quotation-toolkit.md](notes/2-organize/resources/quotation-toolkit.md) | Resource: toolkit quotation (data → MD + PDF + screenshot otomatis), kartu tarif acuan, cara pakai di project lain |
+| [resources/hosting-pricing-portfolio.md](notes/2-organize/resources/hosting-pricing-portfolio.md) | Resource: perbandingan biaya hosting portfolio (statis/monolit/microservices) — Cloudflare, Hostinger, alternatif gratis (harga dicek 2026-10-25) |
 | [archive/ARCHIVE-LOG.md](notes/2-organize/archive/ARCHIVE-LOG.md) | Log item yang diarsipkan |
 
 #### `notes/3-distill/` & `notes/4-express/`
@@ -221,6 +222,16 @@ company-profile/
 | `quotation/QUO-INB-2026-10-001-*.md` / `.pdf` | Quotation per tipe (dihasilkan otomatis; MD punya lampiran internal) |
 | `quotation/src/` | `data.mjs` (satu sumber data), `build.mjs`, `build-pdf.ps1`, `capture-screenshots.ps1` |
 | `quotation/screenshots/`, `quotation/build/` | 24 screenshot halaman & fitur; HTML sumber PDF |
+
+### `handoff/` — paket pindah ke repo lain
+
+| File | Isi |
+|---|---|
+| [handoff/dynamic-repo/README.md](handoff/dynamic-repo/README.md) | Cara memulai versi **dinamis** 001 di repo baru (D-020): isi paket, langkah, struktur hasil |
+| [handoff/dynamic-repo/MASTER-PROMPT.md](handoff/dynamic-repo/MASTER-PROMPT.md) | Instruksi awal untuk AI di repo baru: aturan, keputusan terbawa, keputusan terbuka (arsitektur D-016 vs D-018), urutan kerja, kriteria selesai |
+| [handoff/dynamic-repo/DATA-MODEL.md](handoff/dynamic-repo/DATA-MODEL.md) | Kontrak URL publik + peta JSON statis → tabel database + aturan seeder |
+| [handoff/dynamic-repo/CLAUDE.template.md](handoff/dynamic-repo/CLAUDE.template.md) | Calon `CLAUDE.md` repo baru |
+| [handoff/dynamic-repo/export-to-new-repo.ps1](handoff/dynamic-repo/export-to-new-repo.ps1) | Salin paket + data + aset + dokumen acuan ke folder repo baru (hanya menyalin, tanpa git) |
 
 #### `notes/templates/`
 

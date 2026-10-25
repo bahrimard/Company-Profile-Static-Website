@@ -1,7 +1,7 @@
 # TODO — Action Items
 
 > Satu sumber kebenaran untuk semua action item. Update setiap ada perubahan status.
-> Terakhir diperbarui: 2026-10-19
+> Terakhir diperbarui: 2026-10-25
 
 ## Legenda atribut
 
@@ -26,7 +26,9 @@ Aturan: butuh konfirmasi Bahri untuk apa pun yang menyentuh git (commit/push/mer
 |---|---|---|---|---|---|---|---|---|---|
 | T-033 | **Review dokumen & alat Tahap 6** (panduan deploy, checklist migrasi, checklist go-live, daftar DUMMY, `package-release.ps1`, `verify-live.ps1`) | WAITING | P0 | 2026-10-20 | - | Bahri | 001 | review | `notes/2-organize/projects/001-inti-niaga-baja-*.md` |
 | T-034 | **Isi data asli** (lihat daftar DUMMY: 54 entri, 21 foto `review`, 6 catatan) | WAITING | P0 | 2026-10-20 | - | Bahri | 001 | go-live, data | Blocker utama go-live; bisa dikerjakan bertahap bersama Claude |
-| T-035 | Putuskan commit/push seluruh pekerjaan project 001 (butuh keputusan soal `src/assets/img` bila repo publik) | WAITING | P1 | 2026-10-20 | - | Bahri | 001 | git | Terakhir ter-push: `5d3b1c0`; semua sesi #1c–#1i belum |
+| T-037 | Buat repo baru versi dinamis (usulan `Company-Profile-Dynamic-Website`), clone, jalankan `handoff/dynamic-repo/export-to-new-repo.ps1 -Target <folder>` | WAITING | P1 | 2026-10-25 | - | Bahri | 001 | dinamis, repo | D-020; lihat `handoff/dynamic-repo/README.md` |
+| T-038 | Jawab arsitektur versi dinamis: Opsi 1 Filament monolit / 2 API+SPA+publik statis / 3 hibrida (D-016 vs D-018) | WAITING | P1 | 2026-10-25 | - | Bahri | 001 | dinamis, arsitektur | MASTER-PROMPT §5.1; bisa dijawab di repo baru. Pengaruh ke quotation B/C |
+| T-035 | Putuskan commit/push pekerjaan yang belum di-commit (paket handoff, riset harga hosting) | WAITING | P1 | 2026-10-20 | - | Bahri | 001 | git | Sesi #1c–#1k sudah ter-push (`fe02893`); `src/assets/img` ikut ter-commit (repo publik? cek D-010) |
 | T-036 | Review 6 tipe quotation project 001 (A.1/A.2 statis, B.1/B.2 Laravel+Filament VPS, C.1/C.2 PHP shared hosting): angka, kontak pengirim, harga hosting/VPS terkini; pilih tipe yang dikirim ke klien | WAITING | P1 | 2026-10-24 | - | Bahri | 001 | sales | Lihat `quotation/README.md`; ubah `quotation/src/data.mjs` lalu `powershell -File quotation/src/build-pdf.ps1` |
 | T-031 | Setelah domain final ada (T-011): build `build:launch` dengan `SITE_URL` asli, pasang `dist/_deploy/htaccess-situs-lama.txt` sebagai `.htaccess` di situs LAMA | WAITING | P1 | 2026-10-20 | - | Bahri | 001 | redirect, go-live | Redirect URL lama (D-014); jangan upload folder `_deploy/` ke situs baru |
 | T-032 | Setelah live di HTTPS: jalankan Lighthouse/PageSpeed pada domain asli + daftarkan sitemap di Google Search Console + perbarui Google Business Profile | WAITING | P2 | 2026-10-20 | - | Bahri | 001 | seo, go-live | Hasil lab sudah ≥ target; nilai Best Practices sempurna hanya terukur di HTTPS asli |

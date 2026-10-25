@@ -3,6 +3,21 @@
 > Riwayat perubahan workspace, terbaru di atas. Format: tanggal → apa yang berubah → file terkait.
 > Catatan: bukan git log; ini ringkasan manusiawi.
 
+## 2026-10-25 (sesi #1l — paket handoff repo dinamis + assessment, belum di-commit)
+### Ditambahkan
+- `handoff/dynamic-repo/` — paket untuk memulai versi dinamis 001 di repo baru (D-020): `README.md` (cara pindah), `MASTER-PROMPT.md` (aturan, keputusan terbawa, keputusan arsitektur yang masih terbuka D-016 vs D-018 + 3 opsi, urutan kerja Tahap 0–8, kriteria selesai), `DATA-MODEL.md` (kontrak URL + peta 14 file JSON → tabel + aturan seeder), `CLAUDE.template.md`, `export-to-new-repo.ps1`.
+### Diverifikasi
+- Assessment kondisi: `npm test` 84/84, `validate` OK, `npm audit` 0, `check:dummy` = 54 DUMMY + 21 gambar `review` + 6 `needsReview`; demo Cloudflare Pages 200; `main` sejajar `origin/main`.
+- `export-to-new-repo.ps1` diuji ke folder temp: 126 file tersalin, `SOURCE.md` tanpa BOM berisi commit asal, jalankan ulang → berhenti karena bentrok (tanpa menimpa), tujuan di dalam repo → ditolak; 26 tes logika referensi lulus di folder hasil ekspor.
+### Diubah
+- README (peta `handoff/` + resource harga hosting), DECISIONS (D-020), TODO (T-035 diperbarui, T-037, T-038), HANDOFF, master prompt statis (status git).
+
+## 2026-10-25 (riset harga hosting portfolio, belum di-commit)
+### Ditambahkan
+- `notes/2-organize/resources/hosting-pricing-portfolio.md` — perbandingan biaya hosting semua portfolio (statis / monolit Laravel / microservices): Cloudflare (Workers Free vs Paid $5, D1, KV, R2, Queues, DO, Hyperdrive, Containers), Hostinger ID (shared, Cloud, VPS KVM, promo vs perpanjangan), alternatif gratis (Oracle Always Free, GitHub Pages, Render, Fly.io, Koyeb, Neon, Supabase, Turso). Harga dicek ke halaman resmi 2026-10-25, kurs asumsi Rp18.000/USD.
+### Catatan
+- Rekomendasi: statis tetap Cloudflare Pages; dinamis Oracle Always Free + Cloudflare di depan (gratis) atau Hostinger KVM 1 (Rp116.900/bln promo → Rp193.900). Belum dijadikan keputusan di DECISIONS.md. `quotation/` tidak diubah.
+
 ## 2026-10-24 (sesi #1k lanjutan — demo publik Cloudflare Pages, belum di-commit)
 ### Ditambahkan
 - `projects/001-inti-niaga-baja/scripts/cloudflare-pages.mjs` (build → `_headers` dari `.htaccess`, `_redirects` dari `redirects.json`, robots `Allow` + noindex) dan `scripts/deploy-cloudflare.ps1` (build demo, cek token, deploy via Wrangler `4.149.0` di Docker).

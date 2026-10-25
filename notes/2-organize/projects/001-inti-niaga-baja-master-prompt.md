@@ -155,7 +155,9 @@ Root workspace: `portfolio/company-profile/` (git root). Peta lengkap + deskrips
 
 **T6 (dokumentasi & alat rilis):** panduan deploy, checklist migrasi, checklist go-live, daftar DUMMY otomatis, `package-release.ps1` (bug zip berbackslash tertangkap & diperbaiki; hasil diekstrak benar di Linux), `verify-live.ps1` (gladi mode demo 30/30), **gladi go-live** pada salinan data bersih (gate lolos, `build:launch` jadi, robots/HSTS/canonical benar, **84 tes lulus**, data asli dipulihkan identik).
 
-**Git:** commit terakhir yang di-push = `5d3b1c0` (scaffolding + status dokumen). **Seluruh pekerjaan project 001 dan catatannya belum di-commit/push** (menunggu konfirmasi Bahri). Saat Bahri setuju commit: tinjau dulu apakah `src/assets/img/` (hasil olah foto berstatus `review`, ±4 MB) ikut di-commit bila repo publik (D-010); `img-source/` tidak boleh.
+**Git (diperbarui 2026-10-25):** pekerjaan Tahap 1–6, quotation, dan demo Cloudflare sudah ter-push (`fe02893`); lihat `HANDOFF.md` untuk yang belum. `img-source/` tidak boleh di-commit (D-010).
+
+**Versi dinamis (2026-10-25):** dikerjakan di **repo baru** (D-020), bukan di sini. Bahan & instruksi untuk AI di repo itu: `handoff/dynamic-repo/`.
 </status_saat_ini>
 
 ---
