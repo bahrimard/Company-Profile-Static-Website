@@ -3,7 +3,15 @@
 > Riwayat perubahan workspace, terbaru di atas. Format: tanggal → apa yang berubah → file terkait.
 > Catatan: bukan git log; ini ringkasan manusiawi.
 
-## 2026-10-25 (sesi #1l lanjutan 2 — konvensi git & handoff per project, belum di-commit)
+## 2026-10-25 (sesi #1l lanjutan 3 — repo dinamis per project + submodule)
+### Diubah
+- Paket `handoff/001-inti-niaga-baja-dynamic/` (D-022): repo dinamis = workspace per project, banyak model (`models/mN-<pola>/`, kode git `001-mN`), repo statis sebagai submodule `upstream/static/`. `export-to-new-repo.ps1` ditulis ulang: hanya menyalin 6 dokumen hidup (CLAUDE.md, GIT-CONVENTIONS, README project, 3 dokumen handoff) + mencetak perintah submodule; tidak lagi menyalin data/aset/dokumen legacy. MASTER-PROMPT/DATA-MODEL merujuk `upstream/static/…`; tambah §5.0 (model mana?).
+- Baru: `PROJECT-README.template.md` (peta bahan di submodule + tabel model).
+- `git-conventions.md` (kode `NNN-mN`, bump submodule), DECISIONS (D-022), README peta, HANDOFF, TODO.
+### Repo dinamis (branch `chore-ws/static-submodule` → `main`)
+- Hapus salinan `docs/handoff`, `docs/legacy`, `seed/`; tambah submodule `upstream/static`, `projects/001-inti-niaga-baja/{README.md,docs/handoff/}`; `CLAUDE.md` & `docs/GIT-CONVENTIONS.md` diperbarui.
+
+## 2026-10-25 (sesi #1l lanjutan 2 — konvensi git & handoff per project, di-commit `1cd6875`, `263b673`)
 ### Ditambahkan
 - `notes/2-organize/resources/git-conventions.md` (D-021): branch `<jenis>-<kode>/<deskripsi>` (mis. `feature-001/create-login`), commit `<type>(<kode>): …`, tag `<kode>-v<semver>`, kode `ws` untuk workspace.
 - `handoff/README.md` — indeks paket handoff per project.

@@ -9,9 +9,10 @@
 | Kode | Arti |
 |---|---|
 | `001`, `002`, … | Nomor project (`projects/NNN-slug/`, PROJECT-INDEX) |
-| `ws` | Workspace: hal lintas project (README, CLAUDE.md, notes umum, template, konvensi, `handoff/README.md`) |
+| `001-m1`, `001-m2`, … | **Repo dinamis:** satu model dinamis dari project statis bernomor sama (`projects/001-…/models/m1-<pola>/`) — D-022 |
+| `ws` | Workspace: hal lintas project (README, CLAUDE.md, notes umum, template, konvensi, `handoff/README.md`, submodule) |
 
-Di repo yang hanya berisi satu project (mis. repo dinamis 001), kode tetap dipakai (`001`) supaya riwayat konsisten lintas repo.
+Nomor project sama di kedua repo (statis 001 ↔ dinamis 001), supaya riwayat konsisten lintas repo. Di repo dinamis, kode `001` dipakai untuk dokumen project dan bump submodule statis (`chore(001): bump static to <sha>`); kode `001-mN` untuk kerja di dalam satu model, mis. branch `feature-001-m1/create-login`, commit `feat(001-m1): add admin login`.
 
 ## 2. Branch
 

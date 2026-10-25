@@ -6,4 +6,4 @@
 
 | Paket | Project | Tujuan | Status |
 |---|---|---|---|
-| [001-inti-niaga-baja-dynamic/](001-inti-niaga-baja-dynamic/README.md) | 001 Inti Niaga Baja | Versi dinamis di repo baru `Company-Profile-Dynamic-Website` (D-020) | Siap ekspor |
+| [001-inti-niaga-baja-dynamic/](001-inti-niaga-baja-dynamic/README.md) | 001 Inti Niaga Baja | Versi dinamis di repo `Company-Profile-Dynamic-Website` → `projects/001-inti-niaga-baja/` (repo ini sebagai submodule `upstream/static/`, D-020/D-022) | Sudah diekspor 2026-10-25 |

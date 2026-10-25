@@ -232,8 +232,9 @@ company-profile/
 | [handoff/001-inti-niaga-baja-dynamic/README.md](handoff/001-inti-niaga-baja-dynamic/README.md) | Cara memulai versi **dinamis** 001 di repo baru (D-020): isi paket, langkah, struktur hasil |
 | [handoff/001-inti-niaga-baja-dynamic/MASTER-PROMPT.md](handoff/001-inti-niaga-baja-dynamic/MASTER-PROMPT.md) | Instruksi awal untuk AI di repo baru: aturan, keputusan terbawa, pola arsitektur & stack yang masih terbuka (monolit → API-first → microservices), urutan kerja, kriteria selesai |
 | [handoff/001-inti-niaga-baja-dynamic/DATA-MODEL.md](handoff/001-inti-niaga-baja-dynamic/DATA-MODEL.md) | Kontrak URL publik + peta JSON statis → tabel database + aturan seeder |
-| [handoff/001-inti-niaga-baja-dynamic/CLAUDE.template.md](handoff/001-inti-niaga-baja-dynamic/CLAUDE.template.md) | Calon `CLAUDE.md` repo baru |
-| [handoff/001-inti-niaga-baja-dynamic/export-to-new-repo.ps1](handoff/001-inti-niaga-baja-dynamic/export-to-new-repo.ps1) | Salin paket + data + aset + dokumen acuan ke folder repo baru (hanya menyalin, tanpa git) |
+| [handoff/001-inti-niaga-baja-dynamic/CLAUDE.template.md](handoff/001-inti-niaga-baja-dynamic/CLAUDE.template.md) | Calon `CLAUDE.md` root repo dinamis (workspace per project, submodule, model) |
+| [handoff/001-inti-niaga-baja-dynamic/PROJECT-README.template.md](handoff/001-inti-niaga-baja-dynamic/PROJECT-README.template.md) | Calon `projects/001-…/README.md` repo dinamis: peta bahan di submodule + tabel model |
+| [handoff/001-inti-niaga-baja-dynamic/export-to-new-repo.ps1](handoff/001-inti-niaga-baja-dynamic/export-to-new-repo.ps1) | Salin 6 dokumen hidup ke repo dinamis + cetak perintah submodule (D-022; tanpa git, tanpa salin data) |
 
 #### `notes/templates/`
 

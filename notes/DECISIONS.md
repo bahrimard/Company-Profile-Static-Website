@@ -5,6 +5,7 @@
 
 | ID | Tanggal | Judul | Status |
 |---|---|---|---|
+| D-022 | 2026-10-25 | Repo dinamis = workspace per project, banyak model per project statis (`models/mN-<pola>/`), repo statis dipasang sebagai git submodule `upstream/static/` | ACCEPTED |
 | D-021 | 2026-10-25 | Konvensi git per project: branch `<jenis>-<kode>/<deskripsi>`, commit `<type>(<kode>): …`, tag `<kode>-v<semver>`; handoff per project di `handoff/NNN-slug-<tujuan>/` | ACCEPTED |
 | D-020 | 2026-10-25 | Versi dinamis 001 dibuat di **repo baru** (bukan fork); bahan dibawa lewat paket `handoff/001-inti-niaga-baja-dynamic/` | ACCEPTED |
 | D-019 | 2026-10-24 | Demo publik di Cloudflare Pages (bukan GitHub Pages/Vercel); `_headers`/`_redirects` diturunkan dari `.htaccess`; demo noindex + robots Allow | ACCEPTED |
@@ -28,6 +29,11 @@
 | D-001 | 2026-10-19 | Dilarang auto commit/push/merge; selalu konfirmasi | ACCEPTED |
 
 ---
+
+## D-022 — Repo dinamis per project, banyak model, statis sebagai submodule
+- **Konteks:** Bahri: repo dinamis harus per project (akan ada 002, dst.), satu project statis bisa punya **beberapa model dinamis** sebagai referensi, dan update di repo statis cukup di-*pull* ke repo dinamis. Commit pertama repo dinamis (`85088f5`) masih berisi **salinan** bahan statis di root (`docs/legacy/`, `seed/`).
+- **Keputusan:** (1) Repo dinamis = workspace: `projects/NNN-slug/` ↔ project statis bernomor sama; tiap model di `projects/NNN-slug/models/mN-<pola>/` dengan dokumen kerja sendiri; kode git `NNN-mN` (memperluas D-021). (2) Repo statis dipasang sebagai **git submodule** `upstream/static/` (bukan clone + `.gitignore`): versi statis terkunci & tercatat, ikut saat clone `--recurse-submodules`, update disengaja lewat `git submodule update --remote` + commit bump. Clone + `.gitignore` ditolak karena hanya ada di satu laptop dan versi tak tercatat. (3) Salinan `docs/legacy/` & `seed/legacy-static/` dihapus dari repo dinamis; dokumen merujuk langsung ke `upstream/static/…`. Yang tetap disalin hanya dokumen hidup: `CLAUDE.md`, `docs/GIT-CONVENTIONS.md`, `projects/001-…/README.md`, `docs/handoff/*`. (4) `upstream/static/` read-only dari repo dinamis; perubahan statis dikerjakan di repo statis lalu di-bump.
+- **Dampak:** `export-to-new-repo.ps1` kini hanya menyalin 6 dokumen dan mencetak perintah submodule. Repo statis private → mesin lain butuh akses akun yang sama. Bump submodule bisa memengaruhi semua model: jalankan ulang tes/seeder model aktif.
 
 ## D-021 — Konvensi git & handoff per project
 - **Konteks:** Workspace akan berisi banyak project (002, dst.). Bahri minta paket handoff dibuat per project dan branching strategy yang memuat nama/nomor project, contoh `feature-001/create-login`. Sampai sekarang semua commit langsung di `main` dengan `feat:`/`docs:` tanpa scope.
