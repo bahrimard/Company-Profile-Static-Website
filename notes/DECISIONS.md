@@ -5,7 +5,8 @@
 
 | ID | Tanggal | Judul | Status |
 |---|---|---|---|
-| D-020 | 2026-10-25 | Versi dinamis 001 dibuat di **repo baru** (bukan fork); bahan dibawa lewat paket `handoff/dynamic-repo/` | ACCEPTED |
+| D-021 | 2026-10-25 | Konvensi git per project: branch `<jenis>-<kode>/<deskripsi>`, commit `<type>(<kode>): …`, tag `<kode>-v<semver>`; handoff per project di `handoff/NNN-slug-<tujuan>/` | ACCEPTED |
+| D-020 | 2026-10-25 | Versi dinamis 001 dibuat di **repo baru** (bukan fork); bahan dibawa lewat paket `handoff/001-inti-niaga-baja-dynamic/` | ACCEPTED |
 | D-019 | 2026-10-24 | Demo publik di Cloudflare Pages (bukan GitHub Pages/Vercel); `_headers`/`_redirects` diturunkan dari `.htaccess`; demo noindex + robots Allow | ACCEPTED |
 | D-018 | 2026-10-24 | Arsitektur admin terpisah berbasis REST API (permintaan Bahri) vs Filament (D-016) — opsi & default diajukan | PROPOSED |
 | D-017 | 2026-10-24 | Quotation 3 jalur (A statis, B Laravel+Filament VPS, C PHP shared hosting) × 2 tingkat detail, dari satu sumber data | ACCEPTED |
@@ -28,9 +29,14 @@
 
 ---
 
+## D-021 — Konvensi git & handoff per project
+- **Konteks:** Workspace akan berisi banyak project (002, dst.). Bahri minta paket handoff dibuat per project dan branching strategy yang memuat nama/nomor project, contoh `feature-001/create-login`. Sampai sekarang semua commit langsung di `main` dengan `feat:`/`docs:` tanpa scope.
+- **Keputusan:** (1) Branch `<jenis>-<kode>/<deskripsi-kebab>` (`feature|fix|hotfix|docs|refactor|test|chore|release`); `<kode>` = nomor project 3 digit atau `ws` untuk workspace. (2) Commit Conventional Commits dengan scope kode: `feat(001): …`, `chore(ws): …`; satu commit tidak mencampur dua project. (3) Tag rilis `<kode>-v<semver>`. (4) `main` selalu hijau; gabung lewat PR/merge **setelah konfirmasi** (D-001 tetap). (5) Paket handoff di `handoff/NNN-slug-<tujuan>/` + indeks `handoff/README.md`; paket 001 dipindah dari `handoff/dynamic-repo/` ke `handoff/001-inti-niaga-baja-dynamic/`. (6) Konvensi ikut ke repo dinamis sebagai `docs/GIT-CONVENTIONS.md` (lewat skrip ekspor). Detail: [git-conventions](2-organize/resources/git-conventions.md).
+- **Dampak:** Riwayat lama tidak ditulis ulang. Mulai pekerjaan berikutnya, AI membuat branch lebih dulu, dan commit/merge tetap menunggu "ya" Bahri.
+
 ## D-020 — Versi dinamis di repo baru, bukan fork
 - **Konteks:** Bahri mau membuat web statis 001 menjadi dinamis dan bertanya apakah repo baru sebaiknya fork dari repo ini. GitHub tidak bisa fork repo milik sendiri ke akun yang sama; stack (Laravel vs Eleventy) dan target hosting (VPS vs shared hosting) berbeda; repo statis tetap produk sendiri (go-live MVP + demo).
-- **Keputusan:** (1) Repo baru yang bersih (usulan `Company-Profile-Dynamic-Website`), tanpa membawa history. (2) Bahan dibawa lewat salinan terpilih: `handoff/dynamic-repo/export-to-new-repo.ps1` menyalin dokumen acuan (`docs/legacy/`), data JSON + artikel + aset + logika teruji (`seed/legacy-static/`, read-only), dan instruksi AI (`CLAUDE.md`, `docs/handoff/`); commit asal dicatat di `SOURCE.md`. (3) Keputusan arsitektur D-016 vs D-018 **tidak** diputuskan di sini; AI di repo baru wajib menanyakannya ke Bahri sebelum menulis kode (MASTER-PROMPT §5).
+- **Keputusan:** (1) Repo baru yang bersih (usulan `Company-Profile-Dynamic-Website`), tanpa membawa history. (2) Bahan dibawa lewat salinan terpilih: `handoff/001-inti-niaga-baja-dynamic/export-to-new-repo.ps1` menyalin dokumen acuan (`docs/legacy/`), data JSON + artikel + aset + logika teruji (`seed/legacy-static/`, read-only), dan instruksi AI (`CLAUDE.md`, `docs/handoff/`); commit asal dicatat di `SOURCE.md`. (3) Keputusan arsitektur D-016 vs D-018 **tidak** diputuskan di sini; AI di repo baru wajib menanyakannya ke Bahri sebelum menulis kode (MASTER-PROMPT §5). (4) **Revisi 2026-10-25:** Bahri menegaskan versi dinamis tidak harus Laravel — bisa microservices dengan frontend terpisah. Paket handoff dibuat **agnostik stack**: 3 pola (monolit server-rendered · API-first modular monolith + frontend terpisah [default] · microservices) dengan batas modul `catalog/content/site/identity/media/analytics`; stack per lapisan dipilih di Tahap 0. Deskripsi repo baru juga tanpa nama stack.
 - **Dampak:** Repo ini tetap dirawat untuk go-live statis. Kontrak URL publik wajib sama di versi dinamis (DATA-MODEL §1) agar SEO aman saat domain dialihkan. Bila data statis berubah setelah ekspor, jalankan ulang skrip ke folder baru atau impor lewat admin.
 
 ## D-019 — Demo publik di Cloudflare Pages

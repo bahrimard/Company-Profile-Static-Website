@@ -3,7 +3,21 @@
 > Riwayat perubahan workspace, terbaru di atas. Format: tanggal → apa yang berubah → file terkait.
 > Catatan: bukan git log; ini ringkasan manusiawi.
 
-## 2026-10-25 (sesi #1l — paket handoff repo dinamis + assessment, belum di-commit)
+## 2026-10-25 (sesi #1l lanjutan 2 — konvensi git & handoff per project, belum di-commit)
+### Ditambahkan
+- `notes/2-organize/resources/git-conventions.md` (D-021): branch `<jenis>-<kode>/<deskripsi>` (mis. `feature-001/create-login`), commit `<type>(<kode>): …`, tag `<kode>-v<semver>`, kode `ws` untuk workspace.
+- `handoff/README.md` — indeks paket handoff per project.
+### Diubah
+- `handoff/dynamic-repo/` → **`handoff/001-inti-niaga-baja-dynamic/`** (semua rujukan diperbarui); skrip ekspor ikut menyalin konvensi git ke `docs/GIT-CONVENTIONS.md` repo baru; MASTER-PROMPT & CLAUDE.template memakai konvensi itu.
+- `CLAUDE.md` §3, `notes/WORKFLOW.md` §1 (konvensi git + handoff per project), README (peta), DECISIONS (D-021), TODO, HANDOFF.
+
+## 2026-10-25 (sesi #1l lanjutan — handoff dibuat agnostik stack, belum di-commit)
+### Diubah
+- `handoff/001-inti-niaga-baja-dynamic/MASTER-PROMPT.md`: peran tidak terikat stack; §5.1 jadi 3 pola arsitektur (monolit server-rendered, API-first modular monolith + frontend terpisah [default], microservices) + usulan batas modul/service; §5.2 tambah target hosting & struktur monorepo; tahap 0/1/3/6/8 dan kriteria selesai tanpa asumsi Laravel/VPS (audit dependensi per stack, OWASP API, BOLA).
+- `CLAUDE.template.md` (prinsip + "stack belum dipilih"), `DATA-MODEL.md` (agnostik DB, kolom modul pemilik data), `README.md` handoff, `export-to-new-repo.ps1` (ikut menyalin `hosting-pricing-portfolio.md`; diuji ulang: 127 file).
+- DECISIONS D-020 butir (4), TODO T-038, HANDOFF.
+
+## 2026-10-25 (sesi #1l — paket handoff repo dinamis + assessment, di-commit `8775446`)
 ### Ditambahkan
 - `handoff/dynamic-repo/` — paket untuk memulai versi dinamis 001 di repo baru (D-020): `README.md` (cara pindah), `MASTER-PROMPT.md` (aturan, keputusan terbawa, keputusan arsitektur yang masih terbuka D-016 vs D-018 + 3 opsi, urutan kerja Tahap 0–8, kriteria selesai), `DATA-MODEL.md` (kontrak URL + peta 14 file JSON → tabel + aturan seeder), `CLAUDE.template.md`, `export-to-new-repo.ps1`.
 ### Diverifikasi

@@ -6,7 +6,7 @@
 
 ## 🧭 Posisi Terkini (per 2026-10-25)
 
-- **Baru (2026-10-25):** versi dinamis akan dibuat di **repo baru** (D-020). Paket siap pakai di [`handoff/dynamic-repo/`](handoff/dynamic-repo/README.md): master prompt untuk AI lain, data model + kontrak URL, calon `CLAUDE.md`, dan skrip ekspor (sudah diuji: 126 file, 26 tes logika lulus di hasil ekspor). Menunggu Bahri membuat repo (T-037) dan menjawab arsitektur (T-038). Riset harga hosting portfolio: [hosting-pricing-portfolio.md](notes/2-organize/resources/hosting-pricing-portfolio.md). **Belum di-commit.**
+- **Baru (2026-10-25):** versi dinamis akan dibuat di **repo baru** (D-020). Paket siap pakai di [`handoff/001-inti-niaga-baja-dynamic/`](handoff/001-inti-niaga-baja-dynamic/README.md): master prompt untuk AI lain, data model + kontrak URL, calon `CLAUDE.md`, dan skrip ekspor (sudah diuji: 126 file, 26 tes logika lulus di hasil ekspor). Menunggu Bahri membuat repo `Company-Profile-Dynamic-Website` (kosong, Private) dan clone di sebelah repo ini (T-037), lalu memilih pola arsitektur (T-038). Riset harga hosting portfolio: [hosting-pricing-portfolio.md](notes/2-organize/resources/hosting-pricing-portfolio.md). Paket + riset di-commit `8775446`. **Belum di-commit:** revisi agnostik stack (D-020 butir 4), paket dipindah ke folder per project `handoff/001-inti-niaga-baja-dynamic/`, dan konvensi git per project (D-021: branch `feature-001/create-login`, commit `feat(001): …`) — mulai pekerjaan berikutnya pakai branch.
 - **Assessment 2026-10-25:** 84/84 tes, validasi OK, `npm audit` 0, demo 200, `main` = `origin/main` (`fe02893`). Kode statis **selesai**; yang belum hanya go-live (butuh data asli 54 DUMMY, 21 foto `review`, domain, logo).
 
 - **Baru (2026-10-24):** 6 tipe quotation project 001 di [`quotation/`](quotation/README.md) — A.1/A.2 (statis, Rp 15 jt), B.1/B.2 (+ admin Laravel+Filament di VPS, Rp 33 jt), C.1/C.2 (+ admin PHP ringan di shared hosting, Rp 25 jt); x.1 = rincian per fitur + screenshot, x.2 = ringkasan subtotal per halaman; semua ada tech stack. Satu sumber data `quotation/src/data.mjs` → MD + PDF (`src/build-pdf.ps1`). Menunggu review Bahri (T-036). **Permintaan baru Bahri: sistem admin terpisah berbasis REST API** — belum dimulai, menunggu jawaban pertanyaan arsitektur (bertabrakan dengan D-016 Filament).
@@ -72,7 +72,7 @@ Resume bersama Claude: buka Claude Code di folder `company-profile/`, lalu bilan
 ## 📜 Riwayat Sesi (terbaru di atas)
 
 ### 2026-10-25 — Sesi #1l: Paket handoff repo dinamis + assessment
-- **Dikerjakan:** saran repo baru vs fork → D-020; paket `handoff/dynamic-repo/` (README, MASTER-PROMPT, DATA-MODEL, CLAUDE.template, `export-to-new-repo.ps1` + uji); assessment kondisi repo (tes, validasi, audit, DUMMY, demo, git). Riset harga hosting dikerjakan di session terpisah → `notes/2-organize/resources/hosting-pricing-portfolio.md`.
+- **Dikerjakan:** saran repo baru vs fork → D-020; paket `handoff/001-inti-niaga-baja-dynamic/` (README, MASTER-PROMPT, DATA-MODEL, CLAUDE.template, `export-to-new-repo.ps1` + uji); assessment kondisi repo (tes, validasi, audit, DUMMY, demo, git). Riset harga hosting dikerjakan di session terpisah → `notes/2-organize/resources/hosting-pricing-portfolio.md`.
 - **Keputusan:** D-020.
 - **Tidak dilakukan:** membuat repo baru, memutuskan arsitektur (D-018 masih PROPOSED), commit/push.
 - **Lanjut dari:** T-037 (repo baru + ekspor), T-038 (arsitektur), T-035 (commit), atau data asli untuk go-live statis (T-034).

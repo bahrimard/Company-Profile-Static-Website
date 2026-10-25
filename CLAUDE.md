@@ -24,6 +24,8 @@ Tujuannya: membangun **banyak portfolio project bertema "Company Profile"** (web
 ## 3. Cara kerja bersama
 
 - Bahasa komunikasi: **Bahasa Indonesia santai** (Bahri pakai "gw/lu"). Istilah teknis boleh Inggris. Dokumen di repo: Indonesia, kode & nama file: Inggris.
+- **Git:** branch `<jenis>-<kode>/<deskripsi>` (mis. `feature-001/create-login`), commit `<type>(<kode>): <ringkasan>` (mis. `feat(001): …`, `chore(ws): …`); `<kode>` = nomor project atau `ws`. Detail: `notes/2-organize/resources/git-conventions.md` (D-021).
+- **Handoff per project:** paket serah terima di `handoff/NNN-slug-<tujuan>/` (indeks `handoff/README.md`), satu folder per project/tujuan.
 - Saat Bahri memberi prompt project baru: ikuti alur di `notes/WORKFLOW.md` §2 (simpan prompt → buat brief → daftarkan di PROJECT-INDEX → baru ngoding).
 - Setiap selesai kerja yang bermakna, **update 3 hal**: `TODO.md` (status item), `HANDOFF.md` (posisi terakhir), `notes/CHANGELOG.md` (apa yang berubah).
 - Jika ada keputusan teknis penting → catat di `notes/DECISIONS.md`.
