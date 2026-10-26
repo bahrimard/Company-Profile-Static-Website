@@ -12,6 +12,7 @@
     "build": "node scripts/validate-data.mjs && eleventy",
     "build:launch": "node scripts/check-dummy.mjs --launch && SITE_LAUNCHED=true node scripts/validate-data.mjs && SITE_LAUNCHED=true eleventy",
     "images": "node scripts/build-images.mjs",
+    "illustrations": "node scripts/build-illustrations.mjs",
     "seed": "node scripts/seed-dummy.mjs",
     "validate": "node scripts/validate-data.mjs",
     "check:dummy": "node scripts/check-dummy.mjs",

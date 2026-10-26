@@ -1,11 +1,13 @@
-<section class="bg-orange-500" aria-labelledby="cta-judul">
-  <div class="wrap flex flex-col items-start gap-5 py-10 md:flex-row md:items-center md:justify-between">
-    <div>
-      <h2 id="cta-judul" class="text-3xl text-navy-950 sm:text-4xl">{{ ctaTitle or "Butuh material? Tanya stok dan harga sekarang." }}</h2>
-      <p class="mt-2 max-w-2xl text-navy-950">{{ ctaText or "Kirim daftar kebutuhan Anda lewat WhatsApp. Tim kami bantu cek ketersediaan, harga, dan jadwal pengiriman." }}</p>
+<section class="py-10" aria-labelledby="cta-judul">
+  <div class="wrap">
+    <div class="flex flex-col items-start gap-5 rounded-3xl bg-orange-500 p-6 shadow-lg sm:p-8 md:flex-row md:items-center md:justify-between">
+      <div>
+        <h2 id="cta-judul" class="text-3xl text-navy-950 sm:text-4xl">{{ ctaTitle or "Butuh material? Tanya stok dan harga sekarang." }}</h2>
+        <p class="mt-2 max-w-2xl text-navy-950">{{ ctaText or "Kirim daftar kebutuhan Anda lewat WhatsApp. Tim kami bantu cek ketersediaan, harga, dan jadwal pengiriman." }}</p>
+      </div>
+      <a href="{{ site.contact.whatsapp.number | waUrl(site.waTemplates.general) }}" class="btn btn-wa shrink-0" target="_blank" rel="noopener" data-wa-source="cta">
+        {% icon "u-whatsapp", "icon-fill" %}Pesan via WhatsApp {{ site.contact.whatsapp.display }}
+      </a>
     </div>
-    <a href="{{ site.contact.whatsapp.number | waUrl(site.waTemplates.general) }}" class="btn btn-wa shrink-0" target="_blank" rel="noopener" data-wa-source="cta">
-      {% icon "u-whatsapp", "icon-fill" %}Pesan via WhatsApp {{ site.contact.whatsapp.display }}
-    </a>
   </div>
 </section>

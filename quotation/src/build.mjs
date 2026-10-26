@@ -15,31 +15,43 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const md = (s) => String(s).replace(/<\/?b>/g, "**").replace(/<\/?code>/g, "`").replace(/<[^>]+>/g, "");
 
 const pageTotal = (p) => sum(p.features, (f) => f[1]);
-const totals = {
-  foundation: sum(D.foundation.items, (i) => i.price),
-  pages: sum(D.pages, pageTotal),
-  technical: sum(D.technical.items, (i) => i.price),
-};
-// Komponen backend/admin per tipe: B = Laravel + Filament (VPS), C = PHP ringan (shared hosting)
+// Isi tiap tipe: S = Starter (ringkas), A = statis penuh, B/C = + panel admin, E = B + toko online + marketing + SMO
+const foundationOf = (tr) => (tr === "S" ? D.foundationS : D.foundation);
+const technicalOf = (tr) => (tr === "S" ? D.technicalS : D.technical);
+const pagesOf = (tr) => (tr === "S" ? D.pagesS : D.pages);
+const rangeOf = (tr) => (pagesOf(tr).length === D.pages.length ? "P1–P12" : pagesOf(tr).map((p) => p.code).join(", "));
+const pagesTotal = (tr) => sum(pagesOf(tr), pageTotal);
+const hasAdmin = (tr) => tr === "B" || tr === "C" || tr === "E";
+// Komponen backend/admin per tipe: B/E = Laravel + Filament (VPS), C = PHP ringan (shared hosting)
 const backendOf = (tr) => tr === "C"
   ? { BE: D.backendC, AD: D.adminC, BT: D.backendTechC }
   : { BE: D.backend, AD: D.admin, BT: D.backendTech };
 const adminTotal = (AD) => sum(AD.modules, (m) => m.price);
+const itemsTotal = (X) => sum(X.items, (i) => i.price);
+// Bagian khusus Tipe E (setelah keamanan backend): toko online (modul), keamanan pembayaran, marketing, SMO
+const extrasE = [
+  { kind: "modules", label: "Toko Online (O1–O9)", data: D.commerce },
+  { kind: "items", label: "Keamanan & go-live pembayaran", short: "Keamanan & Go-Live Pembayaran", data: D.commerceTech },
+  { kind: "items", label: "Digital marketing (setup + 3 bulan)", short: "Digital Marketing", data: D.marketing },
+  { kind: "items", label: "Social Media Optimization — SMO (setup + 3 bulan)", short: "SMO", data: D.smo },
+];
+const extrasTotal = (X) => (X.kind === "modules" ? adminTotal(X.data) : itemsTotal(X.data));
 
 function recap(track) {
   const rows = [
-    ["Fondasi", totals.foundation],
-    ["Halaman & fitur website (P1–P12)", totals.pages],
-    ["Teknis, kualitas & go-live", totals.technical],
+    ["Fondasi", sum(foundationOf(track).items, (i) => i.price)],
+    [`Halaman & fitur website (${rangeOf(track)})`, pagesTotal(track)],
+    ["Teknis, kualitas & go-live", itemsTotal(technicalOf(track))],
   ];
-  if (track !== "A") {
+  if (hasAdmin(track)) {
     const { BE, AD, BT } = backendOf(track);
     rows.push(
-      ["Backend & konversi ke website dinamis", sum(BE.items, (i) => i.price)],
+      ["Backend & konversi ke website dinamis", itemsTotal(BE)],
       [`Panel admin (M1–M${AD.modules.length})`, adminTotal(AD)],
-      ["Keamanan, operasional & pelatihan", sum(BT.items, (i) => i.price)],
+      ["Keamanan, operasional & pelatihan", itemsTotal(BT)],
     );
   }
+  if (track === "E") for (const X of extrasE) rows.push([X.label, extrasTotal(X)]);
   const subtotal = sum(rows, (r) => r[1]);
   const price = subtotal - D.discount[track];
   const includeTotal = price + sum(D.hosting[track].include, (r) => r[1]);
@@ -159,20 +171,20 @@ function htmlPageSummary(p) {
 </div>`;
 }
 
-function htmlAdmin(detail, AD) {
+function htmlAdmin(detail, AD, label = "Panel Admin") {
   if (detail) {
     return `<p>${esc(AD.desc)}</p>
 <table>
   <tr><th>Kode</th><th>Modul &amp; fitur</th><th class="r">Harga (Rp)</th></tr>
 ${AD.modules.map((m) => `  <tr><td class="c">${m.code}</td><td><b>${esc(m.name)}</b><br><span class="small">${m.features.map(esc).join(" · ")}</span></td><td class="r">${rp(m.price)}</td></tr>`).join("\n")}
-  <tr class="sub"><td></td><td>Subtotal Panel Admin</td><td class="r">${rp(adminTotal(AD))}</td></tr>
+  <tr class="sub"><td></td><td>Subtotal ${label}</td><td class="r">${rp(adminTotal(AD))}</td></tr>
 </table>`;
   }
   return `<p>${esc(AD.desc)}</p>
 <div class="mods">
 ${AD.modules.map((m) => `  <div class="mod"><h4>${m.code}. ${esc(m.name)}</h4><ul>${m.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div>`).join("\n")}
 </div>
-<div class="total-bar"><span>Subtotal Panel Admin</span><span>Rp ${rp(adminTotal(AD))}</span></div>`;
+<div class="total-bar"><span>Subtotal ${label}</span><span>Rp ${rp(adminTotal(AD))}</span></div>`;
 }
 
 function buildHtml(key) {
@@ -204,33 +216,40 @@ ${D.techStack[tr].map(([l, tech, why]) => `  <tr><td class="layer">${l}</td><td>
 <p class="small">${D.techStack.note}</p>`);
 
   // Fondasi
-  parts.push(`<div class="keep">${H2(esc(D.foundation.title))}
-${t.detail ? htmlItemsTable(D.foundation.items, "Fondasi") : htmlItemsSummary("Persiapan, desain, dan komponen yang dipakai bersama oleh semua halaman.", D.foundation.items, "Fondasi")}</div>`);
+  parts.push(`<div class="keep">${H2(esc(foundationOf(tr).title))}
+${t.detail ? htmlItemsTable(foundationOf(tr).items, "Fondasi") : htmlItemsSummary("Persiapan, desain, dan komponen yang dipakai bersama oleh semua halaman.", foundationOf(tr).items, "Fondasi")}</div>`);
 
   // Halaman
   if (t.detail) {
     parts.push(`${H2("Per Halaman &amp; Fitur", true)}
-<p class="muted">Setiap halaman disertai tangkapan layar dari website yang sudah berjalan (versi demo dengan data contoh, tampilan desktop 1280 px kecuali disebut lain).${tr !== "A" ? ` Pada Tipe ${tr}, tampilan & fitur publik sama; isinya dikelola dari panel admin.` : ""}</p>
-${D.pages.map((p, i) => htmlPageDetail(p, i === 0)).join("\n")}
-<table><tr class="grand"><td>Subtotal Seluruh Halaman (P1–P12)</td><td class="r">${rp(totals.pages)}</td></tr></table>`);
+<p class="muted">Setiap halaman disertai tangkapan layar dari website yang sudah berjalan (versi demo dengan data contoh, tampilan desktop 1280 px kecuali disebut lain).${hasAdmin(tr) ? ` Pada Tipe ${tr}, tampilan & fitur publik sama; isinya dikelola dari panel admin.` : ""}</p>
+${pagesOf(tr).map((p, i) => htmlPageDetail(p, i === 0)).join("\n")}
+<table><tr class="grand"><td>Subtotal Seluruh Halaman (${rangeOf(tr)})</td><td class="r">${rp(pagesTotal(tr))}</td></tr></table>`);
   } else {
     parts.push(`${H2("Halaman &amp; Fitur Website")}
-<p class="muted">Gambar diambil dari website yang sudah berjalan (versi demo dengan data contoh).${tr !== "A" ? ` Pada Tipe ${tr}, tampilan & fitur publik sama; isinya dikelola dari panel admin.` : ""}</p>
-${D.pages.map(htmlPageSummary).join("\n")}
-<div class="total-bar"><span>Subtotal Seluruh Halaman (P1–P12)</span><span>Rp ${rp(totals.pages)}</span></div>`);
+<p class="muted">Gambar diambil dari website yang sudah berjalan (versi demo dengan data contoh).${hasAdmin(tr) ? ` Pada Tipe ${tr}, tampilan & fitur publik sama; isinya dikelola dari panel admin.` : ""}</p>
+${pagesOf(tr).map(htmlPageSummary).join("\n")}
+<div class="total-bar"><span>Subtotal Seluruh Halaman (${rangeOf(tr)})</span><span>Rp ${rp(pagesTotal(tr))}</span></div>`);
   }
 
   // Teknis
-  parts.push(`<div class="keep">${H2(esc(D.technical.title), t.detail)}
-${t.detail ? htmlItemsTable(D.technical.items, "Teknis") : htmlItemsSummary(D.technical.desc, D.technical.items, "Teknis")}</div>`);
+  parts.push(`<div class="keep">${H2(esc(technicalOf(tr).title), t.detail)}
+${t.detail ? htmlItemsTable(technicalOf(tr).items, "Teknis") : htmlItemsSummary(technicalOf(tr).desc, technicalOf(tr).items, "Teknis")}</div>`);
 
-  if (tr !== "A") {
+  if (hasAdmin(tr)) {
     parts.push(`<div class="keep">${H2(esc(BE.title))}
 ${t.detail ? `<p>${esc(BE.desc)}</p>` + htmlItemsTable(BE.items, "Backend") : htmlItemsSummary(BE.desc, BE.items, "Backend")}</div>`);
     parts.push(`${H2(esc(AD.title), true)}
 ${htmlAdmin(t.detail, AD)}`);
     parts.push(`<div class="keep">${H2(esc(BT.title))}
 ${t.detail ? htmlItemsTable(BT.items, "Keamanan & Operasional") : htmlItemsSummary(BT.desc, BT.items, "Keamanan & Operasional")}</div>`);
+  }
+
+  if (tr === "E") {
+    extrasE.forEach((X, i) => {
+      if (X.kind === "modules") parts.push(`${H2(esc(X.data.title), true)}\n${htmlAdmin(t.detail, X.data, "Toko Online")}`);
+      else parts.push(`<div class="keep">${H2(esc(X.data.title))}\n${t.detail ? `<p>${esc(X.data.desc)}</p>` + htmlItemsTable(X.data.items, X.short) : htmlItemsSummary(X.data.desc, X.data.items, X.short)}</div>`);
+    });
   }
 
   // Rekap
@@ -252,7 +271,7 @@ ${r.rows.map(([l, v]) => `  <tr><td>${l}</td><td class="r">${rp(v)}</td></tr>`).
     <ul class="muted">${h.exclude.map((x) => `<li>${x}</li>`).join("")}</ul>
   </div>
   <div class="opt">
-    <h3>Opsi 2 — Include ${tr === "B" ? "Server" : "Hosting"} (tahun pertama)</h3>
+    <h3>Opsi 2 — Include ${(tr === "B" || tr === "E") ? "Server" : "Hosting"} (tahun pertama)</h3>
     <div class="price">Rp ${rp(r.includeTotal)}</div>
     <table>
       <tr><td>Pengembangan website lengkap</td><td class="r">${rp(r.price)}</td></tr>
@@ -324,11 +343,11 @@ function buildMd(key) {
   L.push(H2("Tech Stack"), "", "| Lapisan | Teknologi | Manfaat untuk klien |", "|---|---|---|",
     ...D.techStack[tr].map(([l, tech, why]) => `| **${l}** | ${md(tech)} | ${md(why)} |`), "", `_${D.techStack.note}_`, "");
 
-  L.push(H2(D.foundation.title), "", ...(t.detail ? itemsDetail(D.foundation.items, "Fondasi")
-    : itemsSummary("Persiapan, desain, dan komponen yang dipakai bersama oleh semua halaman.", D.foundation.items, "Fondasi")), "");
+  L.push(H2(foundationOf(tr).title), "", ...(t.detail ? itemsDetail(foundationOf(tr).items, "Fondasi")
+    : itemsSummary("Persiapan, desain, dan komponen yang dipakai bersama oleh semua halaman.", foundationOf(tr).items, "Fondasi")), "");
 
   L.push(H2(t.detail ? "Per Halaman & Fitur" : "Halaman & Fitur Website"), "");
-  for (const p of D.pages) {
+  for (const p of pagesOf(tr)) {
     L.push(`### ${p.code}. ${p.name} (${p.count})`, "", p.desc, "");
     if (t.detail) {
       L.push([...p.shots, ...(p.feats ?? [])].map(([s, c]) => `![${c}](screenshots/${s}.jpg)`).join(" "), "",
@@ -339,12 +358,12 @@ function buildMd(key) {
         ...p.features.map(([f]) => `- ${f.replace(/ \(@ [^)]*\)/, "")}`), "", `**Subtotal: Rp ${rp(pageTotal(p))}**`, "");
     }
   }
-  L.push(`**Subtotal Seluruh Halaman (P1–P12): Rp ${rp(totals.pages)}**`, "");
+  L.push(`**Subtotal Seluruh Halaman (${rangeOf(tr)}): Rp ${rp(pagesTotal(tr))}**`, "");
 
-  L.push(H2(D.technical.title), "", ...(t.detail ? itemsDetail(D.technical.items, "Teknis")
-    : itemsSummary(D.technical.desc, D.technical.items, "Teknis")), "");
+  L.push(H2(technicalOf(tr).title), "", ...(t.detail ? itemsDetail(technicalOf(tr).items, "Teknis")
+    : itemsSummary(technicalOf(tr).desc, technicalOf(tr).items, "Teknis")), "");
 
-  if (tr !== "A") {
+  if (hasAdmin(tr)) {
     L.push(H2(BE.title), "", ...(t.detail ? [BE.desc, "", ...itemsDetail(BE.items, "Backend")]
       : itemsSummary(BE.desc, BE.items, "Backend")), "");
     L.push(H2(AD.title), "", AD.desc, "");
@@ -360,6 +379,24 @@ function buildMd(key) {
       : itemsSummary(BT.desc, BT.items, "Keamanan & Operasional")), "");
   }
 
+  if (tr === "E") {
+    for (const X of extrasE) {
+      L.push(H2(X.data.title), "", X.data.desc, "");
+      if (X.kind === "modules") {
+        if (t.detail) {
+          L.push("| Kode | Modul & fitur | Harga |", "|---|---|---:|",
+            ...X.data.modules.map((m) => `| ${m.code} | **${m.name}** — ${m.features.join(" · ")} | ${rp(m.price)} |`),
+            `| | **Subtotal ${X.short ?? "Toko Online"}** | **${rp(extrasTotal(X))}** |`, "");
+        } else {
+          for (const m of X.data.modules) L.push(`**${m.code}. ${m.name}**`, ...m.features.map((f) => `- ${f}`), "");
+          L.push(`**Subtotal Toko Online: Rp ${rp(extrasTotal(X))}**`, "");
+        }
+      } else {
+        L.push(...(t.detail ? itemsDetail(X.data.items, X.short) : [...X.data.items.map((i) => `- ${i.name}`), "", `**Subtotal ${X.short}: Rp ${rp(extrasTotal(X))}**`]), "");
+      }
+    }
+  }
+
   L.push("---", "", H2("Rekap Biaya Pengembangan"), "", "| Komponen | Harga |", "|---|---:|",
     ...r.rows.map(([l, v]) => `| ${l} | ${rp(v)} |`),
     `| **Subtotal pengembangan** | **${rp(r.subtotal)}** |`,
@@ -367,7 +404,7 @@ function buildMd(key) {
     `| **Harga pengembangan** | **${rp(r.price)}** |`, "");
 
   L.push(H2("Pilihan Paket"), "", `### Opsi 1 — Exclude Hosting: **Rp ${rp(r.price)}**`, "", ...h.exclude.map((x) => `- ${md(x)}`), "",
-    `### Opsi 2 — Include ${tr === "B" ? "Server" : "Hosting"} (tahun pertama): **Rp ${rp(r.includeTotal)}**`, "",
+    `### Opsi 2 — Include ${(tr === "B" || tr === "E") ? "Server" : "Hosting"} (tahun pertama): **Rp ${rp(r.includeTotal)}**`, "",
     "| Item | Harga |", "|---|---:|", `| Pengembangan website lengkap | ${rp(r.price)} |`,
     ...h.include.map(([l, v]) => `| ${md(l)} | ${rp(v)} |`), `| **Total** | **${rp(r.includeTotal)}** |`, "",
     ...h.includeNotes.map((x) => `- ${md(x)}`), "");
@@ -382,7 +419,17 @@ function buildMd(key) {
     "> Bagian ini **tidak** ada di PDF. Hapus sebelum mengirim file MD ke klien.", "",
     "- **File ini dihasilkan otomatis** dari `quotation/src/data.mjs`. Jangan edit MD/HTML langsung — ubah data, lalu jalankan `powershell -File quotation/src/build-pdf.ps1` (MD + HTML + PDF semua tipe ikut diperbarui).",
     "- **Dasar assessment halaman:** project `projects/001-inti-niaga-baja` per 2026-10-24 — 12 template, 49 halaman, 28 produk / 79 varian, 7 kategori, 4 artikel.",
-    ...(tr === "B" ? [
+    ...(tr === "E" ? [
+      "- **Belum dibangun.** Tipe E = Tipe B (Laravel + Filament, VPS) + toko online + digital marketing + SMO. Waktu kerja di atas (± 14–16 minggu) adalah usulan; belum diuji. Harga marketing/SMO adalah **usulan harga Bahri** (bukan data pasar terverifikasi) — sesuaikan dengan tarif nyata dan kemampuan eksekusi (konten, iklan) sebelum dikirim.",
+      "- **Saran payment gateway (dicek 2026-10-26 di halaman resmi, harga bisa berubah):** **Midtrans** paling ringan untuk mulai — tanpa biaya setup/bulanan, bayar per transaksi sukses (VA Rp 4.000; QRIS 0,7%; GoPay 2%; kartu 2,9% + Rp 2.000; PPN tidak termasuk kecuali QRIS/GoPay/ShopeePay), **akun sandbox gratis otomatis saat daftar** dengan simulator (kartu uji, QRIS, VA, minimarket). Pustaka PHP resmi tersedia. Alternatif: **Duitku** (sandbox terpisah `sandbox.duitku.com`; VA Rp 1.500–5.000 tergantung bank, QRIS ShopeePay 0,7%) dan **Xendit** (tanpa biaya setup/bulanan; VA Rp 4.000, kartu 2,9% + Rp 2.000; mode uji tidak sempat diverifikasi dari dokumen resmi).",
+      "- **Yang BELUM terverifikasi:** syarat dokumen/KYC & lama aktivasi akun produksi tiap penyedia; domain persis Snap.js untuk CSP (umumnya `app.sandbox.midtrans.com` / `app.midtrans.com` — cek di dokumentasi saat implementasi); apakah kategori bisnis besi/bangunan dikenai tarif khusus. Jangan menjanjikan tanggal aktivasi ke klien.",
+      "- **Catatan domain toko besi:** harga besi berubah harian dan pesanan sering partai besar dengan truk/penentuan ongkir manual. Checkout online paling cocok untuk **eceran/aksesoris/pesanan kecil**; partai besar tetap lewat WhatsApp/Daftar Penawaran (sudah dijelaskan di intro). Pertimbangkan kunci harga + masa berlaku pembayaran singkat.",
+      "- **Keamanan:** gunakan alur Snap/redirect agar data kartu tidak menyentuh server; verifikasi signature webhook; idempotensi; jangan simpan kunci server di repo. Mode sandbox: jangan membayar dengan uang asli (peringatan dokumentasi Midtrans: referensi QRIS/VA sandbox bisa cocok dengan akun nyata).",
+      "- **Sumber:** https://midtrans.com/pricing · https://docs.midtrans.com/docs/testing-payment-on-sandbox · https://docs.duitku.com/api/en/ · https://duitku.com/?p=722 · https://help.xendit.co/hc/en-us/articles/360039086452-What-are-the-pricing-for-Xendit-products",
+    ] : tr === "S" ? [
+      "- **Cakupan:** Tipe S = versi paling hemat dari website statis yang sudah jadi (49 halaman). Hanya 16 halaman (7 template: Beranda, Katalog, Detail Produk × 10, Tentang, Kontak, Privasi, 404). Fitur yang dibuang tercantum di Tidak Termasuk; pengerjaan sebenarnya sebagian besar pemangkasan data/halaman dari kode yang sudah ada, jadi margin masih sehat. Screenshot diambil dari versi lengkap (diberi catatan di intro).",
+      "- **Harga hosting/domain** di Opsi 2 sama dengan Tipe A (perkiraan); cek harga provider terkini sebelum kirim.",
+    ] : tr === "B" ? [
       "- **Panel admin belum dibangun.** Ruang lingkup mengikuti prompt asli (`notes/1-capture/prompts/001-inti-niaga-baja-company-profile.md`, `<admin_cms>`) dan roadmap evolusi Fase B. Estimasi roadmap: 8–10 sesi kerja. Versi Laravel/Filament dipastikan dari dokumentasi resmi saat mulai; fitur yang ternyata berbayar (mis. 2FA) tidak dijanjikan.",
       "- **Harga VPS** di Opsi 2 perkiraan (VPS lokal 2 vCPU/4 GB ± Rp 200–300 rb/bulan); cek harga provider terkini sebelum kirim.",
     ] : tr === "C" ? [

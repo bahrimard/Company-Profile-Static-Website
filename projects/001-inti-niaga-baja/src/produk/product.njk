@@ -30,11 +30,10 @@ eleventyComputed:
       </ul>
       {% endif %}
     {% else %}
-      <div class="tile bg-blueprint-light rounded-lg border border-steel-300" role="img" aria-label="Foto {{ product.name }} belum tersedia">
-        <div class="flex flex-col items-center gap-3 text-center">
-          {% icon product.categoryIcon, "h-28 w-28 text-navy-700" %}
-          <span class="text-sm font-semibold text-steel-600">Foto produk menyusul</span>
-        </div>
+      {# Foto produk belum ada: ilustrasi sementara (bukan foto asli) #}
+      <div class="illo-card">
+        <div class="illo-in">{% illo product.illo, "", "Ilustrasi " + product.name + " (foto produk menyusul)", "(min-width: 64rem) 520px, 92vw", "eager", "high" %}</div>
+        <span class="float-badge bottom-4 left-3 text-steel-600">Ilustrasi · foto produk menyusul</span>
       </div>
     {% endif %}
   </div>
@@ -48,6 +47,7 @@ eleventyComputed:
       {% if product.standard %}<span class="chip">{{ product.standard }}</span>{% endif %}
       {% if product.brand %}<span class="chip">Merek: {{ product.brand }}</span>{% endif %}
     </p>
+    {% if product.fromPriceText %}<p class="price-from mt-4"><strong class="text-3xl">{{ product.fromPriceText }}</strong>{% if product.fromPriceDummy %}harga contoh{% else %}diperbarui {{ product.priceUpdatedText }}{% endif %}</p>{% endif %}
     <p class="mt-4 text-lg leading-relaxed">{{ product.description }}</p>
 
     {% if product.extraSpecs.length %}
@@ -58,7 +58,7 @@ eleventyComputed:
 
     <div class="mt-6 flex flex-col gap-3 sm:flex-row">
       {% set generalMsg = ("Halo Inti Niaga Baja, saya tertarik dengan " + product.name + ". Link: " + (product.url | absUrl(env.siteUrl)) + ". Mohon info harga dan ketersediaannya.") %}
-      <a href="{{ site.contact.whatsapp.number | waUrl(generalMsg) }}" class="btn btn-wa" target="_blank" rel="noopener" data-wa-source="produk" data-product="{{ product.slug }}">{% icon "u-whatsapp", "icon-fill" %}Tanya produk ini via WhatsApp</a>
+      <a href="{{ site.contact.whatsapp.number | waUrl(generalMsg) }}" class="btn btn-wa" target="_blank" rel="noopener" data-wa-source="produk" data-product="{{ product.slug }}">{% icon "u-whatsapp", "icon-fill" %}Tanya via WhatsApp</a>
       <a href="#ukuran" class="btn btn-outline">Lihat ukuran &amp; harga</a>
     </div>
   </div>
@@ -101,10 +101,14 @@ eleventyComputed:
             <td data-label="Stok"><div class="cell"><span class="badge badge-{{ v.stock }}">{{ v.stockLabel }}</span></div></td>
             <td data-label="">
               {% set msg = site.waTemplates.product | fillTpl({ produk: product.name, varian: v.label, jumlah: 1, satuan: v.unitLabel, url: (product.url | absUrl(env.siteUrl)) }) %}
-              <div class="flex w-full flex-col gap-2 md:items-end">
-                <label class="js-only flex items-center justify-between gap-2 text-sm font-semibold md:justify-end" hidden>Jumlah<input type="number" inputmode="numeric" min="1" max="99999" value="1" class="input w-24" data-qty aria-label="Jumlah {{ v.unitLabel }} untuk {{ v.size }}"></label>
-                <a href="{{ site.contact.whatsapp.number | waUrl(msg) }}" class="btn btn-sm btn-wa btn-block md:w-auto" target="_blank" rel="noopener" data-wa-source="produk" data-product="{{ product.slug }}" data-sku="{{ v.sku }}">{% icon "u-whatsapp", "icon-fill" %}Pesan</a>
-                <button type="button" class="js-only btn btn-sm btn-outline btn-block md:w-auto" data-quote-add data-product="{{ product.slug }}" data-sku="{{ v.sku }}" hidden>{% icon "u-list" %}Tambah ke Daftar</button>
+              <div class="flex w-full flex-wrap items-center gap-2 md:justify-end">
+                <div class="js-only qty" hidden>
+                  <button type="button" data-qty-dec aria-label="Kurangi jumlah {{ v.size }}"><span aria-hidden="true" class="text-xl font-bold">−</span></button>
+                  <input type="number" inputmode="numeric" min="1" max="99999" value="1" data-qty aria-label="Jumlah {{ v.unitLabel }} untuk {{ v.size }}">
+                  <button type="button" data-qty-inc aria-label="Tambah jumlah {{ v.size }}"><span aria-hidden="true" class="text-xl font-bold">+</span></button>
+                </div>
+                <a href="{{ site.contact.whatsapp.number | waUrl(msg) }}" class="btn btn-sm btn-wa md:w-auto" target="_blank" rel="noopener" data-wa-source="produk" data-product="{{ product.slug }}" data-sku="{{ v.sku }}">{% icon "u-whatsapp", "icon-fill" %}Pesan</a>
+                <button type="button" class="js-only btn btn-sm btn-outline md:w-auto" data-quote-add data-product="{{ product.slug }}" data-sku="{{ v.sku }}" hidden>{% icon "u-list" %}Tambah ke Daftar</button>
               </div>
             </td>
           </tr>

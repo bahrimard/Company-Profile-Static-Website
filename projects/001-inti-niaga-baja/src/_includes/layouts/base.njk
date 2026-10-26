@@ -42,7 +42,7 @@
     {{ content | safe }}
   </main>
   {% include "partials/footer.njk" %}
-  {% include "partials/wa-float.njk" %}
+  {% include "partials/action-bar.njk" %}
   <div id="toast-region" class="toast-region no-print" role="status" aria-live="polite"></div>
   {% if ldLocal %}{% ldLocal site, serviceAreas, env, ogImages %}{% endif %}
   <script type="module" src="{{ assets.js }}"></script>

@@ -286,3 +286,52 @@ test("artikel: NAP lama diganti variabel, tanggal Indonesia, isi tersanitasi", (
   assert.match(h, /8 Oktober 2026/);
   assert.ok(!h.includes("{{"), "variabel template tidak ter-render");
 });
+
+// ───────── Restyle (Fase A): pencarian header, bar aksi HP, ilustrasi produk ─────────
+test("restyle: setiap halaman punya pencarian header (GET ke katalog) dan bar aksi HP; tanpa tombol WA melayang lama", () => {
+  for (const [url, html] of pages) {
+    assert.match(html, /<form action="\/produk\/" method="get" role="search"/, `${url}: form pencarian header`);
+    assert.match(html, /name="q" maxlength="60"/, `${url}: input q`);
+    assert.match(html, /<nav class="action-bar no-print" aria-label="Aksi cepat">/, `${url}: bar aksi`);
+    assert.match(html, /data-wa-source="bar"/, `${url}: tombol WA di bar aksi`);
+    assert.match(html, /href="tel:[^"]+"/, `${url}: tombol telepon`);
+    assert.ok(!html.includes("wa-float"), `${url}: tombol WA melayang lama masih ada`);
+  }
+});
+
+test("restyle: ilustrasi produk = WebP ber-hash yang ada di dist, semua yang dirujuk template terpetakan, ukuran kecil", () => {
+  const meta = json("illustrations.json");
+  for (const need of ["wf", "hollow", "pipe", "cchannel", "roof", "rebar", "bolt"]) assert.ok(meta[need], `ilustrasi ${need} tidak ada di illustrations.json`);
+  const hashed = /[.-][0-9A-Za-z]{8,10}\.webp$/; // pola aturan cache immutable di .htaccess
+  let total = 0;
+  for (const f of readdirSync(join(OUT, "assets/ill"))) {
+    assert.match(f, hashed, `${f} tidak tercakup aturan cache immutable`);
+    total += statSync(join(OUT, "assets/ill", f)).size;
+  }
+  assert.ok(total < 200 * 1024, `ilustrasi terlalu besar: ${Math.round(total / 1024)} KB`);
+  const used = new Set();
+  for (const [url, html] of pages) {
+    for (const m of html.matchAll(/<img\b[^>]*class="illo[^>]*>/g)) {
+      assert.match(m[0], /\balt="[^"]*"/, `${url}: ilustrasi tanpa alt`);
+      assert.match(m[0], /\bwidth="400" height="300"/, `${url}: ilustrasi tanpa width/height (CLS)`);
+    }
+    for (const m of html.matchAll(/src="\/assets\/ill\/ill-([a-z]+)-(\d+)\.[0-9a-f]{10}\.webp"/g)) {
+      used.add(m[1]);
+      assert.ok(existsSync(join(OUT, m[0].slice(5, -1))), `${url}: ${m[0]} tidak ada di dist`);
+      assert.ok(meta[m[1]], `${url}: ilustrasi ${m[1]} tak terpetakan`);
+    }
+  }
+  assert.ok(used.size >= 5, `hanya ${used.size} jenis ilustrasi dipakai`);
+});
+
+test("restyle: beranda memuat pencarian besar, kategori bernomor, dan h1 tetap satu; detail produk memuat stepper jumlah", () => {
+  const home = pages.get("/");
+  assert.match(home, /class="search-big/);
+  assert.match(home, /class="cat-num" aria-hidden="true">01</);
+  assert.match(home, /class="cat-num" aria-hidden="true">07</);
+  const priced = json("products.json").find((p) => p.variants.some((v) => v.price !== null));
+  const withPrice = pages.get(`/produk/${priced.slug}/`);
+  assert.match(withPrice, /data-qty-dec/);
+  assert.match(withPrice, /data-qty-inc/);
+  assert.match(withPrice, /class="price-from/);
+});

@@ -56,7 +56,7 @@ permalink: /produk/index.html
   <div id="katalog" data-catalog>
     {% for c in catalog.categories %}
     <section class="mt-10" aria-labelledby="kat-{{ c.slug }}" data-category-section="{{ c.slug }}">
-      <h2 id="kat-{{ c.slug }}" class="flex items-center gap-3 text-3xl text-navy-700">{% icon "i-" + c.icon, "h-9 w-9" %}<a href="{{ c.url }}" class="hover:underline">{{ c.name }}</a></h2>
+      <h2 id="kat-{{ c.slug }}" class="flex items-center gap-3 text-3xl text-navy-700"><span class="text-orange-700" aria-hidden="true">{{ c.num }}</span>{% icon "i-" + c.icon, "h-9 w-9" %}<a href="{{ c.url }}" class="hover:underline">{{ c.name }}</a></h2>
       <p class="mt-1 max-w-3xl text-steel-600">{{ c.summary }}</p>
       <div class="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {% for p in c.products %}{% include "partials/product-card.njk" %}{% endfor %}

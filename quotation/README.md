@@ -1,9 +1,13 @@
 # Quotation — Inti Niaga Baja (project 001)
 
-Penawaran harga website PT. Inti Niaga Baja dalam 3 jalur × 2 tingkat detail. **Semua file dihasilkan dari satu sumber data** (`src/data.mjs`), jadi angka di MD, HTML, dan PDF selalu sama.
+Penawaran harga website PT. Inti Niaga Baja dalam **5 jalur × 2 tingkat detail** (S termurah → E terlengkap). **Semua file dihasilkan dari satu sumber data** (`src/data.mjs`), jadi angka di MD, HTML, dan PDF selalu sama.
 
 | Tipe | Isi | Server | Harga (exclude / include hosting th-1) | File |
 |---|---|---|---|---|
+| **S.1** | **Starter (termurah)** — statis ringkas, 16 halaman, katalog 10 produk, order WA — rincian lengkap | Shared hosting (tanpa PHP/DB) | Rp 7.500.000 / Rp 8.900.000 | [MD](QUO-INB-2026-10-001-S1.md) · `QUO-INB-2026-10-001-S1.pdf` |
+| **S.2** | Starter — ringkasan per halaman | Shared hosting | Rp 7.500.000 / Rp 8.900.000 | [MD](QUO-INB-2026-10-001-S2.md) · `QUO-INB-2026-10-001-S2.pdf` |
+| **E.1** | **Enterprise (terlengkap)** — Tipe B + toko online (checkout + payment gateway Midtrans) + digital marketing + SMO 3 bulan — rincian lengkap | VPS | Rp 70.000.000 / Rp 76.100.000 | [MD](QUO-INB-2026-10-001-E1.md) · `QUO-INB-2026-10-001-E1.pdf` |
+| **E.2** | Enterprise — ringkasan | VPS | Rp 70.000.000 / Rp 76.100.000 | [MD](QUO-INB-2026-10-001-E2.md) · `QUO-INB-2026-10-001-E2.pdf` |
 | **A.1** | Website statis — rincian per halaman & per fitur + screenshot | Shared hosting (tanpa PHP/DB) | Rp 15.000.000 / Rp 16.400.000 | [MD](QUO-INB-2026-10-001-A1.md) · `QUO-INB-2026-10-001-A1.pdf` |
 | **A.2** | Website statis — ringkasan halaman & fitur, subtotal per halaman | Shared hosting | Rp 15.000.000 / Rp 16.400.000 | [MD](QUO-INB-2026-10-001-A2.md) · `QUO-INB-2026-10-001-A2.pdf` |
 | **B.1** | Website + panel admin Laravel + Filament — rincian lengkap | VPS | Rp 33.000.000 / Rp 38.500.000 | [MD](QUO-INB-2026-10-001-B1.md) · `QUO-INB-2026-10-001-B1.pdf` |

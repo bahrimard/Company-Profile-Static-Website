@@ -43,13 +43,13 @@ A Restyle ─► B Backoffice ─► C Manual ─► D Go-live dinamis
 
 **Arah awal (untuk dikonfirmasi lewat mockup):** "modern industrial" — lebih terang dan lega, foto produk jadi bintang, navigasi kategori jelas, bilah aksi menempel di bawah layar HP (WhatsApp · Penawaran · Telepon), halaman produk dengan bar pesan yang menempel, token warna brand navy + oranye dipertahankan.
 
-- [ ] **A1. Audit UX** halaman sekarang (alur: cari produk → pilih ukuran → minta penawaran/WA), daftar masalah + prioritas
-- [ ] **A2. Dua arah visual** (mockup HTML statis di dev server) → **Bahri memilih** (gerbang persetujuan)
-- [ ] **A3. Token & komponen** baru di `main.css` (`@theme`): tipografi, spasi, kartu, tombol, badge stok, tabel varian
-- [ ] **A4. Terapkan ke halaman:** beranda, katalog, detail produk, kategori, kontak, penawaran, kalkulator, artikel, galeri
-- [ ] **A5. Bilah aksi HP** + order bar produk (tetap tanpa JS berat; `inb:wa-click` tetap bekerja)
-- [ ] **A6. Verifikasi ulang:** 84+ tes, kontras WCAG baru, `verify-htaccess` 49/49, Lighthouse mobile ≥ 95 (target 100), CLS < 0,1
-- [ ] **A7. Dokumentasi:** README/CONTENT-GUIDE, catatan keputusan, tangkapan layar sebelum/sesudah (bahan Express)
+- [x] **A1. Audit UX** halaman sekarang — selesai 2026-10-26: [fase-a-audit-ux](001-inti-niaga-baja-fase-a-audit-ux.md) (9 temuan, berbasis tinjauan tangkapan layar, bukan uji pengguna)
+- [x] **A2. Dua arah visual** — mockup selesai 2026-10-26 (`projects/001-inti-niaga-baja/mockups/`, buka `http://localhost:8090/`); **Bahri memilih Arah 1 + kategori bernomor & lembar ukuran (Arah 2)** (T-039, D-024)
+- [x] **A3. Token & komponen** baru di `main.css` (`@theme`): tipografi, spasi, kartu, tombol, badge stok, tabel varian — selesai 2026-10-26
+- [x] **A4. Terapkan ke halaman:** beranda, katalog, detail produk, kategori, kontak, penawaran, kalkulator, artikel, galeri — selesai 2026-10-26 (D-024)
+- [x] **A5. Bilah aksi HP** + order bar produk (tetap tanpa JS berat; `inb:wa-click` tetap bekerja) — selesai 2026-10-26 (bar aksi HP, stepper jumlah; panel ringkasan menempel di desktop ditunda: butuh harga di indeks produk)
+- [x] **A6. Verifikasi ulang:** 84+ tes, kontras WCAG baru, `verify-htaccess` 49/49, Lighthouse mobile ≥ 95 (target 100), CLS < 0,1 — selesai 2026-10-26: 94 tes, Apache 49/49, Lighthouse mobile 99–100/100/100/100
+- [x] **A7. Dokumentasi:** README/CONTENT-GUIDE, catatan keputusan, tangkapan layar sebelum/sesudah (bahan Express) — selesai 2026-10-26 (lihat fase-a-audit-ux §6)
 
 **Kriteria selesai A:** Bahri menyetujui tampilan di HP & desktop; skor tidak turun; tidak ada regresi tes; tidak ada font/aset pihak ketiga baru.
 **Catatan:** tampilan modern sangat bergantung foto asli produk (hollow, baja profil, pipa, besi beton belum punya foto) → tanpa foto, hasilnya memakai ilustrasi/ikon sebagai pengganti.

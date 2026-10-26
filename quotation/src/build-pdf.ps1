@@ -1,5 +1,5 @@
-# Membuat semua quotation (A1, A2, B1, B2, C1, C2): data.mjs -> MD + HTML (Node di Docker) -> PDF (Edge headless).
-# Syarat: Docker Desktop berjalan. Pakai: powershell -File quotation/src/build-pdf.ps1 [-Only A1,B2]
+# Membuat semua quotation (A1, A2, B1, B2, C1, C2, S1, S2, E1, E2): data.mjs -> MD + HTML (Node di Docker) -> PDF (Edge headless).
+# Syarat: Docker berjalan. Pakai dari sesi PowerShell (bukan "powershell -File", agar -Only terbaca sebagai array): & quotation/src/build-pdf.ps1 [-Only A1,B2]
 param([string[]]$Only)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent

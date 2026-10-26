@@ -64,6 +64,34 @@
 ### Catatan
 - Harga pengembangan (exclude / include hosting th-1): A Rp 15 jt / 16,4 jt · B Rp 33 jt / 38,5 jt · C Rp 25 jt / 26,8 jt. Harga hosting/VPS perkiraan, belum dicek ke provider. Sistem admin REST API belum dimulai (D-018 PROPOSED). Tidak ada commit/push.
 
+## 2026-10-26 (sesi #1m — restyle situs (Fase A3–A7), belum di-commit)
+### Ditambahkan
+- `src/assets/ill/` (14 WebP ber-hash) + `src/_data/illustrations.json` + `scripts/build-illustrations.mjs` (`npm run illustrations`); shortcode `illo`; `src/_includes/partials/action-bar.njk`; ikon `u-truck`; `mockups/` (arah 1 & 2, sprite, server, `shoot.ps1`).
+- Token `--color-bg/--color-line/--color-steel-500`, bayangan; komponen `.search-field/.search-big/.quick-chip/.hero-light/.illo-card/.float-badge/.cat-card/.price-from/.qty/.action-bar`.
+- Tes: 7 pasangan kontras + 3 tes situs (pencarian header & bar aksi, ilustrasi, hero/kategori/stepper) → 94.
+- `notes/2-organize/projects/assets/001-restyle/` (sebelum/sesudah), D-024, TODO T-040.
+### Diubah
+- Header (pencarian `<details>`), beranda (hero terang, strip keunggulan, kategori bernomor), kartu produk, detail produk (ilustrasi, harga "Mulai", stepper, tombol), page-head/CTA/404/artikel (kepala terang), tabel ukuran ("lembar ukuran"), `product-page.js` (stepper), `catalog.js` (field `illo`, `num`).
+- `quotation/screenshots/` (24 file) dipotret ulang dari situs yang sudah di-restyle (skrip `capture-screenshots.ps1` tidak perlu diubah); 10 quotation (MD + PDF) dibangun ulang, angka harga tidak berubah (A 15 jt, C 25 jt, B 33 jt, S 7,5 jt, E 70 jt).
+### Dihapus
+- `src/_includes/partials/wa-float.njk` (diganti bar aksi).
+### Diverifikasi
+- 94 tes lulus; Apache 49/49; Lighthouse mobile Perf 99–100, A11y/BP/SEO 100 (6 halaman); tanpa scroll horizontal 390 & 1280 px. Percobaan SVG langsung di kartu menurunkan katalog ke Perf 93 → diganti WebP.
+### Catatan
+- Ilustrasi = placeholder. Panel ringkasan penawaran desktop ditunda. Tidak ada commit/push.
+
+## 2026-10-26 (sesi #1l — quotation S/E + Fase A, belum di-commit)
+### Ditambahkan
+- `quotation/`: tipe **S.1/S.2** (Starter, Rp 7,5 jt) dan **E.1/E.2** (toko online + payment gateway + digital marketing + SMO, Rp 70 jt) — MD + PDF; `data.mjs` (blok tier), `build.mjs` (jalur S/E, bagian ekstra E, lampiran internal gateway), README.
+- `projects/001-inti-niaga-baja/mockups/`: `index.html`, arah 1 (`d1/`) dan arah 2 (`d2/`) untuk Beranda + Detail produk, `shared/ill.svg` (ilustrasi produk), `shared/icons.svg`, `build-ill.mjs`, `serve.mjs`, `shoot.ps1` (screenshot via DevTools Protocol).
+- `notes/2-organize/projects/001-inti-niaga-baja-fase-a-audit-ux.md`; TODO T-039.
+### Diubah
+- Roadmap evolusi (A1 selesai, A2 menunggu pilihan), `quotation/src/build-pdf.ps1` (catatan pemakaian `-Only`), HANDOFF, TODO (T-036).
+### Diverifikasi
+- Quotation A/B/C identik dengan sebelumnya (angka tidak berubah); PDF S/E terbuat; tampilan mockup di 1280 px dan 390 px tanpa scroll horizontal; 84 tes lulus. 
+### Catatan
+- Harga marketing/SMO dan estimasi waktu E adalah usulan; KYC/aktivasi payment gateway belum terverifikasi. Tidak ada commit/push.
+
 ## 2026-10-20 (sesi #1j — roadmap evolusi, belum di-commit)
 ### Ditambahkan
 - `notes/2-organize/projects/001-inti-niaga-baja-roadmap-evolusi.md` — roadmap restyle → backoffice (Laravel + Filament, VPS) → manual → go-live dinamis, dengan estimasi, kriteria selesai, risiko, pertanyaan terbuka.

@@ -17,6 +17,10 @@ export const types = {
   B2: { code: "B.2", track: "B", detail: false, title: "Website Company Profile & Katalog + Panel Admin", subtitle: "Ringkasan per halaman & modul admin" },
   C1: { code: "C.1", track: "C", detail: true, title: "Website Company Profile & Katalog + Panel Admin Hemat (PHP)", subtitle: "Rincian lengkap — cukup shared hosting, tanpa VPS" },
   C2: { code: "C.2", track: "C", detail: false, title: "Website Company Profile & Katalog + Panel Admin Hemat (PHP)", subtitle: "Ringkasan — cukup shared hosting, tanpa VPS" },
+  S1: { code: "S.1", track: "S", detail: true, title: "Website Starter — Company Profile & Katalog Ringkas", subtitle: "Paket paling hemat — rincian lengkap per halaman & fitur" },
+  S2: { code: "S.2", track: "S", detail: false, title: "Website Starter — Company Profile & Katalog Ringkas", subtitle: "Paket paling hemat — ringkasan per halaman" },
+  E1: { code: "E.1", track: "E", detail: true, title: "Website + Toko Online (Checkout & Payment Gateway) + Digital Marketing & SMO", subtitle: "Paket paling lengkap — rincian lengkap per halaman, fitur & modul" },
+  E2: { code: "E.2", track: "E", detail: false, title: "Website + Toko Online (Checkout & Payment Gateway) + Digital Marketing & SMO", subtitle: "Paket paling lengkap — ringkasan per halaman & modul" },
 };
 
 export const intro = {
@@ -432,5 +436,193 @@ terms.C = [
   "<b>Revisi:</b> 2 putaran revisi desain/konten dan 1 putaran revisi alur panel admin tanpa biaya tambahan; perubahan ruang lingkup dihitung terpisah.",
   "<b>Garansi:</b> perbaikan bug gratis selama 60 hari setelah go-live.",
   "<b>Kepemilikan:</b> setelah lunas, kode sumber, database, dan seluruh file website menjadi milik klien.",
+  "Penawaran ini berlaku 30 hari sejak tanggal penawaran.",
+];
+
+// =====================================================================
+// Tipe S (Starter, paling hemat) dan Tipe E (paling lengkap: toko online + payment gateway
+// + digital marketing + SMO). Ditambahkan 2026-10-26. Semua turunan dari data di atas.
+// =====================================================================
+
+intro.S = "Versi <b>paling hemat</b>: website statis ringkas (tanpa database, tanpa panel admin) berisi profil perusahaan, katalog produk dengan tabel ukuran/harga, dan order lewat WhatsApp. Cocok untuk <b>meluncur cepat dengan biaya terkecil</b>; fitur lanjutan (kalkulator, daftar penawaran, galeri, artikel, cek area) bisa ditambahkan kemudian. Tangkapan layar diambil dari versi lengkap; fitur yang tidak termasuk Tipe S tertera di bagian <i>Tidak Termasuk</i>.";
+intro.E = "Versi <b>paling lengkap</b>: seluruh fitur Tipe B (website dinamis + panel admin Laravel + Filament) <b>ditambah toko online</b> — keranjang, checkout, pembayaran lewat <b>payment gateway</b> (virtual account, QRIS, e-wallet, kartu), manajemen pesanan & stok, laporan penjualan — serta program <b>digital marketing</b> (SEO lokal, Google Business Profile, analytics, Google Ads) dan <b>social media optimization (SMO)</b> selama 3 bulan pertama. Pembeli tetap bisa memesan lewat WhatsApp untuk pesanan partai besar.";
+
+techStack.S = techStack.A;
+techStack.E = [
+  ...techStack.B,
+  ["Pembayaran", "Payment gateway Midtrans (Snap, pustaka resmi PHP) — dapat diganti Duitku/Xendit", "Pembeli membayar lewat VA bank, QRIS, e-wallet, atau kartu di halaman pembayaran milik penyedia; data kartu tidak pernah menyentuh server kita. Diuji dulu di mode sandbox (tanpa uang asli)."],
+  ["Email transaksional", "SMTP (konfirmasi pesanan, invoice)", "Pembeli dan admin otomatis mendapat notifikasi pesanan & pembayaran."],
+  ["Analitik & pemasaran", "Google Analytics 4, Search Console, Looker Studio, Google Business Profile, Google Ads", "Memantau pengunjung, konversi (klik WhatsApp & checkout), dan hasil kampanye."],
+];
+
+export const foundationS = {
+  title: "Fondasi (versi ringkas)",
+  items: [
+    { code: "F1", name: "Analisis kebutuhan ringkas & audit situs lama (struktur URL, konten)", price: 300000 },
+    { code: "F2", name: "Desain UI ringkas (warna, tipografi, ikon penampang profil baja)", price: 800000 },
+    { code: "F3", name: "Komponen global: header & menu responsif, footer, breadcrumb, CTA, tombol WhatsApp melayang", price: 500000 },
+    { code: "F4", name: "Setup proyek & optimasi gambar (WebP responsif, hapus metadata EXIF/GPS)", price: 300000 },
+  ],
+};
+
+const only = (code, keep, tweak = {}) => {
+  const p = pages.find((x) => x.code === code);
+  return { ...p, features: p.features.filter((_, i) => keep.includes(i)), ...tweak };
+};
+export const pagesS = [
+  only("P1", [0, 1, 2, 3, 4], { feats: pages[0].feats.filter((f) => f[0] !== "p01-cek-area") }),
+  only("P2", [0, 3], {
+    desc: "Daftar seluruh produk per kategori dengan pencarian sederhana.",
+    shots: [pages[1].shots[0]],
+  }),
+  only("P3", [0, 1, 2, 5], {
+    count: "template, 10 halaman",
+    desc: "Satu halaman per produk berisi tabel ukuran, berat, harga, dan stok, dengan tombol pesan WhatsApp per ukuran.",
+    shots: [pages[2].shots[0]],
+  }),
+  only("P7", [0]),
+  only("P9", [0, 1], { desc: "Alamat, jam operasional, kontak, dan peta lokasi.", shots: pages[8].shots }),
+  only("P11", [0]),
+  only("P12", [0]),
+];
+// Penyesuaian harga/uraian khusus Starter
+pagesS[1].features.push(["Pencarian sederhana (nama produk)", 250000]);
+pagesS[2].features.push(["Input data 10 produk (@ 20.000 / produk)", 200000]);
+
+export const technicalS = {
+  title: "Teknis & Go-Live (versi ringkas)",
+  desc: "SEO dasar, keamanan dasar, pengujian, dan peluncuran website.",
+  items: [
+    { code: "T1", name: "SEO teknis dasar: meta tag, Open Graph, data terstruktur (JSON-LD), sitemap, robots", price: 400000 },
+    { code: "T2", name: "Redirect 301 URL lama utama agar peringkat Google tidak hilang", price: 300000 },
+    { code: "T3", name: "Keamanan & performa dasar: HTTPS paksa, header keamanan, cache aset", price: 400000 },
+    { code: "T4", name: "Quality assurance dasar: uji di HP & desktop, kontras dasar", price: 250000 },
+    { code: "T5", name: "Panduan singkat pembaruan konten", price: 150000 },
+    { code: "T6", name: "Deploy & go-live: upload, SSL, verifikasi, Google Search Console", price: 400000 },
+  ],
+};
+
+// ---- Khusus Tipe E: toko online, payment gateway, digital marketing, SMO ----
+export const commerce = {
+  title: "Toko Online — Checkout & Pembayaran",
+  desc: "Pembeli memilih produk & ukuran, mengisi data pengiriman, lalu membayar online. Pesanan, stok, dan laporan dikelola dari panel admin. Pesanan partai besar tetap bisa lewat WhatsApp / Daftar Penawaran.",
+  modules: [
+    { code: "O1", name: "Keranjang & Checkout", price: 2500000, features: ["Keranjang belanja (ubah jumlah, hapus)", "Checkout tanpa wajib daftar (guest)", "Data pembeli, alamat pengiriman, catatan", "Validasi data & batas jumlah per pesanan"] },
+    { code: "O2", name: "Integrasi Payment Gateway", price: 3500000, features: ["Midtrans Snap: virtual account bank, QRIS, e-wallet, kartu", "Webhook status pembayaran dengan verifikasi tanda tangan", "Mode sandbox → produksi", "Data kartu tidak disimpan di server kita"] },
+    { code: "O3", name: "Ongkos Kirim & Pengiriman", price: 1750000, features: ["Tarif ongkir per zona/area & berat (diatur admin)", "Opsi ambil di toko / diantar armada toko", "Estimasi hari kirim"] },
+    { code: "O4", name: "Manajemen Pesanan di Admin", price: 2500000, features: ["Daftar & status pesanan (baru, dibayar, diproses, dikirim, selesai, batal)", "Cetak invoice & surat jalan (PDF)", "Filter, pencarian, ekspor Excel", "Catatan internal per pesanan"] },
+    { code: "O5", name: "Stok & Harga Otomatis", price: 1500000, features: ["Stok berkurang otomatis saat pembayaran berhasil", "Stok dikembalikan bila pesanan kedaluwarsa/dibatalkan", "Harga dikunci saat checkout"] },
+    { code: "O6", name: "Notifikasi Pesanan", price: 1250000, features: ["Email konfirmasi & invoice ke pembeli", "Email pesanan baru ke admin", "Tombol hubungi sales via WhatsApp pada pesanan"] },
+    { code: "O7", name: "Akun Pelanggan (opsional bagi pembeli)", price: 1750000, features: ["Daftar/masuk, lupa sandi", "Riwayat & status pesanan", "Alamat tersimpan"] },
+    { code: "O8", name: "Laporan Penjualan", price: 1250000, features: ["Harian/bulanan, per produk, per metode bayar", "Ekspor Excel", "Ringkasan di dashboard"] },
+    { code: "O9", name: "Halaman Legal Toko Online", price: 750000, features: ["Syarat penjualan, kebijakan pengembalian & pembatalan", "Pembaruan Kebijakan Privasi untuk data pesanan (UU PDP)"] },
+  ],
+};
+
+export const commerceTech = {
+  title: "Keamanan & Go-Live Pembayaran",
+  desc: "Pengujian transaksi, pengamanan, dan aktivasi payment gateway di server produksi.",
+  items: [
+    { code: "PG1", name: "Uji pembayaran menyeluruh di sandbox (semua metode, gagal/kedaluwarsa), uji webhook ganda (idempotensi), uji stok bersamaan, proteksi CSRF & rate limit checkout", price: 1500000 },
+    { code: "PG2", name: "Pendampingan aktivasi akun produksi payment gateway (dokumen usaha disiapkan klien), konfigurasi kunci produksi, uji transaksi nyata nominal kecil", price: 750000 },
+    { code: "PG3", name: "Penyesuaian kebijakan keamanan situs (CSP/header) untuk domain payment gateway tanpa melonggarkan proteksi lain", price: 250000 },
+  ],
+};
+
+export const marketing = {
+  title: "Digital Marketing (setup + 3 bulan pertama)",
+  desc: "Membuat toko mudah ditemukan di Google dan terukur hasilnya. Biaya iklan (ad spend) dibayar klien langsung ke Google.",
+  items: [
+    { code: "DM1", name: "Audit & strategi digital marketing: riset kata kunci lokal (Tangerang & sekitarnya), analisis 3–5 pesaing, target & anggaran iklan", price: 1500000 },
+    { code: "DM2", name: "Optimasi Google Business Profile (kategori, jam, produk, foto, tanya-jawab, pola ulasan)", price: 750000 },
+    { code: "DM3", name: "Analytics: Google Analytics 4, Search Console, pelacakan konversi (klik WhatsApp, checkout, pembayaran) sesuai persetujuan cookie, dashboard Looker Studio", price: 1250000 },
+    { code: "DM4", name: "Google Ads: setup akun & kampanye pencarian lokal, pengelolaan, optimasi & laporan bulanan (3 bulan × Rp 1.500.000; tanpa ad spend)", price: 4500000 },
+    { code: "DM5", name: "Konten SEO: 6 artikel (2 per bulan × 3 bulan, @ Rp 300.000)", price: 1800000 },
+  ],
+};
+
+export const smo = {
+  title: "Social Media Optimization — SMO (setup + 3 bulan pertama)",
+  desc: "Menyiapkan dan mengoptimalkan kehadiran di media sosial agar konsisten dan mengarah ke website/WhatsApp.",
+  items: [
+    { code: "SM1", name: "Audit & strategi media sosial (Instagram, Facebook, TikTok; platform lain opsional)", price: 750000 },
+    { code: "SM2", name: "Optimasi profil & branding 3 platform (bio, kategori, tautan, sorotan) + WhatsApp Business (profil, katalog, pesan otomatis)", price: 750000 },
+    { code: "SM3", name: "12 template desain konten (produk, promo, edukasi, testimoni) sesuai identitas visual", price: 1500000 },
+    { code: "SM4", name: "Kalender & produksi konten 3 bulan (36 konten @ Rp 75.000; foto/video bahan dari klien)", price: 2700000 },
+    { code: "SM5", name: "Optimasi berbagi: Open Graph, tombol bagikan, tautan akun sosial di data terstruktur (sameAs)", price: 750000 },
+    { code: "SM6", name: "Laporan engagement & rekomendasi bulanan (3 bulan × Rp 250.000)", price: 750000 },
+  ],
+};
+
+discount.S = 650000;
+discount.E = 2035000;
+
+hosting.S = hosting.A;
+hosting.E = {
+  exclude: [
+    "Server, domain, dan akun payment gateway didaftarkan atas nama perusahaan klien dan dibayar langsung oleh klien.",
+    "Disarankan VPS ≥ 2 vCPU / 4 GB RAM, Ubuntu LTS, akses SSH. Toko online sebaiknya tidak memakai shared hosting.",
+    "Biaya per transaksi payment gateway dipotong dari pembayaran (bukan bagian dari penawaran ini). Instalasi & deploy ke server klien sudah termasuk (X4).",
+  ],
+  include: [
+    ["VPS 2 vCPU / 4 GB RAM, 1 tahun", 3000000],
+    ["Domain <code>.com</code> 1 tahun*", 200000],
+    ["Setup server, DNS, SSL & 1 email bisnis", 500000],
+    ["Email transaksional (SMTP) 1 tahun", 600000],
+    ["Backup harian off-site, pemantauan uptime & update keamanan server 1 tahun", 1800000],
+  ],
+  includeNotes: [
+    "Perpanjangan mulai tahun ke-2: <b>Rp 5.600.000 / tahun</b>.",
+    "*Domain <code>.co.id</code>: + Rp 150.000 (butuh dokumen legal). Bila domain lama dipakai, biaya domain tidak dikenakan.",
+    "Biaya iklan Google Ads dan biaya per transaksi payment gateway tidak termasuk.",
+  ],
+};
+
+addons.S = [
+  ["Maintenance konten bulanan (s.d. 10 perubahan harga/produk/teks per bulan)", "500.000 / bulan"],
+  ["Tambah produk baru (data + halaman otomatis)", "20.000 / produk"],
+  ["Upgrade ke Tipe A (kalkulator, daftar penawaran, galeri, artikel, cek area, katalog penuh)", "selisih harga Tipe A"],
+  ["Upgrade ke panel admin (Tipe B/C) di kemudian hari", "sesuai penawaran B/C"],
+];
+addons.E = [
+  ["Lanjutan digital marketing setelah bulan ke-3 (Google Ads, konten SEO, laporan)", "3.000.000 / bulan"],
+  ["Lanjutan SMO setelah bulan ke-3 (12 konten, pengelolaan, laporan)", "2.000.000 / bulan"],
+  ["Dukungan teknis bulanan (operator, perbaikan kecil, update sistem, pemantauan transaksi)", "1.000.000 / bulan"],
+  ["Pelatihan tambahan (per sesi online, 2 jam)", "500.000 / sesi"],
+  ["Ongkir real-time via API ekspedisi (biaya API sesuai penyedia, perlu dicek saat dibutuhkan)", "sesuai estimasi"],
+  ["Integrasi marketplace (Tokopedia/Shopee) — di luar ruang lingkup saat ini", "penawaran terpisah"],
+];
+
+exclusions.S = [
+  "Halaman & fitur yang tidak masuk Starter: Daftar Penawaran, kalkulator berat, cek area layanan, galeri, artikel, halaman kategori, filter katalog lanjutan, produk terkait.",
+  "Foto produk/toko profesional dan desain logo vektor (logo disediakan klien).",
+  "Penulisan konten (copywriting); data produk (10 produk), harga, dan alamat disediakan klien.",
+  "Panel admin / backoffice: perubahan konten dilakukan developer (tersedia sebagai penawaran Tipe B dan C).",
+  "Iklan berbayar dan biaya pihak ketiga lain. Pajak (PPN/PPh), bila berlaku.",
+];
+exclusions.E = [
+  "Biaya iklan (Google Ads/Meta Ads) dan biaya per transaksi payment gateway — dibayar klien.",
+  "Foto/video produk profesional, desain logo vektor, dan bahan konten dasar (disediakan klien).",
+  "Penjaminan peringkat Google, jumlah pengunjung, atau volume penjualan — hasil pemasaran bergantung banyak faktor di luar kendali.",
+  "Integrasi marketplace, ongkir real-time lewat API ekspedisi, aplikasi mobile, multi-bahasa, dan pembayaran angsuran/kredit.",
+  "Pengurusan legalitas usaha dan dokumen aktivasi payment gateway (disiapkan klien; kami mendampingi).",
+  "Pajak (PPN/PPh), bila berlaku.",
+];
+
+terms.S = [
+  "<b>Pembayaran:</b> 50% uang muka saat persetujuan, 50% pelunasan saat website siap go-live (sebelum serah terima akses).",
+  "<b>Waktu pengerjaan:</b> ± 2 minggu sejak uang muka diterima <b>dan</b> data (10 produk, harga, alamat, logo, foto) lengkap dari klien.",
+  "<b>Revisi:</b> 1 putaran revisi desain/konten tanpa biaya tambahan; revisi berikutnya atau perubahan ruang lingkup dihitung terpisah.",
+  "<b>Garansi:</b> perbaikan bug gratis selama 30 hari setelah go-live.",
+  "<b>Kepemilikan:</b> setelah lunas, kode sumber dan seluruh file website menjadi milik klien.",
+  "Penawaran ini berlaku 30 hari sejak tanggal penawaran.",
+];
+terms.E = [
+  "<b>Pembayaran:</b> 30% uang muka saat persetujuan, 25% saat demo panel admin, 25% saat demo checkout di sandbox, 20% pelunasan saat website siap go-live (sebelum serah terima akses).",
+  "<b>Waktu pengerjaan:</b> ± 14–16 minggu sejak uang muka diterima <b>dan</b> data (produk, harga, tarif ongkir, alamat, logo, foto) lengkap dari klien. Aktivasi akun produksi payment gateway bergantung proses verifikasi penyedia.",
+  "<b>Program marketing & SMO:</b> berjalan 3 bulan sejak go-live. Laporan bulanan diberikan; hasil tidak dijamin (lihat Tidak Termasuk).",
+  "<b>Revisi:</b> 2 putaran revisi desain/konten, 1 putaran revisi alur panel admin, dan 1 putaran revisi alur checkout tanpa biaya tambahan; perubahan ruang lingkup dihitung terpisah.",
+  "<b>Garansi:</b> perbaikan bug gratis selama 90 hari setelah go-live.",
+  "<b>Kepemilikan:</b> setelah lunas, kode sumber, database, dan seluruh file website menjadi milik klien; akun payment gateway, Google Ads, dan media sosial atas nama klien.",
   "Penawaran ini berlaku 30 hari sejak tanggal penawaran.",
 ];

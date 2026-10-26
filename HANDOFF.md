@@ -4,7 +4,11 @@
 > **Timpa bagian "Posisi Terkini"** setiap akhir sesi; **tambahkan** satu entri baru di "Riwayat Sesi".
 > Untuk AI lain: baca juga **[master prompt](notes/2-organize/projects/001-inti-niaga-baja-master-prompt.md)** (aturan, keputusan, status, sisa pekerjaan sampai live production).
 
-## 🧭 Posisi Terkini (per 2026-10-25)
+## 🧭 Posisi Terkini (per 2026-10-26)
+
+- **Terbaru (sesi #1m, 2026-10-26): RESTYLE DITERAPKAN (Fase A selesai, D-024).** Bahri memilih Arah 1 + kategori bernomor & lembar ukuran (Arah 2). Situs sebenarnya sekarang: header dengan pencarian, hero terang + kotak cari (`/produk/?q=`), kategori bernomor dengan ilustrasi, tabel "lembar ukuran" + stepper jumlah, bar aksi HP (menggantikan tombol WA melayang), ilustrasi produk WebP (`src/assets/ill/`, sumber `mockups/shared/ill.svg`, `npm run illustrations`). **Terverifikasi:** 94 tes, Apache 49/49, Lighthouse mobile 99–100/100/100/100 (6 halaman), tanpa scroll horizontal 390/1280 px. **Belum:** panel ringkasan penawaran menempel (desktop), foto asli, uji perangkat nyata. Review Bahri = T-040. **Belum di-commit/push** (perubahan kode situs + dokumen). Catatan: sempat tak sengaja men-stage penghapusan `wa-float.njk` (`git rm --cached`); langsung dibatalkan (`git reset`), tidak ada yang ter-stage.
+
+- **Terbaru (2026-10-26, sesi #1l):** (1) **Quotation S dan E** ditambah (generator `quotation/src/build.mjs` + `data.mjs`; A/B/C tidak berubah, terbukti): **S Starter Rp 7,5 jt** (16 halaman, katalog 10 produk, order WA) dan **E Enterprise Rp 70 jt** (= B + toko online Midtrans + digital marketing + SMO 3 bulan; lampiran internal berisi saran payment gateway: Midtrans paling ringan — tanpa biaya setup/bulanan, sandbox gratis; alternatif Duitku/Xendit; harga marketing/SMO = usulan, bukan data pasar). (2) **Fase A (restyle) A1+A2**: [audit UX](notes/2-organize/projects/001-inti-niaga-baja-fase-a-audit-ux.md) + 2 mockup (`projects/001-inti-niaga-baja/mockups/`, server `docker run … node mockups/serve.mjs` → `http://localhost:8090/`) + ilustrasi produk SVG sebagai placeholder prototyping. **Menunggu Bahri memilih arah (T-039).** Situs asli belum diubah; 84 tes tetap lulus. (3) Docker di laptop ini = **Rancher Desktop** (Docker Desktop tidak terpasang): pakai `DOCKER_CONTEXT=default` bila context `desktop-linux` mati. **Belum di-commit** (butuh konfirmasi Bahri).
 
 - **Terbaru (2026-10-25, D-022):** repo dinamis `Company-Profile-Dynamic-Website` sudah ada (clone di sebelah repo ini; bootstrap `85088f5` ter-push). Disusun ulang jadi **workspace per project**: `projects/001-inti-niaga-baja/` (README + `docs/handoff/` + `models/mN-<pola>/` nanti) dan repo ini sebagai **git submodule `upstream/static/`** (bukan salinan). Paket handoff repo ini: branch `docs-ws/dynamic-submodule-layout` → `main`; repo dinamis: branch `chore-ws/static-submodule` → `main`, submodule di-bump ke commit statis yang memuat paket ini. Tidak ada lagi salinan bahan statis di repo dinamis. Catatan baris di bawah tentang "salinan 126/128 file" sudah tidak berlaku.
 
@@ -72,6 +76,12 @@ Resume bersama Claude: buka Claude Code di folder `company-profile/`, lalu bilan
 - Domain final belum ada: redirect/`SITE_URL` memakai placeholder `niagabajacisoka.local` dan gate menolak build launch sampai diganti.
 
 ## 📜 Riwayat Sesi (terbaru di atas)
+
+### 2026-10-26 — Sesi #1l: Quotation S/E, riset gateway, Fase A (audit + mockup)
+- **Dikerjakan:** pull 9 commit remote (ff-only), stash lokal di-drop atas perintah Bahri; riset payment gateway (halaman resmi Midtrans/Duitku/Xendit); tipe quotation S dan E (+PDF); ilustrasi produk SVG; audit UX; 2 mockup (desktop+HP, tanpa overflow); dokumen roadmap ditandai A1 selesai.
+- **Keputusan:** belum ada keputusan formal baru (arah visual menunggu Bahri; arsitektur dinamis masih T-038/D-018).
+- **Tidak dilakukan:** commit/push; perubahan situs asli; verifikasi KYC/aktivasi gateway, domain Snap.js untuk CSP (ditandai belum terverifikasi).
+- **Lanjut dari:** Bahri memilih arah (T-039) → A3–A7.
 
 ### 2026-10-25 — Sesi #1l: Paket handoff repo dinamis + assessment
 - **Dikerjakan:** saran repo baru vs fork → D-020; paket `handoff/001-inti-niaga-baja-dynamic/` (README, MASTER-PROMPT, DATA-MODEL, CLAUDE.template, `export-to-new-repo.ps1` + uji); assessment kondisi repo (tes, validasi, audit, DUMMY, demo, git). Riset harga hosting dikerjakan di session terpisah → `notes/2-organize/resources/hosting-pricing-portfolio.md`.
