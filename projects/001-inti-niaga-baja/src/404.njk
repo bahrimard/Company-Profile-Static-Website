@@ -5,17 +5,16 @@ description: "Halaman yang Anda cari tidak ditemukan. Lihat katalog produk Inti 
 permalink: /404.html
 eleventyExcludeFromCollections: true
 ---
-<section class="bg-blueprint on-dark" aria-labelledby="judul-404">
+<section class="hero-light" aria-labelledby="judul-404">
   <div class="wrap py-14 text-center">
-    <p class="font-display text-7xl font-bold text-orange-400">404</p>
-    <h1 id="judul-404" class="mt-2 text-4xl text-white sm:text-5xl">Halaman tidak ditemukan</h1>
+    <p class="font-display text-7xl font-bold text-orange-700">404</p>
+    <h1 id="judul-404" class="mt-2 text-4xl text-navy-700 sm:text-5xl">Halaman tidak ditemukan</h1>
     <p class="section-lead mx-auto mt-3">Alamat yang Anda buka mungkin sudah berubah. Silakan lihat katalog produk kami atau tanya langsung lewat WhatsApp.</p>
     <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
       <a href="/produk/" class="btn btn-primary">Lihat Katalog Produk {% icon "u-arrow" %}</a>
       <a href="{{ site.contact.whatsapp.number | waUrl(site.waTemplates.general) }}" class="btn btn-wa" target="_blank" rel="noopener" data-wa-source="404">{% icon "u-whatsapp", "icon-fill" %}Tanya via WhatsApp</a>
     </div>
   </div>
-  <div class="stripe" aria-hidden="true"></div>
 </section>
 <div class="wrap py-10">
   <h2 class="text-2xl text-navy-700">Atau pilih kategori</h2>

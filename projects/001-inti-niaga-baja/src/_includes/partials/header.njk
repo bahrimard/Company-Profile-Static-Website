@@ -1,9 +1,9 @@
-<header class="sticky top-0 z-50 border-b border-steel-300 bg-white no-print">
+<header class="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur no-print">
   <div class="wrap flex h-16 items-center justify-between gap-3">
     <a href="/" class="flex shrink-0 items-center gap-2.5 whitespace-nowrap" aria-label="{{ site.name }} {{ site.logoLabel }} — ke beranda">
-      <img src="/assets/img/favicon-192.png" width="44" height="44" alt="" class="h-11 w-11">
+      <img src="/assets/img/favicon-192.png" width="44" height="44" alt="" class="h-10 w-10 sm:h-11 sm:w-11">
       <span class="leading-none">
-        <span class="block font-display text-2xl font-bold tracking-wide"><span class="text-orange-700">INTI</span> <span class="text-navy-700">NIAGA BAJA</span></span>
+        <span class="block font-display text-xl font-bold tracking-wide sm:text-2xl"><span class="text-orange-700">INTI</span> <span class="text-navy-700">NIAGA BAJA</span></span>
         <span class="block text-[0.65rem] font-semibold uppercase tracking-[0.32em] text-steel-600">{{ site.logoLabel }}</span>
       </span>
     </a>
@@ -11,27 +11,36 @@
     <nav aria-label="Menu utama" class="hidden lg:block">
       <ul class="flex items-center gap-1">
         {% for item in nav.main %}
-        <li><a href="{{ item.url }}" class="whitespace-nowrap rounded px-2.5 py-2 text-[0.95rem] font-semibold text-navy-700 hover:bg-navy-100" {% if (item.url == '/' and page.url == '/') or (item.url != '/' and page.url.startsWith(item.url)) %}aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        <li><a href="{{ item.url }}" class="whitespace-nowrap rounded-lg px-2.5 py-2 text-[0.95rem] font-semibold text-navy-700 hover:bg-navy-100" {% if (item.url == '/' and page.url == '/') or (item.url != '/' and page.url.startsWith(item.url)) %}aria-current="page"{% endif %}>{{ item.label }}</a></li>
         {% endfor %}
       </ul>
     </nav>
 
-    <div class="flex items-center gap-2">
-      <a href="/daftar-penawaran/" class="btn btn-sm btn-outline" aria-label="Daftar Penawaran" data-quote-link>
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      {# Pencarian cepat tanpa JS: <details> berisi form GET ke katalog (/produk/?q=…) #}
+      <details class="hsearch relative">
+        <summary class="btn btn-sm btn-outline px-2.5 sm:px-3.5" aria-label="Cari produk">{% icon "u-search" %}<span class="hidden xl:inline">Cari</span></summary>
+        <form action="/produk/" method="get" role="search" class="card absolute right-0 top-full mt-2 w-[min(22rem,calc(100vw-2rem))] p-3">
+          <label for="hdr-q" class="sr-only">Cari produk</label>
+          <div class="search-field">{% icon "u-search" %}<input id="hdr-q" type="search" name="q" maxlength="60" autocomplete="off" placeholder="mis. hollow 40, WF 200, spandek"></div>
+          <button type="submit" class="btn btn-sm btn-primary btn-block mt-2">Cari di katalog</button>
+        </form>
+      </details>
+      <a href="/daftar-penawaran/" class="btn btn-sm btn-outline px-2.5 sm:px-3.5" aria-label="Daftar Penawaran" data-quote-link>
         {% icon "u-list" %}<span class="hidden sm:inline lg:hidden xl:inline">Penawaran</span>
         <span data-quote-count class="min-w-5 rounded-full bg-orange-500 px-1.5 text-center text-xs font-bold text-navy-950" hidden>0</span>
       </a>
-      <a href="{{ site.contact.whatsapp.number | waUrl(site.waTemplates.general) }}" class="btn btn-sm btn-wa hidden xl:inline-flex" target="_blank" rel="noopener" data-wa-source="header">
-        {% icon "u-whatsapp", "icon-fill" %}<span>WhatsApp</span>
+      <a href="{{ site.contact.whatsapp.number | waUrl(site.waTemplates.general) }}" class="btn btn-sm btn-wa hidden lg:inline-flex" target="_blank" rel="noopener" data-wa-source="header">
+        {% icon "u-whatsapp", "icon-fill" %}<span class="hidden xl:inline">WhatsApp</span><span class="xl:hidden">WA</span>
       </a>
       <details class="mnav relative lg:hidden">
-        <summary class="btn btn-sm btn-outline" aria-label="Buka atau tutup menu">
+        <summary class="btn btn-sm btn-outline px-2.5 sm:px-3.5" aria-label="Buka atau tutup menu">
           <span class="mnav-open">{% icon "u-menu" %}</span><span class="mnav-close">{% icon "u-close" %}</span><span class="hidden sm:inline">Menu</span>
         </summary>
         <nav aria-label="Menu seluler" class="card absolute right-0 top-full mt-2 w-64 p-2 shadow-lg">
           <ul>
             {% for item in nav.main %}
-            <li><a href="{{ item.url }}" class="block rounded px-3 py-3 font-semibold text-navy-700 hover:bg-navy-100" {% if (item.url == '/' and page.url == '/') or (item.url != '/' and page.url.startsWith(item.url)) %}aria-current="page"{% endif %}>{{ item.label }}</a></li>
+            <li><a href="{{ item.url }}" class="block rounded-lg px-3 py-3 font-semibold text-navy-700 hover:bg-navy-100" {% if (item.url == '/' and page.url == '/') or (item.url != '/' and page.url.startsWith(item.url)) %}aria-current="page"{% endif %}>{{ item.label }}</a></li>
             {% endfor %}
             <li class="mt-1 border-t border-steel-300 pt-2"><a href="{{ site.contact.whatsapp.number | waUrl(site.waTemplates.general) }}" class="btn btn-wa btn-block" target="_blank" rel="noopener" data-wa-source="menu">{% icon "u-whatsapp", "icon-fill" %}Chat WhatsApp</a></li>
           </ul>

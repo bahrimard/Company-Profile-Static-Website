@@ -23,6 +23,7 @@ export default function (eleventyConfig) {
   // Aset statis yang disalin apa adanya (CSS/JS dibangun & di-hash oleh scripts/assets.mjs)
   eleventyConfig.addPassthroughCopy({ "src/assets/img": "assets/img" });
   eleventyConfig.addPassthroughCopy({ "src/assets/icons.svg": "assets/icons.svg" });
+  eleventyConfig.addPassthroughCopy({ "src/assets/ill": "assets/ill" });
   // Font self-host (tanpa CDN). Hanya subset latin yang dipakai.
   eleventyConfig.addPassthroughCopy({
     "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2": "assets/fonts/inter-latin-wght-normal.woff2",
@@ -33,15 +34,18 @@ export default function (eleventyConfig) {
   eleventyConfig.addWatchTarget("src/assets/css/");
   eleventyConfig.addWatchTarget("src/assets/js/");
   eleventyConfig.addWatchTarget("src/assets/icons.svg");
+  eleventyConfig.addWatchTarget("src/assets/ill/");
   eleventyConfig.addWatchTarget("src/lib/");
 
   let manifest = { css: "/assets/css/main.css", js: "/assets/js/site.js", icons: "/assets/icons.svg" };
   let imageCatalog = new Map();
   let imageSizes = {};
+  let illustrations = {};
   eleventyConfig.on("eleventy.before", async ({ directories }) => {
     manifest = await buildAssets(directories.output);
     imageCatalog = new Map(readJson("src/_data/images.json").items.map((i) => [i.id, i]));
     imageSizes = readJson("src/_data/imageSizes.json");
+    illustrations = readJson("src/_data/illustrations.json");
   });
   eleventyConfig.addGlobalData("assets", () => manifest);
 
@@ -65,6 +69,17 @@ export default function (eleventyConfig) {
   // ── Shortcode ──────────────────────────────────────────────────────────────
   // {% icon "u-phone", "w-5 h-5" %}  -> ikon dari sprite (dekoratif; beri label teks di sekitarnya)
   eleventyConfig.addShortcode("icon", (id, cls = "") => `<svg class="icon ${id.startsWith("i-") ? "icon-profile " : ""}${escAttr(cls)}" aria-hidden="true" focusable="false"><use href="${escAttr(manifest.icons)}#${escAttr(id)}"></use></svg>`);
+
+  // {% illo "hollow", "", "Ilustrasi besi hollow", "(min-width: 64rem) 22vw, 50vw", "lazy", "" %}
+  // Ilustrasi produk (WebP ber-hash hasil scripts/build-illustrations.mjs): pengganti sementara foto produk.
+  // alt kosong = dekoratif (diabaikan pembaca layar); isi alt bila gambarnya bermakna sendiri.
+  eleventyConfig.addShortcode("illo", (id, cls = "", alt = "", sizes = "(min-width: 64rem) 22vw, 50vw", loading = "lazy", priority = "") => {
+    const m = illustrations[id];
+    if (!m) throw new Error(`Ilustrasi "${id}" tidak ada (jalankan npm run illustrations)`);
+    const file = (w) => `/assets/ill/ill-${id}-${w}.${m.hash}.webp`;
+    const srcset = m.widths.map((w) => `${file(w)} ${w}w`).join(", ");
+    return `<img src="${file(m.widths.at(-1))}" srcset="${srcset}" sizes="${escAttr(sizes)}" width="${m.width}" height="${m.height}" alt="${escAttr(alt)}" class="illo ${escAttr(cls)}" loading="${loading}" decoding="async"${priority ? ` fetchpriority="${priority}"` : ""}>`;
+  });
 
   // {% img "p-bondek", "", "(min-width: 48rem) 33vw, 50vw", "rounded", "lazy" %}
   // Menghasilkan <img> responsif (srcset WebP ber-hash) dengan width/height tetap agar tidak ada CLS.

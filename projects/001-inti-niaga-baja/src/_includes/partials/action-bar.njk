@@ -1,0 +1,13 @@
+{# Bar aksi tetap di HP (tersembunyi di desktop lewat CSS): WhatsApp · Daftar Penawaran · Telepon #}
+<nav class="action-bar no-print" aria-label="Aksi cepat">
+  <a href="{{ site.contact.whatsapp.number | waUrl(site.waTemplates.general) }}" class="btn btn-wa" target="_blank" rel="noopener" data-wa-source="bar" aria-label="Chat WhatsApp dengan {{ site.contact.whatsapp.label }}">
+    {% icon "u-whatsapp", "icon-fill" %}<span>WhatsApp</span>
+  </a>
+  <a href="/daftar-penawaran/" class="btn btn-outline" data-quote-link aria-label="Daftar Penawaran">
+    {% icon "u-list" %}<span>Penawaran</span>
+    <span data-quote-count class="min-w-5 rounded-full bg-orange-500 px-1.5 text-center text-xs font-bold text-navy-950" hidden>0</span>
+  </a>
+  <a href="tel:{{ site.contact.phone.tel }}" class="btn btn-outline">
+    {% icon "u-phone" %}<span>Telepon</span>
+  </a>
+</nav>

@@ -4,62 +4,73 @@ title: Beranda
 permalink: /index.html
 ldLocal: true
 ---
-{# ───────── HERO ───────── #}
-<section class="bg-blueprint cut-bottom on-dark" aria-labelledby="hero-judul">
-  <div class="wrap grid items-center gap-8 pt-10 lg:grid-cols-[1.15fr_1fr] lg:pt-16">
+{# ───────── HERO (terang, pencarian di depan) ───────── #}
+<section class="hero-light" aria-labelledby="hero-judul">
+  <div class="wrap grid items-center gap-8 pb-14 pt-8 lg:grid-cols-[1.1fr_.9fr] lg:pb-20 lg:pt-14">
     <div>
-      <p class="eyebrow text-orange-400">{% icon "u-pin" %}Toko besi &amp; distributor baja · {{ site.address.district }}, {{ site.address.regency | replace("Kabupaten ", "") }}</p>
-      <h1 id="hero-judul" class="mt-3 text-5xl text-white sm:text-6xl lg:text-7xl">{{ site.tagline }}</h1>
-      <p class="mt-4 max-w-xl text-lg text-steel-300">{{ site.positioning }} Stok lengkap, harga jelas, dan pesan cukup lewat WhatsApp.</p>
-      <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-        <a href="/produk/" class="btn btn-primary">Lihat Produk {% icon "u-arrow" %}</a>
+      <p class="eyebrow text-orange-700">{% icon "u-pin" %}Toko besi &amp; distributor baja · {{ site.address.district }}, {{ site.address.regency | replace("Kabupaten ", "") }}</p>
+      <h1 id="hero-judul" class="mt-3 text-5xl text-navy-700 sm:text-6xl lg:text-7xl">{{ site.tagline }}</h1>
+      <p class="mt-4 max-w-xl text-lg text-steel-600">{{ site.positioning }} Stok lengkap, harga jelas, dan pesan cukup lewat WhatsApp.</p>
+
+      <form action="/produk/" method="get" role="search" class="search-big mt-6" aria-label="Cari produk">
+        <label>{% icon "u-search" %}<span class="sr-only">Cari produk</span><input type="search" name="q" maxlength="60" autocomplete="off" placeholder="Contoh: hollow 40 galvanis"></label>
+        <button type="submit">Cari</button>
+      </form>
+      <ul class="mt-4 flex flex-wrap gap-2" aria-label="Pintasan kategori">
+        {% for c in catalog.categories | take(5) %}<li><a class="quick-chip" href="{{ c.url }}">{{ c.name }}</a></li>{% endfor %}
+      </ul>
+
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a href="/produk/" class="btn btn-primary">Lihat Semua Produk {% icon "u-arrow" %}</a>
         <a href="{{ site.contact.whatsapp.number | waUrl(site.waTemplates.general) }}" class="btn btn-wa" target="_blank" rel="noopener" data-wa-source="hero">{% icon "u-whatsapp", "icon-fill" %}Pesan via WhatsApp</a>
       </div>
-      <ul class="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-white">
-        {% for a in advantages | take(3) %}<li class="flex items-center gap-1.5">{% icon "u-check", "text-orange-400" %}{{ a.title }}</li>{% endfor %}
-      </ul>
     </div>
-    <div class="grid grid-cols-3 gap-3" aria-hidden="true">
-      {% for ic in [["i-hollow","Hollow"],["i-wf","Baja profil"],["i-rebar","Besi beton"],["i-cchannel","Baja ringan"],["i-roof","Atap"],["i-ridge","Nok"]] %}
-      <div class="flex aspect-square flex-col items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 text-orange-400">
-        {% icon ic[0], "h-12 w-12 sm:h-14 sm:w-14" %}
-        <span class="text-xs font-semibold uppercase tracking-wider text-steel-300">{{ ic[1] }}</span>
-      </div>
-      {% endfor %}
+
+    <div class="illo-card" aria-hidden="true">
+      <div class="illo-in">{% illo "hollow", "", "", "(min-width: 64rem) 40vw, 90vw", "eager", "high" %}</div>
+      <span class="float-badge right-3 top-4">{% icon "u-check", "text-orange-700" %}Stok tersedia</span>
+      <span class="float-badge bottom-4 left-3">{% icon "u-truck", "text-orange-700" %}Kirim ke {{ site.address.district }} &amp; sekitar</span>
     </div>
   </div>
 </section>
 
-{# ───────── KENAPA PILIH KAMI ───────── #}
-<section class="py-14" aria-labelledby="kenapa-judul">
+{# ───────── KENAPA PILIH KAMI (strip kepercayaan menempel di bawah hero) ───────── #}
+<section class="relative z-10 -mt-8" aria-labelledby="kenapa-judul">
   <div class="wrap">
-    <p class="eyebrow text-orange-700">Kenapa Pilih Kami</p>
-    <h2 id="kenapa-judul" class="section-title mt-2">Material tepat, harga jelas, kirim sampai lokasi</h2>
-    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    <h2 id="kenapa-judul" class="sr-only">Kenapa pilih kami: material tepat, harga jelas, kirim sampai lokasi</h2>
+    <ul class="grid grid-cols-2 gap-3 lg:grid-cols-5">
       {% for a in advantages %}
-      <li class="card p-5">
-        {% icon "i-" + a.icon, "h-10 w-10 text-navy-700" %}
-        <h3 class="mt-3 text-2xl text-navy-700">{{ a.title }}</h3>
-        <p class="mt-1 text-sm leading-relaxed text-steel-600">{{ a.text }}</p>
+      <li class="card flex flex-col gap-1 p-3 sm:p-4">
+        {% icon "i-" + a.icon, "h-8 w-8 text-orange-700" %}
+        <h3 class="text-xl text-navy-700 sm:text-2xl">{{ a.title }}</h3>
+        <p class="text-sm leading-snug text-steel-600">{{ a.text }}</p>
       </li>
       {% endfor %}
     </ul>
   </div>
 </section>
 
-{# ───────── KATEGORI ───────── #}
-<section class="bg-steel-50 py-14" aria-labelledby="kategori-judul">
+{# ───────── KATEGORI (bernomor, dengan ilustrasi) ───────── #}
+<section class="py-14" aria-labelledby="kategori-judul">
   <div class="wrap">
-    <p class="eyebrow text-orange-700">Katalog</p>
-    <h2 id="kategori-judul" class="section-title mt-2">Kategori produk</h2>
-    <p class="section-lead mt-2">Pilih kategori untuk melihat ukuran, spesifikasi, dan status stok.</p>
-    <ul class="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p class="eyebrow text-orange-700">Katalog</p>
+        <h2 id="kategori-judul" class="section-title mt-2">Kategori produk</h2>
+        <p class="section-lead mt-2">Pilih kategori untuk melihat ukuran, spesifikasi, dan status stok.</p>
+      </div>
+      <a href="/produk/" class="btn btn-sm btn-outline">Semua produk {% icon "u-arrow" %}</a>
+    </div>
+    <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
       {% for c in catalog.categories %}
       <li>
-        <a href="{{ c.url }}" class="card card-link flex h-full flex-col gap-2 p-4">
-          {% icon "i-" + c.icon, "h-12 w-12 text-navy-700" %}
-          <span class="font-display text-xl font-bold leading-tight text-navy-700 sm:text-2xl">{{ c.name }}</span>
-          <span class="text-sm text-steel-600">{{ c.count }} produk</span>
+        <a href="{{ c.url }}" class="card card-link cat-card">
+          <span class="cat-num" aria-hidden="true">{{ c.num }}</span>
+          <div class="bg-blueprint-light m-2 rounded-xl" aria-hidden="true">{% illo c.illo, "", "", "(min-width: 64rem) 22vw, (min-width: 40rem) 30vw, 46vw" %}</div>
+          <div class="cat-body">
+            <span class="block font-display text-xl font-bold leading-tight text-navy-700 sm:text-2xl">{{ c.name }}</span>
+            <span class="text-sm text-steel-600">{{ c.count }} produk</span>
+          </div>
         </a>
       </li>
       {% endfor %}

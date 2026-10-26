@@ -27,6 +27,9 @@ export function init() {
       const url = buildWaUrl(waNumber, msg);
       if (url) wa.href = url;
     };
+    const step = (delta) => { qtyInput.value = String(clampQty(clampQty(qtyInput.value) + delta)); refresh(); };
+    row.querySelector("[data-qty-dec]")?.addEventListener("click", () => step(-1));
+    row.querySelector("[data-qty-inc]")?.addEventListener("click", () => step(1));
     qtyInput.addEventListener("input", refresh);
     qtyInput.addEventListener("change", () => { qtyInput.value = String(clampQty(qtyInput.value)); refresh(); });
 

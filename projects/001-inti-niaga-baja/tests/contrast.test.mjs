@@ -51,6 +51,14 @@ const PAIRS = [
   ["paper", "navy-950", 4.5, "teks toast"],
   ["ok-800", "ok-100", 4.5, "hasil cek area: dalam area"],
   ["warn-900", "warn-100", 4.5, "hasil cek area: luar area & peringatan"],
+  // Restyle (Fase A): latar halaman baru (--color-bg) dan elemen baru
+  ["ink", "bg", 4.5, "teks isi di latar halaman baru"],
+  ["steel-600", "bg", 4.5, "teks sekunder di latar halaman baru"],
+  ["navy-700", "bg", 4.5, "judul navy di latar halaman baru"],
+  ["orange-700", "bg", 4.5, "eyebrow/tautan oranye di latar halaman baru"],
+  ["steel-500", "paper", 3, "batas kolom pencarian (komponen UI >= 3:1)"],
+  ["navy-700", "steel-100", 4.5, "tombol stepper jumlah"],
+  ["paper", "navy-700", 4.5, "judul kolom tabel ukuran (putih di navy)"],
 ];
 
 for (const [fg, bg, min, why] of PAIRS) {

@@ -8,6 +8,10 @@ const read = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8")
 const STOCK_LABEL = { tersedia: "Tersedia", inden: "Inden", habis: "Habis" };
 const STOCK_RANK = { tersedia: 0, inden: 1, habis: 2 };
 const UNIT_LABEL = { batang: "batang", lembar: "lembar", meter: "meter", kg: "kg", roll: "roll", dus: "dus", buah: "buah" };
+// Ilustrasi produk (sprite src/assets/ill.svg) per ikon kategori; pipa memakai ilustrasi pipa bulat
+const ILLO_BY_ICON = { wf: "wf", rebar: "rebar", hollow: "hollow", cchannel: "cchannel", roof: "roof", ridge: "roof", electrode: "bolt" };
+const ILLO_BY_SLUG = [[/pipa/, "pipe"], [/kanal-(unp|cnp)/, "cchannel"], [/sekrup|baut/, "bolt"]];
+const illoFor = (slug, icon) => ILLO_BY_SLUG.find(([re]) => re.test(slug))?.[1] ?? ILLO_BY_ICON[icon] ?? "wf";
 
 export default function () {
   const categories = read("categories.json").sort((a, b) => a.order - b.order);
@@ -58,6 +62,7 @@ export default function () {
         categoryName: category.name,
         categoryUrl: `/kategori/${category.slug}/`,
         categoryIcon: `i-${category.icon}`,
+        illo: illoFor(p.slug, category.icon),
         photos,
         hasPhoto: photos.length > 0,
         variants,
@@ -78,7 +83,7 @@ export default function () {
     .sort((a, b) => catBySlug.get(a.category).order - catBySlug.get(b.category).order || a.name.localeCompare(b.name, "id"));
 
   const byCategory = Object.fromEntries(categories.map((c) => [c.slug, enriched.filter((p) => p.category === c.slug)]));
-  const withCounts = categories.map((c) => ({ ...c, url: `/kategori/${c.slug}/`, count: byCategory[c.slug].length, products: byCategory[c.slug] }));
+  const withCounts = categories.map((c, i) => ({ ...c, illo: ILLO_BY_ICON[c.icon] ?? "wf", num: String(i + 1).padStart(2, "0"), url: `/kategori/${c.slug}/`, count: byCategory[c.slug].length, products: byCategory[c.slug] }));
 
   // Indeks ringan untuk validasi Daftar Penawaran di browser (sku -> info). Hanya produk aktif.
   const index = {};

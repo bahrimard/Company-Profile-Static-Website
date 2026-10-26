@@ -1,0 +1,65 @@
+{
+  "wf": {
+    "hash": "fc47c88683",
+    "widths": [
+      400,
+      800
+    ],
+    "width": 400,
+    "height": 300
+  },
+  "hollow": {
+    "hash": "414a3e713c",
+    "widths": [
+      400,
+      800
+    ],
+    "width": 400,
+    "height": 300
+  },
+  "pipe": {
+    "hash": "a09d58973b",
+    "widths": [
+      400,
+      800
+    ],
+    "width": 400,
+    "height": 300
+  },
+  "cchannel": {
+    "hash": "5bf3291106",
+    "widths": [
+      400,
+      800
+    ],
+    "width": 400,
+    "height": 300
+  },
+  "roof": {
+    "hash": "6ff95d41a6",
+    "widths": [
+      400,
+      800
+    ],
+    "width": 400,
+    "height": 300
+  },
+  "rebar": {
+    "hash": "db11fbd6f5",
+    "widths": [
+      400,
+      800
+    ],
+    "width": 400,
+    "height": 300
+  },
+  "bolt": {
+    "hash": "7ef5ecba33",
+    "widths": [
+      400,
+      800
+    ],
+    "width": 400,
+    "height": 300
+  }
+}
