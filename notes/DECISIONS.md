@@ -5,6 +5,7 @@
 
 | ID | Tanggal | Judul | Status |
 |---|---|---|---|
+| D-024 | 2026-10-26 | Restyle situs: Arah 1 "Terang & Modern" + kategori bernomor & lembar ukuran dari Arah 2; ilustrasi produk SVG sebagai pengganti foto; bar aksi HP menggantikan tombol WA melayang | ACCEPTED |
 | D-023 | 2026-10-25 | Branch tidak pernah dihapus (lokal/remote, termasuk setelah merge PR/MR) kecuali Bahri meminta + konfirmasi ulang "ya" | ACCEPTED |
 | D-022 | 2026-10-25 | Repo dinamis = workspace per project, banyak model per project statis (`models/mN-<pola>/`), repo statis dipasang sebagai git submodule `upstream/static/` | ACCEPTED |
 | D-021 | 2026-10-25 | Konvensi git per project: branch `<jenis>-<kode>/<deskripsi>`, commit `<type>(<kode>): …`, tag `<kode>-v<semver>`; handoff per project di `handoff/NNN-slug-<tujuan>/` | ACCEPTED |
@@ -30,6 +31,11 @@
 | D-001 | 2026-10-19 | Dilarang auto commit/push/merge; selalu konfirmasi | ACCEPTED |
 
 ---
+
+## D-024 — Restyle situs (Fase A)
+- **Konteks:** Audit UX (9 temuan) dan dua mockup (Arah 1 Terang & Modern, Arah 2 Kontras Industri) — [fase-a-audit-ux](2-organize/projects/001-inti-niaga-baja-fase-a-audit-ux.md). Bahri memilih Arah 1 sebagai dasar + kategori bernomor dan lembar ukuran dari Arah 2.
+- **Keputusan:** (1) Token baru di `@theme` (latar `--color-bg`, garis `--color-line`, bayangan, radius lebih besar); komponen: pencarian header (`<details>` + form GET ke `/produk/?q=`, tanpa JS), hero terang dengan pencarian besar, kartu kategori bernomor, kartu produk, tabel "lembar ukuran" (zebra, ukuran kondensed) + stepper jumlah (progresif, JS), kepala halaman terang. (2) **Ilustrasi produk SVG** (`src/assets/ill.svg`, dibangkitkan `mockups/build-ill.mjs`) menggantikan ikon/blok kosong sampai foto asli ada; foto asli tetap diprioritaskan bila ada. (3) **Bar aksi HP** (WhatsApp · Penawaran · Telepon) menggantikan tombol WA melayang (menutupi kolom aksi tabel); di desktop WhatsApp ada di header. (4) Tidak ada gaya/skrip inline, CSP tidak berubah.
+- **Dampak:** Tes bertambah (94); data tidak berubah. Belum dikerjakan: panel ringkasan penawaran menempel di desktop (butuh harga di indeks produk), mode gelap, foto asli. Ilustrasi = placeholder, bukan foto produk.
 
 ## D-023 — Branch tidak pernah dihapus
 - **Konteks:** 2026-10-25 Claude menghapus dua branch lokal yang sudah di-merge (`docs-ws/git-conventions-and-handoff`, lalu `docs-ws/dynamic-submodule-layout` dan `chore-ws/static-submodule` atas permintaan). Bahri menetapkan aturan baru: branch lama dibiarkan sebagai jejak.
